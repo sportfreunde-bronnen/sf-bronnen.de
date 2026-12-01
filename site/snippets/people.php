@@ -9,13 +9,13 @@
                 <?php if (!$person->address()->isEmpty() || !$person->email()->isEmpty() || !$person->phone()->isEmpty()): ?>
                     <ul class="person-card__contact list-unstyled">
                         <?php if (!$person->address()->isEmpty()): ?>
-                            <li><i class="fa fa-map-marker" aria-hidden="true"></i><span><?= $person->address();?></span></li>
+                            <li><?= $person->address();?></li>
                         <?php endif; ?>
                         <?php if (!$person->email()->isEmpty()): ?>
-                            <li><i class="fa fa-envelope-o" aria-hidden="true"></i><a href="mailto:<?= $person->email();?>"><?= $person->email();?></a></li>
+                            <li><a href="mailto:<?= $person->email();?>"><?= $person->email();?></a></li>
                         <?php endif; ?>
                         <?php if (!$person->phone()->isEmpty()): ?>
-                            <li><i class="fa fa-phone" aria-hidden="true"></i><span><?= $person->phone();?></span></li>
+                            <li><?= $person->phone();?></li>
                         <?php endif; ?>
                     </ul>
                 <?php endif; ?>

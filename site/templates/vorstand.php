@@ -11,7 +11,6 @@
             <?php foreach ($page->personen()->toStructure() as $person):?>
             <div class="col-lg-3 col-md-6 col-sm-12 mb-4">
                 <div class="person-card">
-                    <span class="person-card__avatar" aria-hidden="true"><i class="fa fa-user"></i></span>
                     <h5 class="person-card__name"><?= $person->name();?></h5>
                     <p class="person-card__role"><b><?= $person->funktion();?></b> <span>(seit <?= $person->start();?>)</span></p>
                 </div>

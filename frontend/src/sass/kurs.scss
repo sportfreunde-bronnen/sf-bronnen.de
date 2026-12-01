@@ -40,21 +40,11 @@ $kursNoticeText: #5c4300;
   overflow: hidden;
   background:
     radial-gradient(circle at 100% 0, rgba($lightBlue, 0.12), transparent 55%),
-    #fff;
+    $cardBg;
+  border: 1px solid $borderColor;
   border-radius: $radiusLg;
-  box-shadow: $shadow;
+  box-shadow: $shadowSm;
   animation: kurs-rise 0.5s ease both;
-
-  // sporty color bar on top of the card
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 5px;
-    background: linear-gradient(90deg, $lightBlue, $brightBlue 55%, $darkBlue);
-  }
 }
 
 .kurs-hero__body {
@@ -74,7 +64,7 @@ $kursNoticeText: #5c4300;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   background: $paleBlue;
-  border-radius: 999px;
+  border-radius: $radiusSm;
 
   .fa {
     color: $lightBlue;
@@ -249,7 +239,7 @@ $kursNoticeText: #5c4300;
   flex-direction: column;
   min-width: 0;
   padding: 1.25rem 1.35rem 1.35rem;
-  background: #fff;
+  background: $cardBg;
   border: 1px solid $borderColor;
   border-radius: $radius;
   box-shadow: $shadowSm;
@@ -310,7 +300,7 @@ $kursNoticeText: #5c4300;
     padding: 0.5rem 0.8rem;
     color: $darkBlue;
     font-weight: 600;
-    background: $mistBlue;
+    background: #fff;
     border-left: 3px solid $lightBlue;
     border-radius: $radiusSm;
 

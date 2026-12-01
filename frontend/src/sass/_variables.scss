@@ -28,14 +28,23 @@ $navBgColorDarker: $paleBlue;
 // Dropdown entries and their parent headings share one font size, so a page never appears larger than its parent
 $navSubFontSize: 0.9rem;
 
-// Shape & elevation
-$radiusSm: 6px;
-$radius: 10px;
-$radiusLg: 16px;
-$shadowSm: 0 1px 3px rgba(0, 49, 74, 0.08), 0 1px 2px rgba(0, 49, 74, 0.06);
-$shadow: 0 4px 16px rgba(0, 49, 74, 0.1);
-$shadowLg: 0 12px 32px rgba(0, 49, 74, 0.16);
+// Shape & elevation: sober look, only slightly softened corners and flat shadows
+$radiusSm: 2px;
+$radius: 2px;
+$radiusLg: 2px;
+$shadowSm: 0 1px 2px rgba(0, 49, 74, 0.08);
+$shadow: 0 1px 4px rgba(0, 49, 74, 0.1);
+$shadowLg: 0 6px 18px rgba(0, 49, 74, 0.14);
 $transition: all 0.2s ease;
+
+// Cards: slightly tinted surface instead of pure white; a headline at the top of a card sits on a band
+// ($cardPad*: inner spacing of the cards with such a headline, the band reaches to the edge of the card)
+$cardBg: #f7fafc;
+$cardBandBg: $paleBlue;
+$cardPadY: 1.5rem;
+$cardPadX: 1.25rem;
+$cardPadYMd: 2.25rem;
+$cardPadXMd: 2.75rem;
 
 // Grid breakpoints: sm, md, lg and xl are the Bootstrap defaults, "xxl" is the additional largest breakpoint.
 // $breakpointXxl: viewport width (min-width) from which the breakpoint "xxl" applies (col-xxl-*, d-xxl-*, ...)

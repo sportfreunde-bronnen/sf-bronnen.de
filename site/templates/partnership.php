@@ -34,10 +34,10 @@ $selectedInterests = array_map('strval', (array) $form->old('interessen', []));
     <div class="main-container container ps-sm-0 pe-sm-0">
         <div class="row text-md-start">
             <div class="col-12">
-                <?php if ($page->headline()->isNotEmpty()): ?>
-                    <h2 class="main-heading-1 text-spl-color text-uppercase text-weight-normal text-center text-md-start"><?= $page->headline();?></h2>
-                <?php endif; ?>
                 <div class="contact-form-wrap membership-wrap">
+                    <?php if ($page->headline()->isNotEmpty()): ?>
+                        <h2 class="main-heading-1 text-spl-color text-uppercase text-weight-normal text-center text-md-start"><?= $page->headline();?></h2>
+                    <?php endif; ?>
                     <?php if ($page->text()->isNotEmpty()): ?>
                         <div class="membership-intro"><?= $page->text()->kirbytext();?></div>
                         <hr/>

@@ -64,36 +64,22 @@
 
 .page-tree__card {
   position: relative;
-  padding: 1.75rem 1.5rem 1.25rem;
+  padding: 1.5rem 1.5rem 1.25rem;
   overflow: hidden;
-  background-color: #fff;
+  background-color: $cardBg;
+  border: 1px solid $borderColor;
   border-radius: $radiusLg;
-  box-shadow: $shadow;
-  transition: box-shadow 0.25s ease;
+  box-shadow: $shadowSm;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
   animation: page-tree-rise 0.5s ease backwards;
   // staggered only for the first cards, later ones would start the animation long before they are visible
   animation-delay: calc(min(var(--i, 0), 8) * 60ms);
 
-  // sporty color bar on top, grows on hover
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 5px;
-    background: linear-gradient(90deg, $lightBlue, $brightBlue 55%, $darkBlue);
-    transition: height 0.25s ease;
-  }
-
   // no movement on hover: a card which moves away from the pointer makes hover flicker while scrolling
   &:hover,
   &:focus-within {
-    box-shadow: $shadowLg;
-
-    &::before {
-      height: 8px;
-    }
+    border-color: $brightBlue;
+    box-shadow: $shadow;
   }
 }
 

@@ -1456,25 +1456,15 @@ ul#gallery-grid .hover-content:hover a {
 .contact-form-wrap {
   position: relative;
   margin-top: 2rem;
-  padding: 2.25rem 1.25rem 0.5rem;
+  padding: $cardPadY $cardPadX 0.5rem;
   overflow: hidden;
-  background-color: #fff;
+  background-color: $cardBg;
+  border: 1px solid $borderColor;
   border-radius: $radiusLg;
-  box-shadow: $shadow;
-
-  // sporty color bar on top of the card
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 5px;
-    background: linear-gradient(90deg, $lightBlue, $brightBlue 55%, $darkBlue);
-  }
+  box-shadow: $shadowSm;
 
   @include media-breakpoint-up(md) {
-    padding: 2.75rem 2.5rem 1rem;
+    padding: $cardPadYMd $cardPadXMd 1rem;
   }
 
   @media print {
@@ -1507,7 +1497,7 @@ ul#gallery-grid .hover-content:hover a {
 .contact-form .form-control,
 .contact-form .form-select {
   color: $textColor;
-  background-color: $mistBlue;
+  background-color: #fff;
   border: 1px solid $input-border-color;
   border-radius: $radius;
   transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
