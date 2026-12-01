@@ -20,14 +20,14 @@ Bleiben Sie sportlich.
 
 Areas:
 
-- 
-  name: Mitglied werden
+-
+  name: 'Mitglied werden'
   icon: fa-file-text-o
-  link: page://mV7pQ2xRk9LdWe4T
-- 
-  name: Unser SVZ mieten
+  link: 'page://mV7pQ2xRk9LdWe4T'
+-
+  name: 'Unser SVZ mieten'
   icon: fa-building
-  link: page://CTiBBmnrhRlQJEKg
+  link: 'page://CTiBBmnrhRlQJEKg'
 
 ----
 
@@ -37,40 +37,44 @@ Homebannertext: Unsere <span>Werte</span>
 
 Slides:
 
-- 
-  title: Location zum Feiern gesucht?
+-
+  title: 'Location zum Feiern gesucht?'
   text: 'Wir haben da was - unser SVZ!'
   textposition: left
   sliderimage:
-    - file://7DBTWdRCRQ6H48JD
+    - 'file://7DBTWdRCRQ6H48JD'
   internallink:
-    - page://CTiBBmnrhRlQJEKg
-  externallink: ""
-  buttontext: Jetzt informieren und mieten
-- 
-  title: Sportfreunde Fanshop
-  text: >-
-    Auf der Suche nach SFB Merch oder
-    Geschenken? Viel Spaß beim Shoppen!
+    - 'page://CTiBBmnrhRlQJEKg'
+  externallink: ''
+  buttontext: 'Jetzt informieren und mieten'
+-
+  title: 'Neu: Hatha Yoga'
+  text: 'Unser neuer Yoga Kurs ab 18.02.2027'
   textposition: left
   sliderimage:
-    - file://kTxVllEu9wPnC1pu
-  internallink: [ ]
-  externallink: https://fanshop.sf-bronnen.de
-  buttontext: Zum Fanshop
-- 
+    - 'file://y1ytx9a1cbecw1d1'
+  internallink:
+    - 'page://qkbtl4jlywvstyrx'
+  externallink: ''
+  buttontext: 'Jetzt informieren'
+-
+  title: 'Sportfreunde Fanshop'
+  text: 'Auf der Suche nach SFB Merch oder Geschenken? Viel Spaß beim Shoppen!'
+  textposition: left
+  sliderimage:
+    - 'file://kTxVllEu9wPnC1pu'
+  internallink: []
+  externallink: 'https://fanshop.sf-bronnen.de'
+  buttontext: 'Zum Fanshop'
+-
   title: Photovoltaikanlage
-  text: >-
-    Für Interessierte stellen wir die
-    aktuellen Echtzeit Leistungsdaten
-    unserer 44,8 kWp PV-Anlage öffentlich
-    zur Verfügung
+  text: 'Für Interessierte stellen wir die aktuellen Echtzeit Leistungsdaten unserer 44,8 kWp PV-Anlage öffentlich zur Verfügung'
   textposition: left
   sliderimage:
-    - file://pe2gldWNZ0MACnLZ
-  internallink: [ ]
-  externallink: https://pv.sf-bronnen.de
-  buttontext: Leistungsdaten einsehen
+    - 'file://pe2gldWNZ0MACnLZ'
+  internallink: []
+  externallink: 'https://pv.sf-bronnen.de'
+  buttontext: 'Leistungsdaten einsehen'
 
 ----
 
@@ -94,21 +98,21 @@ Telefon: 07392 / 9289899
 
 Links:
 
-- 
-  name: Musikverein Oberholzheim
-  link: http://mv-oberholzheim.de/
-- 
-  name: Lebensfreude Oberholzheim
-  link: https://lebensfreude-oberholzheim.de/
-- 
-  name: Gemeinde Achstetten
-  link: https://www.achstetten.de
-- 
-  name: Narrenzunft Bronnen
-  link: https://nz-bronnen.de/
-- 
-  name: TSG Achstetten
-  link: http://tsg-achstetten.de/
+-
+  name: 'Musikverein Oberholzheim'
+  link: 'http://mv-oberholzheim.de/'
+-
+  name: 'Lebensfreude Oberholzheim'
+  link: 'https://lebensfreude-oberholzheim.de/'
+-
+  name: 'Gemeinde Achstetten'
+  link: 'https://www.achstetten.de'
+-
+  name: 'Narrenzunft Bronnen'
+  link: 'https://nz-bronnen.de/'
+-
+  name: 'TSG Achstetten'
+  link: 'http://tsg-achstetten.de/'
 
 ----
 
