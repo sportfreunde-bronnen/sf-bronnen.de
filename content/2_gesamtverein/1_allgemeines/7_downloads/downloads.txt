@@ -19,13 +19,6 @@ Downloads:
     - file://dhEgJNLoSkSwchFU
     - file://qsXxEluGGsO2aZGm
 - 
-  category: Sportvereinszentrum
-  downloads:
-    - file://vCYuFzQWHMQJUWpT
-    - file://kfQk3YV7hfNSz2Nt
-    - file://qLBGnYc0jLGNdrSF
-    - file://nibw1zlEbDBIBQ9o
-- 
   category: Presse und Medien
   downloads:
     - file://GsV1Z4DigKgyQOdt

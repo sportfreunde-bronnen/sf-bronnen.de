@@ -124,6 +124,7 @@ The subdomain must point to the same document root (`public/`) as the main domai
 - `<domain>/gesamtverein/allgemeines/svz` (and its subpages) is redirected permanently to the subdomain, every link to the page (navigation, footer, ...) points to the subdomain.
 - `svz.<domain>/anfrage` is the own contact form of the SVZ (subpage `anfrage` of the SVZ page, see below); the old URL `<domain>/gesamtverein/allgemeines/svz/anfrage` is redirected to it.
 - `svz.<domain>/grundriss` is the floor plan sketch of the SVZ (subpage `grundriss`, see below); the old URL `<domain>/gesamtverein/allgemeines/svz/grundriss` is redirected to it.
+- `svz.<domain>/downloads` is the download page of the SVZ (subpage `downloads`, see below); the old URL `<domain>/gesamtverein/allgemeines/svz/downloads` is redirected to it.
 - Every other path on the subdomain is redirected to the same path on the main domain, links in the SVZ site which leave the SVZ site (footer, ...) point to the main domain.
 - Every page of the SVZ site (start page, `/anfrage`, further subpages) carries `<link rel="canonical">` pointing to its URL on the subdomain (without query string), see `SvzDomain::canonicalUrl()` and `site/snippets/header.php`. Other pages and requests to any other host get no canonical tag.
 - Requests to any other host (e.g. `localhost:1949`) behave as before.
@@ -165,6 +166,13 @@ The counter in the dining room (`SvzFloorplan::counter()`: U-shaped counter at t
 The data (rooms, doors, coordinates in meters, areas) comes from the building plan `data/svz-plan.pdf` and is maintained in `site/plugins/sfb-svz/src/SvzFloorplan.php`;
 the drawing is done by the snippet `site/snippets/svz/floorplan.php`, the styles are part of `frontend/src/sass/svz.scss` (`.svz-plan`).
 Texts of the page are editable in the panel (page "Raumskizze" below the SVZ page). If the page is deleted, the link in the "Infos" section disappears.
+
+### SVZ downloads
+
+The subpage `downloads` (template `svzdownloads`, `site/templates/svz/svzdownloads.php`) offers the documents of the SVZ (usage contract, price list, house rules, catering checklist, flyer)
+as download. The button "Nutzungsvertrag & Preisliste" of the SVZ page and the link in the price notes lead to it (`SvzDomain::downloadsUrl()`, falls back to the downloads of the club if the page does not exist).
+The page works like the download page of the club (template `downloads`): the files are stored as files of the page and grouped in categories (structure field "Dateien" in the panel, page "Downloads" below the SVZ page);
+the categories are rendered by the snippet `site/snippets/download-groups.php`, which is shared by both templates. The documents of the SVZ are therefore no longer listed on the downloads page of the club ("Gesamtverein -> Downloads").
 
 ## Digital membership application ("Mitglied werden")
 

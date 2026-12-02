@@ -1,0 +1,21 @@
+Title: Downloads
+
+----
+
+Headline: Nutzungsvertrag, Preisliste und Hausordnung für das Sportvereinszentrum
+
+----
+
+Downloads:
+
+- 
+  category: Sportvereinszentrum
+  downloads:
+    - file://vCYuFzQWHMQJUWpT
+    - file://kfQk3YV7hfNSz2Nt
+    - file://qLBGnYc0jLGNdrSF
+    - file://nibw1zlEbDBIBQ9o
+
+----
+
+Uuid: ENci32C2XAMTyMv1

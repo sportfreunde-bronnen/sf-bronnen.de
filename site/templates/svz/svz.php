@@ -27,8 +27,8 @@ if (!$hasFaqs) {
 // contact form of the SVZ (subpage 'anfrage'), the club's contact form is only the fallback
 $contactUrl = SvzDomain::contactUrl();
 $calendarUrl = SvzDomain::link('svz/termin');
-// links which leave the SVZ site lead to the main domain if the SVZ site is served on its own domain
-$downloadsUrl = SvzDomain::link('gesamtverein/allgemeines/downloads');
+// downloads of the SVZ (subpage 'downloads'), the downloads of the club are only the fallback
+$downloadsUrl = SvzDomain::downloadsUrl();
 ?>
 <?php snippet('header', ['styles' => ['svz']]); ?>
 <div class="page page--svz">

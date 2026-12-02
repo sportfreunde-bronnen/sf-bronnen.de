@@ -20,10 +20,11 @@ Kirby::plugin('sfb/svz', [
     ],
     // Kirby only looks up templates directly in site/templates, so the templates grouped in site/templates/svz are registered here
     'templates' => [
-        'svz'         => dirname(__DIR__, 2) . '/templates/svz/svz.php',
-        'svzcalendar' => dirname(__DIR__, 2) . '/templates/svz/svzcalendar.php',
-        'svzcontact'  => dirname(__DIR__, 2) . '/templates/svz/svzcontact.php',
-        'svzplan'     => dirname(__DIR__, 2) . '/templates/svz/svzplan.php',
+        'svz'          => dirname(__DIR__, 2) . '/templates/svz/svz.php',
+        'svzcalendar'  => dirname(__DIR__, 2) . '/templates/svz/svzcalendar.php',
+        'svzcontact'   => dirname(__DIR__, 2) . '/templates/svz/svzcontact.php',
+        'svzdownloads' => dirname(__DIR__, 2) . '/templates/svz/svzdownloads.php',
+        'svzplan'      => dirname(__DIR__, 2) . '/templates/svz/svzplan.php',
     ],
     'routes' => [
         [

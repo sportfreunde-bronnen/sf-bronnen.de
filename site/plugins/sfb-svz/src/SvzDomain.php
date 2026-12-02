@@ -33,6 +33,12 @@ class SvzDomain
     public const PLAN_SLUG = 'grundriss';
 
     /**
+     * Slug of the downloads page (subpage of the SVZ page). On the SVZ domain the page is
+     * available as short URL: vermietung.sf-bronnen.de/downloads
+     */
+    public const DOWNLOADS_SLUG = 'downloads';
+
+    /**
      * Read an option of the sfb-svz plugin.
      *
      * Kirby's option() does not find a value that is written as nested array in the config.php
@@ -183,6 +189,22 @@ class SvzDomain
     }
 
     /**
+     * Id of the downloads page (subpage of the SVZ page)
+     */
+    public static function downloadsPageId(): string
+    {
+        return static::pageId() . '/' . static::DOWNLOADS_SLUG;
+    }
+
+    /**
+     * The downloads page
+     */
+    public static function downloadsPage(): ?Page
+    {
+        return App::instance()->site()->find(static::downloadsPageId());
+    }
+
+    /**
      * E-mail address which receives the requests of the SVZ contact form (option sfb.svz.recipient)
      * or null if it is not configured (or not a valid address).
      */
@@ -212,6 +234,21 @@ class SvzDomain
         }
 
         return $page->url() . ($date === null ? '' : '?' . http_build_query(['datum' => $date]));
+    }
+
+    /**
+     * URL of the downloads page of the SVZ (usage contract, price list, house rules, ...).
+     * Falls back to the downloads of the club if the SVZ downloads page does not exist.
+     */
+    public static function downloadsUrl(): string
+    {
+        $page = static::downloadsPage();
+
+        if ($page === null) {
+            return static::link('gesamtverein/allgemeines/downloads');
+        }
+
+        return $page->url();
     }
 
     /**
@@ -293,6 +330,10 @@ class SvzDomain
             return static::url(static::PLAN_SLUG);
         }
 
+        if ($page->id() === static::downloadsPageId()) {
+            return static::url(static::DOWNLOADS_SLUG);
+        }
+
         return static::url($page->uri());
     }
 
@@ -302,7 +343,8 @@ class SvzDomain
      * - SVZ domain, start page: render the SVZ page
      * - SVZ domain, /anfrage: render the contact form page
      * - SVZ domain, /grundriss: render the floor plan sketch page
-     * - SVZ domain, old URL of the SVZ page, the contact form page or the sketch page: redirect to the short URL
+     * - SVZ domain, /downloads: render the downloads page
+     * - SVZ domain, old URL of the SVZ page, the contact form page, the sketch page or the downloads page: redirect to the short URL
      * - SVZ domain, any other page: redirect to the main site
      * - main domain, URL of the SVZ page: redirect to the SVZ domain
      *
@@ -346,6 +388,14 @@ class SvzDomain
                 }
             }
 
+            if ($path === static::DOWNLOADS_SLUG) {
+                $downloadsPage = static::downloadsPage();
+
+                if ($downloadsPage !== null) {
+                    return $kirby->site()->visit($downloadsPage);
+                }
+            }
+
             if ($path === static::pageId()) {
                 return Response::redirect(static::url() . '/' . $query, 301);
             }
@@ -356,6 +406,10 @@ class SvzDomain
 
             if ($path === static::planPageId()) {
                 return Response::redirect(static::url(static::PLAN_SLUG) . $query, 301);
+            }
+
+            if ($path === static::downloadsPageId()) {
+                return Response::redirect(static::url(static::DOWNLOADS_SLUG) . $query, 301);
             }
 
             if (str_starts_with($path, static::pageId() . '/')) {
@@ -373,6 +427,8 @@ class SvzDomain
                 $target = static::url(static::CONTACT_SLUG);
             } elseif ($path === static::planPageId()) {
                 $target = static::url(static::PLAN_SLUG);
+            } elseif ($path === static::downloadsPageId()) {
+                $target = static::url(static::DOWNLOADS_SLUG);
             } else {
                 $target = static::url($path);
             }

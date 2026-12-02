@@ -2,6 +2,10 @@ title: Mitgliedsantrag
 pages: false
 fields:
   headline: fields/headline
+  subTitle:
+    label: Text Überschrift
+    type: text
+    help: Überschrift im Kopfband der Karte oberhalb des Formulars (optional)
   text:
     type: textarea
     label: Einleitung

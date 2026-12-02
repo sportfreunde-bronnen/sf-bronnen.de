@@ -681,7 +681,7 @@ html:not(.svz-js) .svz-panel + .svz-panel {
     width: 54px;
     height: 54px;
     margin-bottom: 1.1rem;
-    border-radius: 16px;
+    border-radius: $radius;
     background: linear-gradient(135deg, $paleBlue, #fff);
     box-shadow: inset 0 0 0 1px rgba($brightBlue, 0.16);
     color: $brightBlue;
@@ -842,7 +842,7 @@ html:not(.svz-js) .svz-panel + .svz-panel {
   margin-top: clamp(56px, 8vw, 104px);
   padding: clamp(28px, 5vw, 56px);
   border: 1px solid $borderColor;
-  border-radius: $radiusLg + 8;
+  border-radius: $radiusLg;
   background: linear-gradient(135deg, $mistBlue, $paleBlue);
 
   &__intro .svz-title {
@@ -939,7 +939,7 @@ html:not(.svz-js) .svz-panel + .svz-panel {
   max-width: 920px;
   padding: clamp(18px, 3vw, 32px);
   border: 1px solid $borderColor;
-  border-radius: $radiusLg + 4;
+  border-radius: $radiusLg;
   background: #fff;
   box-shadow: $shadow;
 
@@ -1106,7 +1106,7 @@ html:not(.svz-js) .svz-panel + .svz-panel {
   width: 14px;
   height: 14px;
   margin-right: 0.45rem;
-  border-radius: 4px;
+  border-radius: $radiusSm;
 
   &--free {
     background: $svzFree;
@@ -1182,7 +1182,7 @@ html:not(.svz-js) .svz-panel + .svz-panel {
   min-height: 74px;
   padding: 6px 2px;
   border: 1px solid transparent;
-  border-radius: 12px;
+  border-radius: $radius;
   background: $mistBlue;
   color: $textMuted;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
@@ -1323,13 +1323,13 @@ html:not(.svz-js) .svz-panel + .svz-panel {
   &__options {
     display: inline-flex;
     padding: 4px;
-    border-radius: 999px;
+    border-radius: $radius;
     background: $paleBlue;
 
     button {
       padding: 0.55rem 1.3rem;
       border: 0;
-      border-radius: 999px;
+      border-radius: $radiusSm;
       background: transparent;
       color: $darkBlue;
       font-weight: 700;
@@ -1345,41 +1345,24 @@ html:not(.svz-js) .svz-panel + .svz-panel {
   }
 }
 
-// Every package (headline, description and price cards) is a box of its own with a tinted background,
-// so the packages are clearly separated from each other. The modifier sets the color of the package.
+// Every package (headline, description and price cards) is a box of its own with a flat tinted background and a thin
+// border, so the packages are clearly separated from each other. The modifier sets the color of the package.
 .svz-package {
   --svz-package-bg: #{$paleBlue};
-  --svz-package-bg-end: #{$mistBlue};
   --svz-package-border: #{rgba($brightBlue, 0.28)};
-  --svz-package-accent: #{$brightBlue};
-  --svz-package-accent-end: #{$darkBlue};
 
   position: relative;
   margin-bottom: clamp(28px, 4vw, 44px);
   padding: clamp(22px, 3.5vw, 40px);
   overflow: hidden;
   border: 1px solid var(--svz-package-border);
-  border-radius: 24px;
-  background: linear-gradient(160deg, var(--svz-package-bg), var(--svz-package-bg-end));
-  box-shadow: $shadow;
-
-  // colored bar at the top edge of the box
-  &::before {
-    position: absolute;
-    top: 0;
-    right: 0;
-    left: 0;
-    height: 6px;
-    content: "";
-    background: linear-gradient(90deg, var(--svz-package-accent), var(--svz-package-accent-end));
-  }
+  border-radius: $radiusLg;
+  background: var(--svz-package-bg);
+  box-shadow: $shadowSm;
 
   &--raum {
     --svz-package-bg: #fff6df;
-    --svz-package-bg-end: #fffbf0;
     --svz-package-border: #{rgba(#d99100, 0.32)};
-    --svz-package-accent: #{$svzAccent};
-    --svz-package-accent-end: #d99100;
   }
 
   &__head {
@@ -1396,9 +1379,8 @@ html:not(.svz-js) .svz-panel + .svz-panel {
     width: 56px;
     height: 56px;
     margin-right: 1rem;
-    border-radius: 18px;
-    background: linear-gradient(135deg, $brightBlue, $darkBlue);
-    box-shadow: 0 8px 20px rgba($darkBlue, 0.25);
+    border-radius: $radius;
+    background: $darkBlue;
     color: #fff;
     font-size: 1.5rem;
   }
@@ -1428,27 +1410,17 @@ html:not(.svz-js) .svz-panel + .svz-panel {
 
 .svz-price-card {
   position: relative;
-  padding: 32px 28px 28px;
+  padding: 28px;
   overflow: hidden;
   border: 1px solid $borderColor;
   border-radius: $radiusLg;
   background: #fff;
   box-shadow: $shadowSm;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-
-  &::before {
-    position: absolute;
-    top: 0;
-    right: 0;
-    left: 0;
-    height: 5px;
-    content: "";
-    background: linear-gradient(90deg, $brightBlue, $lightBlue);
-  }
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 
   &:hover {
-    transform: translateY(-4px);
-    box-shadow: $shadowLg;
+    border-color: rgba($brightBlue, 0.45);
+    box-shadow: $shadow;
   }
 
   &__head h4 {
@@ -1475,7 +1447,7 @@ html:not(.svz-js) .svz-panel + .svz-panel {
     li {
       margin: 0 0.5rem 0.4rem 0;
       padding: 0.25rem 0.75rem;
-      border-radius: 999px;
+      border-radius: $radiusSm;
       background: $paleBlue;
       color: $darkBlue;
       font-size: 0.9rem;
@@ -1677,7 +1649,7 @@ html:not(.svz-js) .svz-panel + .svz-panel {
     margin: 0 auto;
     padding: clamp(22px, 4vw, 44px);
     border: 1px solid $borderColor;
-    border-radius: $radiusLg + 4;
+    border-radius: $radiusLg;
     background: #fff;
     box-shadow: $shadowLg;
 
@@ -1885,6 +1857,16 @@ html:not(.svz-js) .svz-panel + .svz-panel {
       color: $darkBlue;
       text-decoration: underline;
     }
+  }
+}
+
+// ------------------------------------------------------------------
+// Downloads (subpage "downloads", see templates/svz/svzdownloads.php): the categories and files are styled by
+// components/_downloads.scss (sfb.css), here only the spacing inside of the card is adjusted
+// ------------------------------------------------------------------
+.svz--downloads {
+  .download-groups {
+    margin-top: 0;
   }
 }
 
@@ -2125,7 +2107,7 @@ $planOtherLine: #d3dbe2;
       height: 14px;
       margin-right: 0.6rem;
       border: 1px solid rgba($deepBlue, 0.25);
-      border-radius: 3px;
+      border-radius: $radiusSm;
       vertical-align: -2px;
 
       &--saal {
@@ -2259,7 +2241,7 @@ $planOtherLine: #d3dbe2;
     width: 56px;
     height: 56px;
     margin-right: 1.25rem;
-    border-radius: 16px;
+    border-radius: $radius;
     background: $paleBlue;
     color: $brightBlue;
     font-size: 1.6rem;
@@ -2589,13 +2571,10 @@ $planOtherLine: #d3dbe2;
   }
 
   .svz-package {
-    border-radius: 18px;
-
     &__icon {
       flex-basis: 48px;
       width: 48px;
       height: 48px;
-      border-radius: 15px;
       font-size: 1.3rem;
     }
 
@@ -2605,7 +2584,7 @@ $planOtherLine: #d3dbe2;
   }
 
   .svz-price-card {
-    padding: 28px 20px 22px;
+    padding: 24px 20px 22px;
   }
 
   .svz-tabs__list a .fa {
@@ -2629,7 +2608,6 @@ $planOtherLine: #d3dbe2;
 
   .svz-day {
     min-height: 54px;
-    border-radius: 9px;
 
     &__num {
       font-size: 1.05rem;
