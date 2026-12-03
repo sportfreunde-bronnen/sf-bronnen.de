@@ -10,7 +10,7 @@ Subtitle: Mitgliedsantrag
 
 ----
 
-Text: **Sie möchten Mitglied bei den Sportfreunden Bronnen werden? Kein Problem. Füllen Sie einfach das unten stehende Formular aus. Ihre Daten landen direkt in unserer Mitgliederverwaltung und werden anschließend bearbeitet.**
+Text: **Du möchtest Mitglied bei den Sportfreunden Bronnen werden? Kein Problem. Fülle einfach das unten stehende Formular aus. Deine Daten landen im Anschluss direkt in unserer Mitgliederverwaltung und werden bearbeitet.**
 
 ----
 

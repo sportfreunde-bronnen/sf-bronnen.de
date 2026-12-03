@@ -196,7 +196,7 @@ $familyRow = function ($index, array $member) use ($familyGroupSelect, $today): 
 
                             <fieldset class="membership-section">
                                 <legend>Gruppe bzw. Abteilung *</legend>
-                                <p class="membership-hint">Bitte wählen Sie die Gruppe(n) bzw. Abteilung(en), in der bzw. denen Sie aktiv sein möchten, oder die passive Mitgliedschaft. Eine Mehrfachauswahl ist möglich.</p>
+                                <p class="membership-hint">Bitte wähle die Gruppe(n) bzw. Abteilung(en), in der bzw. denen Du aktiv sein möchtest, oder die passive Mitgliedschaft. Eine Mehrfachauswahl ist möglich.</p>
                                 <div class="membership-groups<?= $invalid('gruppen');?>">
                                     <div class="membership-department">
                                         <div class="form-check">
@@ -221,9 +221,9 @@ $familyRow = function ($index, array $member) use ($familyGroupSelect, $today): 
                             <fieldset class="membership-section">
                                 <legend>Beitragsklasse *</legend>
                                 <p class="membership-hint">
-                                    Bitte wählen Sie genau eine Beitragsklasse.
+                                    Bitte wähle genau eine Beitragsklasse.
                                     <?php if ($feeUrl): ?>
-                                        Die aktuellen Beiträge finden Sie in der <a href="<?= $feeUrl;?>" target="_blank" rel="noopener">Beitragsübersicht</a>.
+                                        Die aktuellen Beiträge findest Du in der <a href="<?= $feeUrl;?>" target="_blank" rel="noopener">Beitragsübersicht</a>.
                                     <?php endif; ?>
                                 </p>
                                 <div class="membership-fees<?= $invalid('beitragsklasse');?>">
@@ -239,7 +239,7 @@ $familyRow = function ($index, array $member) use ($familyGroupSelect, $today): 
                             <fieldset class="membership-section" id="m-familie" data-membership-family data-max="<?= $maxFamilyMembers;?>">
                                 <legend>Weitere Familienmitglieder</legend>
                                 <p class="membership-hint">
-                                    Beim Familienbeitrag können Sie hier die weiteren Familienmitglieder erfassen, die Mitglied werden möchten (höchstens <?= $maxFamilyMembers;?>).
+                                    Beim Familienbeitrag kannst Du hier die weiteren Familienmitglieder erfassen, die Mitglied werden möchten (höchstens <?= $maxFamilyMembers;?>).
                                     Der Familienbeitrag gilt für Ehepaare mit und ohne Kind/Kinder bis 18 Jahre/n sowie für Alleinerziehende mit Kind/Kindern bis 18 Jahre/n.
                                 </p>
                                 <div class="membership-family-list" data-membership-family-list>
@@ -264,7 +264,7 @@ $familyRow = function ($index, array $member) use ($familyGroupSelect, $today): 
                                         Hinweis: Ich kann innerhalb von acht Wochen, beginnend mit dem Belastungsdatum, die Erstattung des belasteten Betrages verlangen. Es gelten dabei die mit meinem Kreditinstitut vereinbarten Bedingungen.
                                         Der Mitgliedsbeitrag wird durch Lastschriftverfahren am 02. Mai jeden Jahres eingezogen.
                                     </p>
-                                    <p class="mb-0"><strong>Mit dem Absenden des Formulars erteilen Sie dieses Mandat.</strong></p>
+                                    <p class="mb-0"><strong>Mit dem Absenden des Formulars erteilst Du dieses Mandat.</strong></p>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-8">
@@ -323,7 +323,7 @@ $familyRow = function ($index, array $member) use ($familyGroupSelect, $today): 
                                     <input type="checkbox" class="form-check-input" id="m-datenschutz" name="dataDeclaration" value="1" required>
                                     <label class="form-check-label" for="m-datenschutz">
                                         * Die Erklärung zur Erhebung und Verarbeitung personenbezogener Daten nach DSGVO sowie die Belehrung meiner Betroffenenrechte habe ich gelesen und zur Kenntnis genommen. Zugleich erteile ich die Einwilligung zur Verwendung meiner personenbezogenen Daten zu den oben angegebenen Zwecken.
-                                        Weitere Informationen zum Datenschutz finden Sie auch in der <a href="<?= $privacyUrl;?>" target="_blank" rel="noopener" title="Zur Datenschutzerklärung der Sportfreunde Bronnen">Datenschutzerklärung</a> dieser Webseite.
+                                        Weitere Informationen zum Datenschutz findest Du auch in der <a href="<?= $privacyUrl;?>" target="_blank" rel="noopener" title="Zur Datenschutzerklärung der Sportfreunde Bronnen">Datenschutzerklärung</a> dieser Webseite.
                                     </label>
                                 </div>
                             </fieldset>
