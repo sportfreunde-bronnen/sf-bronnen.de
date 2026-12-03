@@ -9,6 +9,8 @@
 
 $faqs = $page->faqs()->toStructure();
 ?>
+<div class="svz-band svz-band--mist">
+<div class="container">
 <div class="svz-section-head svz-reveal">
     <p class="svz-eyebrow">FAQs</p>
     <h2 class="svz-title">Häufige Fragen zur Vermietung</h2>
@@ -43,4 +45,6 @@ $faqs = $page->faqs()->toStructure();
 <div class="svz-notice svz-faq-note svz-reveal">
     <i class="fa fa-question-circle" aria-hidden="true"></i>
     <p>Ihre Frage ist nicht dabei? Sprechen Sie uns einfach an, z.B. über unser <a href="<?= esc(SvzDomain::contactUrl(), 'attr');?>">Kontaktformular</a>.</p>
+</div>
+</div>
 </div>

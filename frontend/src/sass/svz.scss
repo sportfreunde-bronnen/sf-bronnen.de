@@ -15,6 +15,11 @@ $svzBooked: #c8423d;
 $svzBookedBg: #fdeceb;
 $svzBookedText: #a8302b;
 
+// Section bands: very light tints of the brand blue, the page alternates between them (white, mist, pale)
+$svzBandMist: #f2f7fb;
+$svzBandPale: #e6f0f7;
+$svzBandBorder: rgba($darkBlue, 0.08);
+
 @mixin list-reset {
   margin: 0;
   padding: 0;
@@ -520,10 +525,49 @@ div.page.page--svz {
 // Panels
 // ------------------------------------------------------------------
 .svz-panel {
-  padding: clamp(44px, 6vw, 84px) 0;
   scroll-margin-top: 120px;
 }
 
+// A panel consists of bands: full-width stripes with a tinted background, the content stays centered in the .container.
+// The tint alternates from band to band, so the sections are clearly separated without a heavy look.
+.svz-band {
+  padding: clamp(44px, 6vw, 80px) 0;
+
+  &--white {
+    background: #fff;
+  }
+
+  &--mist {
+    border-top: 1px solid $svzBandBorder;
+    border-bottom: 1px solid $svzBandBorder;
+    background: $svzBandMist;
+  }
+
+  &--pale {
+    border-top: 1px solid $svzBandBorder;
+    border-bottom: 1px solid $svzBandBorder;
+    background: $svzBandPale;
+  }
+
+  // two neighbouring tinted bands share one border line
+  &--mist + &--mist,
+  &--mist + &--pale,
+  &--pale + &--mist,
+  &--pale + &--pale {
+    border-top-width: 0;
+  }
+
+  // the spacing to the edge of the band is set by the padding of the band
+  > .container > :first-child {
+    margin-top: 0;
+  }
+
+  > .container > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+// Without JavaScript all panels are listed one below the other
 html:not(.svz-js) .svz-panel + .svz-panel {
   border-top: 1px solid $borderColor;
 }
@@ -541,7 +585,7 @@ html:not(.svz-js) .svz-panel + .svz-panel {
   margin-bottom: clamp(28px, 4vw, 48px);
 
   &--spaced {
-    margin-top: clamp(56px, 8vw, 104px);
+    margin-top: clamp(40px, 6vw, 72px);
   }
 }
 
@@ -555,6 +599,22 @@ html:not(.svz-js) .svz-panel + .svz-panel {
 
   &--light {
     color: $svzAccent;
+  }
+}
+
+// small accent bar in front of the eyebrow of every section
+.svz-band .svz-eyebrow {
+  display: flex;
+  align-items: center;
+
+  &::before {
+    flex: 0 0 28px;
+    width: 28px;
+    height: 3px;
+    margin-right: 0.7rem;
+    border-radius: 2px;
+    content: "";
+    background: $svzAccent;
   }
 }
 
@@ -839,11 +899,12 @@ html:not(.svz-js) .svz-panel + .svz-panel {
   display: grid;
   grid-gap: clamp(24px, 5vw, 64px);
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  margin-top: clamp(56px, 8vw, 104px);
+  margin-top: clamp(32px, 5vw, 56px);
   padding: clamp(28px, 5vw, 56px);
   border: 1px solid $borderColor;
   border-radius: $radiusLg;
-  background: linear-gradient(135deg, $mistBlue, $paleBlue);
+  background: #fff;
+  box-shadow: $shadowSm;
 
   &__intro .svz-title {
     margin-bottom: 0.6rem;
@@ -2227,11 +2288,12 @@ $planOtherLine: #d3dbe2;
 .svz-planteaser {
   display: flex;
   align-items: center;
-  margin: clamp(40px, 6vw, 72px) 0 0;
+  margin: clamp(32px, 5vw, 56px) 0 0;
   padding: clamp(20px, 3vw, 32px);
   border: 1px solid $borderColor;
   border-radius: $radiusLg;
-  background: $mistBlue;
+  background: #fff;
+  box-shadow: $shadowSm;
 
   &__icon {
     display: flex;

@@ -7,6 +7,8 @@
 
 $groups = $page->priceGroups();
 ?>
+<div class="svz-band svz-band--white">
+<div class="container">
 <div class="svz-section-head svz-reveal">
     <p class="svz-eyebrow">Preisübersicht</p>
     <h2 class="svz-title">Das passende Paket für Ihre Feier</h2>
@@ -97,3 +99,5 @@ $groups = $page->priceGroups();
     <?php endif; ?>
 
 <?php endif; ?>
+</div>
+</div>

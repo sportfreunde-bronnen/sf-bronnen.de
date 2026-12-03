@@ -174,6 +174,29 @@ as download. The button "Nutzungsvertrag & Preisliste" of the SVZ page and the l
 The page works like the download page of the club (template `downloads`): the files are stored as files of the page and grouped in categories (structure field "Dateien" in the panel, page "Downloads" below the SVZ page);
 the categories are rendered by the snippet `site/snippets/download-groups.php`, which is shared by both templates. The documents of the SVZ are therefore no longer listed on the downloads page of the club ("Gesamtverein -> Downloads").
 
+### SVZ start page: sections as bands
+
+The sections of the start page (`site/templates/svz/svz.php` and the snippets `site/snippets/svz/info.php`, `prices.php`, `faq.php`) are "bands": full-width stripes with a tinted background,
+the content stays centered in a `.container` inside the band (`frontend/src/sass/svz.scss`, selector `.svz-band`). Hero and the closing call to action are the dark bands, in between the tint alternates:
+
+|Modifier|Background|Used for|
+|---|---|---|
+|`.svz-band--white`|white|views and gallery, quotes, prices|
+|`.svz-band--mist`|very light blue (`$svzBandMist`)|intro and features, availability, FAQs|
+|`.svz-band--pale`|light blue (`$svzBandPale`)|floor plan and facts|
+
+A band is only rendered if there is content for it (e.g. no quotes, no band). To add a section wrap it like this and choose a tint which differs from its neighbours (cards inside tinted bands stay white):
+
+```php
+<div class="svz-band svz-band--mist">
+    <div class="container">
+        ...
+    </div>
+</div>
+```
+
+The first and last element of a band lose their outer margin, the spacing to the edge is set by the padding of the band. Run `npm run build` in `frontend/` after a change of the styles.
+
 ## Digital membership application ("Mitglied werden")
 
 The page "Mitglied werden" (`gesamtverein/mitglieder/mitglied-werden`, template `membership`) offers the membership application as an online form

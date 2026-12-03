@@ -5,6 +5,9 @@
  * The content is split into tabs (see $tabs). Every tab has its own panel snippet below site/snippets/svz/.
  * To add a further section (e.g. a price calculator) add an entry to $tabs and render its panel below.
  *
+ * The sections of a panel are "bands": full-width stripes with a tinted background (.svz-band--white, --mist, --pale)
+ * which contain a centered .container, so the sections are visually separated from each other.
+ *
  * @var SvzPage $page
  */
 
@@ -79,32 +82,34 @@ $downloadsUrl = SvzDomain::downloadsUrl();
     </nav>
 
     <div class="svz-panels" data-svz-panels>
-        <div class="container">
-            <section class="svz-panel" id="infos" data-svz-panel="infos">
-                <?php snippet('svz/info', ['page' => $page]); ?>
-            </section>
+        <section class="svz-panel" id="infos" data-svz-panel="infos">
+            <?php snippet('svz/info', ['page' => $page]); ?>
+        </section>
 
-            <section class="svz-panel" id="verfuegbarkeit" data-svz-panel="verfuegbarkeit">
-                <div class="svz-section-head svz-reveal">
-                    <p class="svz-eyebrow">Verfügbarkeit</p>
-                    <h2 class="svz-title">Ist das SVZ an Ihrem Wunschtermin frei?</h2>
-                    <?php if ($page->availabilityText()->isNotEmpty()): ?>
-                        <div class="svz-lead"><?= $page->availabilityText()->kirbytext();?></div>
-                    <?php endif; ?>
+        <section class="svz-panel" id="verfuegbarkeit" data-svz-panel="verfuegbarkeit">
+            <div class="svz-band svz-band--mist">
+                <div class="container">
+                    <div class="svz-section-head svz-reveal">
+                        <p class="svz-eyebrow">Verfügbarkeit</p>
+                        <h2 class="svz-title">Ist das SVZ an Ihrem Wunschtermin frei?</h2>
+                        <?php if ($page->availabilityText()->isNotEmpty()): ?>
+                            <div class="svz-lead"><?= $page->availabilityText()->kirbytext();?></div>
+                        <?php endif; ?>
+                    </div>
+                    <?php snippet('svz/calendar', ['bookings' => $page->bookings()]); ?>
                 </div>
-                <?php snippet('svz/calendar', ['bookings' => $page->bookings()]); ?>
-            </section>
+            </div>
+        </section>
 
-            <section class="svz-panel" id="preise" data-svz-panel="preise">
-                <?php snippet('svz/prices', ['page' => $page]); ?>
-            </section>
+        <section class="svz-panel" id="preise" data-svz-panel="preise">
+            <?php snippet('svz/prices', ['page' => $page]); ?>
+        </section>
 
-            <?php if ($hasFaqs): ?>
-                <section class="svz-panel" id="faqs" data-svz-panel="faqs">
-                    <?php snippet('svz/faq', ['page' => $page]); ?>
-                </section>
-            <?php endif; ?>
-        </div>
+        <?php if ($hasFaqs): ?>
+            <section class="svz-panel" id="faqs" data-svz-panel="faqs">
+                <?php snippet('svz/faq', ['page' => $page]); ?>
+            </section>
+        <?php endif; ?>
     </div>
     <script>
         // select the start tab before the first paint (deep link via #preise, #verfuegbarkeit, ...)
