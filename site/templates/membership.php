@@ -33,6 +33,57 @@ $selectedFeeClass = $form->old('beitragsklasse');
 $oldFamily = $form->old('familie', []);
 $familyRows = is_array($oldFamily) && $oldFamily !== [] ? array_values($oldFamily) : [[]];
 
+// icons of the departments (Font Awesome 4), unknown departments get the default icon
+$departmentIcons = [
+    'aikido' => 'fa-shield',
+    'fussball' => 'fa-futbol-o',
+    'darts' => 'fa-bullseye',
+    'gymnastik' => 'fa-heartbeat',
+];
+
+// icons and short descriptions of the fee classes, unknown fee classes get the default icon and no description
+$feeIcons = [
+    'jugend' => 'fa-child',
+    'erwachsene' => 'fa-user',
+    'familie' => 'fa-users',
+];
+$feeDescriptions = [
+    'jugend' => 'Für Kinder und Jugendliche',
+    'erwachsene' => 'Ab 18 Jahren',
+    'familie' => 'Ehepaare mit oder ohne Kinder sowie Alleinerziehende (Kinder bis 18 Jahre)',
+];
+
+// splits the title of a group ("(Kurs) Zumba | Edith Zagst") into name, label ("Kurs") and trainer
+$groupParts = function (string $title): array {
+    $parts = array_map('trim', explode('|', $title, 2));
+    $name = $parts[0];
+    $trainer = $parts[1] ?? '';
+    $label = '';
+
+    if (preg_match('/^\((.+?)\)\s*(.+)$/u', $name, $match)) {
+        $label = $match[1];
+        $name = $match[2];
+    }
+
+    return [$name, $label, $trainer];
+};
+
+// selectable tile of a group or of the passive membership
+$groupOption = function (string $id, string $value, string $name, bool $checked, string $attribute, string $label = '', string $meta = '', string $metaIcon = ''): void { ?>
+    <div class="membership-option">
+        <input type="checkbox" class="membership-option__input" id="<?= $id;?>" name="gruppen[]" value="<?= $value;?>"<?= $checked ? ' checked' : '';?> <?= $attribute;?>>
+        <label class="membership-option__label" for="<?= $id;?>">
+            <span class="membership-option__box" aria-hidden="true"><i class="fa fa-check"></i></span>
+            <span class="membership-option__text">
+                <span class="membership-option__name"><?= esc($name);?><?php if ($label !== ''): ?> <span class="membership-option__badge"><?= esc($label);?></span><?php endif; ?></span>
+                <?php if ($meta !== ''): ?>
+                    <span class="membership-option__meta"><?php if ($metaIcon !== ''): ?><i class="fa <?= $metaIcon;?>" aria-hidden="true"></i> <?php endif; ?><?= esc($meta);?></span>
+                <?php endif; ?>
+            </span>
+        </label>
+    </div>
+<?php };
+
 // group selection of a family member
 $familyGroupSelect = function (string $name, string $selected, string $id) use ($departments): void { ?>
     <select class="form-select flat" id="<?= $id;?>" name="<?= $name;?>">
@@ -198,21 +249,27 @@ $familyRow = function ($index, array $member) use ($familyGroupSelect, $today): 
                                 <legend>Gruppe bzw. Abteilung *</legend>
                                 <p class="membership-hint">Bitte wähle die Gruppe(n) bzw. Abteilung(en), in der bzw. denen Du aktiv sein möchtest, oder die passive Mitgliedschaft. Eine Mehrfachauswahl ist möglich.</p>
                                 <div class="membership-groups<?= $invalid('gruppen');?>">
-                                    <div class="membership-department">
-                                        <div class="form-check">
-                                            <input type="checkbox" class="form-check-input" id="m-gruppe-passiv" name="gruppen[]" value="<?= MembershipApplication::PASSIVE;?>"<?= in_array(MembershipApplication::PASSIVE, $selectedGroups, true) ? ' checked' : '';?> data-membership-passive>
-                                            <label class="form-check-label" for="m-gruppe-passiv"><strong>Passive Mitgliedschaft</strong></label>
+                                    <div class="membership-department membership-department--passive" data-membership-department>
+                                        <div class="membership-department__head">
+                                            <span class="membership-department__icon" aria-hidden="true"><i class="fa fa-heart"></i></span>
+                                            <h3 class="membership-department__title">Ohne Abteilung</h3>
+                                        </div>
+                                        <div class="membership-department__options">
+                                            <?php $groupOption('m-gruppe-passiv', MembershipApplication::PASSIVE, 'Passive Mitgliedschaft', in_array(MembershipApplication::PASSIVE, $selectedGroups, true), 'data-membership-passive', '', 'Den Verein unterstützen, ohne aktiv teilzunehmen'); ?>
                                         </div>
                                     </div>
                                     <?php foreach ($departments as $departmentKey => $department): ?>
-                                        <div class="membership-department">
-                                            <h3 class="membership-department__title"><?= esc($department['title']);?></h3>
-                                            <?php foreach ($department['groups'] as $key => $title): ?>
-                                                <div class="form-check">
-                                                    <input type="checkbox" class="form-check-input" id="m-gruppe-<?= $key;?>" name="gruppen[]" value="<?= $key;?>"<?= in_array((string) $key, $selectedGroups, true) ? ' checked' : '';?> data-membership-group>
-                                                    <label class="form-check-label" for="m-gruppe-<?= $key;?>"><?= esc($title);?></label>
-                                                </div>
-                                            <?php endforeach; ?>
+                                        <div class="membership-department<?= count($department['groups']) > 4 ? ' membership-department--wide' : '';?>" data-membership-department>
+                                            <div class="membership-department__head">
+                                                <span class="membership-department__icon" aria-hidden="true"><i class="fa <?= $departmentIcons[$departmentKey] ?? 'fa-users';?>"></i><span class="membership-department__count" data-membership-count hidden></span></span>
+                                                <h3 class="membership-department__title"><?= esc($department['title']);?></h3>
+                                            </div>
+                                            <div class="membership-department__options">
+                                                <?php foreach ($department['groups'] as $key => $title): ?>
+                                                    <?php [$groupName, $groupLabel, $groupTrainer] = $groupParts((string) $title); ?>
+                                                    <?php $groupOption('m-gruppe-' . $key, (string) $key, $groupName, in_array((string) $key, $selectedGroups, true), 'data-membership-group', $groupLabel, $groupTrainer, 'fa-user-o'); ?>
+                                                <?php endforeach; ?>
+                                            </div>
                                         </div>
                                     <?php endforeach; ?>
                                 </div>
@@ -221,16 +278,25 @@ $familyRow = function ($index, array $member) use ($familyGroupSelect, $today): 
                             <fieldset class="membership-section">
                                 <legend>Beitragsklasse *</legend>
                                 <p class="membership-hint">
-                                    Bitte wähle genau eine Beitragsklasse.
+                                    Bitte wähle genau eine Beitragsklasse, eine Mehrfachauswahl ist hier nicht möglich.
                                     <?php if ($feeUrl): ?>
                                         Die aktuellen Beiträge findest Du in der <a href="<?= $feeUrl;?>" target="_blank" rel="noopener">Beitragsübersicht</a>.
                                     <?php endif; ?>
                                 </p>
                                 <div class="membership-fees<?= $invalid('beitragsklasse');?>">
                                     <?php foreach ($feeClasses as $key => $title): ?>
-                                        <div class="form-check">
-                                            <input type="radio" class="form-check-input" id="m-beitrag-<?= $key;?>" name="beitragsklasse" value="<?= $key;?>"<?= $selectedFeeClass === $key ? ' checked' : '';?> required>
-                                            <label class="form-check-label" for="m-beitrag-<?= $key;?>"><?= esc($title);?></label>
+                                        <div class="membership-fee">
+                                            <input type="radio" class="membership-fee__input" id="m-beitrag-<?= $key;?>" name="beitragsklasse" value="<?= $key;?>"<?= $selectedFeeClass === $key ? ' checked' : '';?> required>
+                                            <label class="membership-fee__label" for="m-beitrag-<?= $key;?>">
+                                                <span class="membership-fee__head">
+                                                    <span class="membership-fee__icon" aria-hidden="true"><i class="fa <?= $feeIcons[$key] ?? 'fa-user';?>"></i></span>
+                                                    <span class="membership-fee__radio" aria-hidden="true"><i class="fa fa-check"></i></span>
+                                                </span>
+                                                <span class="membership-fee__title"><?= esc($title);?></span>
+                                                <?php if (isset($feeDescriptions[$key])): ?>
+                                                    <span class="membership-fee__description"><?= esc($feeDescriptions[$key]);?></span>
+                                                <?php endif; ?>
+                                            </label>
                                         </div>
                                     <?php endforeach; ?>
                                 </div>

@@ -79,42 +79,486 @@
   // Groups and departments
   // -------------------------------------------------------------------------------------------------------------------
 
+  // Grid of the department cards: 1 column on phones, 2 on tablets, 3 on small desktops, 4 on large desktops.
+  // A card with many groups (.membership-department--wide) spans two columns, on large desktops the whole row.
   .membership-groups {
     margin-bottom: 1rem;
     display: grid;
     gap: 1rem;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    grid-template-columns: minmax(0, 1fr);
+    @media (min-width: 576px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @media (min-width: 992px) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    @media (min-width: 1200px) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
   }
 
+  // department card: icon, name and the number of the selected groups on top, the selectable groups below
   .membership-department {
-    padding: 0.9rem 1rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 1.15rem 1rem 1rem;
+    min-width: 0;
+    overflow: hidden;
     background-color: $mistBlue;
     border: 1px solid $borderColor;
     border-radius: $radius;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
-    .form-check {
-      margin-bottom: 0.35rem;
+    // accent bar on top of the card
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 3px;
+      background: $borderColor;
+      transition: background 0.2s ease;
     }
 
-    .form-check:last-child {
-      margin-bottom: 0;
+    &:hover {
+      box-shadow: $shadow;
     }
+
+    // at least one group of the department is selected
+    &.is-active {
+      border-color: rgba($brightBlue, 0.5);
+      box-shadow: $shadow;
+
+      &::before {
+        background: linear-gradient(90deg, $brightBlue, $lightBlue);
+      }
+
+      .membership-department__icon {
+        color: #fff;
+        background-color: $brightBlue;
+      }
+    }
+
+    @media (min-width: 576px) {
+      &.membership-department--wide {
+        grid-column: span 2;
+      }
+    }
+    @media (min-width: 1200px) {
+      &.membership-department--wide {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+
+  .membership-department__head {
+    margin-bottom: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .membership-department__icon {
+    position: relative;
+    flex: 0 0 auto;
+    width: 2.4rem;
+    height: 2.4rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: $brightBlue;
+    font-size: 1.1rem;
+    background-color: $paleBlue;
+    border-radius: 50%;
+    transition: color 0.2s ease, background-color 0.2s ease;
   }
 
   .membership-department__title {
-    margin: 0 0 0.6rem;
-    color: $brightBlue;
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
+    margin: 0;
+    flex: 1 1 auto;
+    min-width: 0;
+    color: $darkBlue;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
     text-transform: uppercase;
   }
 
+  // number of the selected groups, a small badge on the corner of the icon (set by membership.js)
+  .membership-department__count {
+    position: absolute;
+    top: -0.35rem;
+    right: -0.45rem;
+    min-width: 1.2rem;
+    height: 1.2rem;
+    padding: 0 0.3rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: $deepBlue;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 1;
+    background-color: $accentYellow;
+    border: 2px solid $mistBlue;
+    border-radius: 999px;
+    box-sizing: content-box;
+  }
+
+  // passive membership: warm accent instead of blue
+  .membership-department--passive {
+    .membership-department__icon {
+      color: #b57d00;
+      background-color: rgba($accentYellow, 0.22);
+    }
+
+    &.is-active {
+      border-color: rgba($accentYellow, 0.9);
+
+      &::before {
+        background: $accentYellow;
+      }
+
+      .membership-department__icon {
+        color: $deepBlue;
+        background-color: $accentYellow;
+      }
+    }
+  }
+
+  .membership-department__options {
+    display: grid;
+    gap: 0.5rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  // the groups of a wide card are arranged in several columns
+  .membership-department--wide .membership-department__options {
+    @media (min-width: 576px) {
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+    }
+  }
+
+  // -------------------------------------------------------------------------------------------------------------------
+  // Selectable tile of a group
+  // -------------------------------------------------------------------------------------------------------------------
+
+  .membership-option {
+    position: relative;
+    min-width: 0;
+  }
+
+  // the native checkbox stays in the page (focus, keyboard, screen readers), but is replaced visually by the tile
+  .membership-option__input,
+  .membership-fee__input {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .membership-option__label {
+    margin: 0;
+    padding: 0.7rem 0.85rem;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: $textColor;
+    line-height: 1.3;
+    cursor: pointer;
+    user-select: none;
+    background-color: #fff;
+    border: 1px solid $borderColor;
+    border-radius: $radius;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+      border-color: $brightBlue;
+      box-shadow: $shadow;
+      transform: translateY(-1px);
+    }
+  }
+
+  .membership-option__box {
+    flex: 0 0 auto;
+    width: 1.4rem;
+    height: 1.4rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 0.75rem;
+    background-color: #fff;
+    border: 2px solid #b6c5d1;
+    border-radius: 4px;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+
+    .fa {
+      transform: scale(0);
+      transition: transform 0.18s ease;
+    }
+  }
+
+  .membership-option__text {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  .membership-option__name {
+    font-size: 0.95rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .membership-option__meta {
+    color: $textMuted;
+    font-size: 0.8rem;
+
+    .fa {
+      margin-right: 0.15rem;
+      font-size: 0.75rem;
+      opacity: 0.8;
+    }
+  }
+
+  // kind of the group, e.g. "Kurs"
+  .membership-option__badge {
+    margin-left: 0.3rem;
+    padding: 0.1rem 0.4rem;
+    display: inline-block;
+    color: $brightBlue;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1.3;
+    text-transform: uppercase;
+    vertical-align: middle;
+    background-color: $paleBlue;
+    border-radius: $radiusSm;
+  }
+
+  // selected
+  .membership-option__input:checked + .membership-option__label {
+    background-color: $paleBlue;
+    border-color: $brightBlue;
+    box-shadow: inset 0 0 0 1px $brightBlue;
+
+    .membership-option__box {
+      background-color: $brightBlue;
+      border-color: $brightBlue;
+
+      .fa {
+        transform: scale(1);
+      }
+    }
+
+    .membership-option__name {
+      color: $darkBlue;
+    }
+
+    .membership-option__badge {
+      background-color: #fff;
+    }
+  }
+
+  // keyboard focus
+  .membership-option__input:focus-visible + .membership-option__label {
+    outline: 2px solid $lightBlue;
+    outline-offset: 2px;
+  }
+
+  // the passive membership is highlighted in the accent color of its card
+  .membership-department--passive .membership-option__input:checked + .membership-option__label {
+    border-color: $accentYellow;
+    box-shadow: inset 0 0 0 1px $accentYellow;
+    background-color: rgba($accentYellow, 0.12);
+
+    .membership-option__box {
+      background-color: $accentYellow;
+      border-color: $accentYellow;
+      color: $deepBlue;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .membership-department,
+    .membership-department::before,
+    .membership-department__icon,
+    .membership-option__label,
+    .membership-option__box,
+    .membership-option__box .fa,
+    .membership-fee__label,
+    .membership-fee__label::before,
+    .membership-fee__icon,
+    .membership-fee__radio,
+    .membership-fee__radio .fa {
+      transition: none;
+    }
+
+    .membership-option__label:hover,
+    .membership-fee__label:hover {
+      transform: none;
+    }
+  }
+
+  // -------------------------------------------------------------------------------------------------------------------
+  // Fee classes: one card per class, exactly one can be chosen (radio buttons)
+  // -------------------------------------------------------------------------------------------------------------------
+
   .membership-fees {
     margin-bottom: 1rem;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: minmax(0, 1fr);
+    @media (min-width: 576px) {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+    }
+  }
+
+  .membership-fee {
+    position: relative;
+    min-width: 0;
+  }
+
+  // the radio button covers the card (the validation message of the browser points to the card), but is invisible
+  .membership-fee__input {
+    width: 100%;
+    height: 100%;
+  }
+
+  .membership-fee__label {
+    position: relative;
+    margin: 0;
+    padding: 1.15rem 1rem 1rem;
+    width: 100%;
+    height: 100%;
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 2rem;
+    flex-direction: column;
+    gap: 0.2rem;
+    overflow: hidden;
+    color: $textColor;
+    line-height: 1.3;
+    cursor: pointer;
+    user-select: none;
+    background-color: $mistBlue;
+    border: 1px solid $borderColor;
+    border-radius: $radius;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+
+    // accent bar on top of the card
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 3px;
+      background: $borderColor;
+      transition: background 0.2s ease;
+    }
+
+    &:hover {
+      border-color: $brightBlue;
+      box-shadow: $shadow;
+      transform: translateY(-1px);
+    }
+  }
+
+  // icon on the left, round selection indicator on the right
+  .membership-fee__head {
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .membership-fee__icon {
+    width: 2.4rem;
+    height: 2.4rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: $brightBlue;
+    font-size: 1.1rem;
+    background-color: $paleBlue;
+    border-radius: 50%;
+    transition: color 0.2s ease, background-color 0.2s ease;
+  }
+
+  // round (not square like the checkboxes of the groups): only one fee class can be chosen
+  .membership-fee__radio {
+    width: 1.5rem;
+    height: 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 0.75rem;
+    background-color: #fff;
+    border: 2px solid #b6c5d1;
+    border-radius: 50%;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+
+    .fa {
+      transform: scale(0);
+      transition: transform 0.18s ease;
+    }
+  }
+
+  .membership-fee__title {
+    color: $darkBlue;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .membership-fee__description {
+    color: $textMuted;
+    font-size: 0.85rem;
+  }
+
+  // selected
+  .membership-fee__input:checked + .membership-fee__label {
+    background-color: $paleBlue;
+    border-color: $brightBlue;
+    box-shadow: $shadow, inset 0 0 0 1px $brightBlue;
+
+    &::before {
+      background: linear-gradient(90deg, $brightBlue, $lightBlue);
+    }
+
+    .membership-fee__icon {
+      color: #fff;
+      background-color: $brightBlue;
+    }
+
+    .membership-fee__radio {
+      background-color: $brightBlue;
+      border-color: $brightBlue;
+
+      .fa {
+        transform: scale(1);
+      }
+    }
+  }
+
+  // keyboard focus
+  .membership-fee__input:focus-visible + .membership-fee__label {
+    outline: 2px solid $lightBlue;
+    outline-offset: 2px;
   }
 
   // -------------------------------------------------------------------------------------------------------------------

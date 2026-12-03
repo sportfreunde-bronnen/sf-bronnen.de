@@ -205,6 +205,11 @@ What is filled in:
 The PDF has no form fields, therefore the texts are written at fixed positions on top of the original pages (`site/plugins/sfb-membership/src/MembershipPdf.php`).
 **If the PDF form is replaced by a new version, the coordinates in `MembershipPdf` and the groups / fee classes in `MembershipApplication` have to be adapted.**
 The groups (with their group numbers) are defined in `MembershipApplication::DEPARTMENTS`.
+In the form every department is a card with selectable tiles (`site/templates/membership.php`): the title of a group is split into name, label and trainer
+(`(Kurs) Zumba | Edith Zagst` -> "Zumba", label "Kurs", trainer "Edith Zagst"), the icon of a department (Font Awesome) is set in `$departmentIcons` of the template
+and a department with more than four groups is shown as wide card. The cards are highlighted and show the number of the selected groups with `public/assets/js/membership.js`.
+The fee classes (`MembershipApplication::FEE_CLASSES`) are shown as cards in the same style, but as radio buttons (round indicator): exactly one fee class can be chosen.
+Icon (`$feeIcons`) and short description (`$feeDescriptions`) of a fee class are set in the template; a fee class without an entry gets the default icon and no description.
 
 The PDF is created with [FPDI](https://github.com/Setasign/FPDI) and [TCPDF](https://tcpdf.org) (`composer install`). The signature font
 "Herr Von Muellerhoff" (SIL Open Font License, see `site/plugins/sfb-membership/fonts/OFL.txt`) is converted to the TCPDF font format

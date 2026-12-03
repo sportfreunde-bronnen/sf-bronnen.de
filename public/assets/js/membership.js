@@ -3,6 +3,7 @@
  *
  * Progressive enhancement: the form also works without JavaScript, the server validates everything again.
  * - The passive membership and the groups exclude each other
+ * - The department cards show the number of the selected groups and are highlighted
  * - The additional family members are only shown for the fee class "Familienbeitrag" and can be added and removed
  * - The name of the account holder can be taken over from the personal data
  * - IBAN and BIC are formatted
@@ -40,6 +41,31 @@
       });
     });
   }
+
+  // ---------------------------------------------------------------------------------------------------------------
+  // Department cards: highlighted and number of the selected groups
+  // ---------------------------------------------------------------------------------------------------------------
+
+  var departments = form.querySelectorAll('[data-membership-department]');
+
+  var refreshDepartments = function () {
+    departments.forEach(function (department) {
+      var selected = department.querySelectorAll('input[type="checkbox"]:checked').length;
+      var count = department.querySelector('[data-membership-count]');
+
+      department.classList.toggle('is-active', selected > 0);
+
+      if (count) {
+        count.hidden = selected === 0;
+        count.textContent = selected;
+        count.title = selected + ' gewählt';
+      }
+    });
+  };
+
+  // runs after the handlers of the checkboxes above (the event bubbles up to the form)
+  form.addEventListener('change', refreshDepartments);
+  refreshDepartments();
 
   // ---------------------------------------------------------------------------------------------------------------
   // Additional family members
