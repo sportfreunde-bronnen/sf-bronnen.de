@@ -96,6 +96,22 @@ The row itself is the snippet `site/snippets/card-slider.php`, the cards are its
 
 Run `npm run build` in `frontend/` after a change of the styles.
 
+## Topic filter of the article overviews
+
+The "Aktuelles" overview pages (template `aktuelles`) and the press page (template `press`) filter their grid by topic with the same bar (`site/snippets/news-filter.php`):
+
+- One chip per topic, all texts in uppercase (like the chips on the photo cards), with the number of articles of the topic in a small badge. The first chip "Alles" shows everything.
+  The active chip is dark blue with a yellow badge, the hovered chip gets a blue border (the lift only for devices with a mouse). The styles are in `frontend/src/sass/components/_articles.scss` (`.news-filter`, `.article-filter-chip`).
+- The numbers come from the server: `AktuellesPage::getTagCounts()` and `PressPage::getTagCounts()` (same topics and order as `getUsedTags()`).
+- The chips are buttons with the group name in `data-group`. The page filters its grid with the Shuffle plugin (small script at the end of `templates/aktuelles.php` and `templates/press.php`);
+  `public/assets/js/news-filter.js` (loaded via the `scripts` option of the footer) marks the clicked chip as active (`active` class and `aria-pressed`).
+  A link with `?tag=<topic>` opens the page with this chip active.
+- On small screens (below 768px) the chips are one row to swipe instead of several lines. `news-filter.js` brings the active chip into view and sets `has-more-start` / `has-more-end`, which fade the edges while more chips are hidden.
+- The bar is deliberately a `div` and no `<nav>`: `public/assets/js/custom.js` pins every `<nav>` element to the top of the window while scrolling.
+- The press page needs the topics of an article without blanks around them (`PressPage::getNewsGroupsAsShuffleArray()` trims them), otherwise a topic after a comma is not found by the filter.
+
+Run `npm run build` in `frontend/` after a change of the styles.
+
 ## Slides on the start page
 
 The boxes below the welcome text are the field "Slides" of the start page (`site/blueprints/pages/home.yml`, output in `site/templates/home.php`).

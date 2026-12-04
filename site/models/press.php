@@ -20,6 +20,21 @@ class PressPage extends RoleAwarePage
     }
 
     /**
+     * Get all used tags for the page with the number of articles of each tag (for the filter of the overview)
+     *
+     * @return int[] number of articles by tag, in the order of getUsedTags()
+     */
+    public function getTagCounts()
+    {
+        $articles = $this->articles()->toStructure();
+        $counts = [];
+        foreach ($this->getUsedTags() as $tag) {
+            $counts[trim($tag)] = $articles->filterBy('tags', trim($tag), ',')->count();
+        }
+        return $counts;
+    }
+
+    /**
      * Returns the active tag group
      */
     public function getActiveTagGroup()
@@ -38,7 +53,7 @@ class PressPage extends RoleAwarePage
     public function getNewsGroupsAsShuffleArray($structure)
     {
         $tags = $structure->tags();
-        $tags = explode(',', $tags);
+        $tags = array_map('trim', explode(',', $tags));
         return sprintf('["all","%s"]', implode('","', $tags));
     }
 }

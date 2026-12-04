@@ -38,7 +38,7 @@ Homebannertext: Unsere <span>Werte</span>
 Slides:
 
 -
-  active: true
+  active: 'true'
   title: 'Location zum Feiern gesucht?'
   text: 'Wir haben da was - unser SVZ!'
   textposition: left
@@ -49,7 +49,7 @@ Slides:
   externallink: ''
   buttontext: 'Jetzt informieren und mieten'
 -
-  active: true
+  active: 'true'
   title: 'Neu: Hatha Yoga'
   text: 'Unser neuer Yoga Kurs ab 18.02.2027'
   textposition: left
@@ -60,7 +60,7 @@ Slides:
   externallink: ''
   buttontext: 'Jetzt informieren'
 -
-  active: true
+  active: 'true'
   title: 'Sportfreunde Fanshop'
   text: 'Auf der Suche nach SFB Merch oder Geschenken? Viel Spaß beim Shoppen!'
   textposition: left
@@ -70,7 +70,7 @@ Slides:
   externallink: 'https://fanshop.sf-bronnen.de'
   buttontext: 'Zum Fanshop'
 -
-  active: true
+  active: 'false'
   title: Photovoltaikanlage
   text: 'Für Interessierte stellen wir die aktuellen Echtzeit Leistungsdaten unserer 44,8 kWp PV-Anlage öffentlich zur Verfügung'
   textposition: left

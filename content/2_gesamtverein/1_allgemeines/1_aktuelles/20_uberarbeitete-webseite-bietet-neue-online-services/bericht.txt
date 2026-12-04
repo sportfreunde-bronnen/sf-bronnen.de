@@ -6,7 +6,7 @@ Datum: 2026-11-10
 
 ----
 
-Author: - user://e2hYcP58
+Author: - 'user://e2hYcP58'
 
 ----
 
@@ -14,11 +14,11 @@ Author2: MB
 
 ----
 
-Teaserimage: - file://rsvulsk3ga12yodq
+Teaserimage: - 'file://rsvulsk3ga12yodq'
 
 ----
 
-Textimages: 
+Textimages: - 'file://rsvulsk3ga12yodq'
 
 ----
 

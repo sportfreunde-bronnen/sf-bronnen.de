@@ -6,13 +6,8 @@
         <?= $page->text()->kirbytext();?>
         <?php $articles = $page->articles()->toStructure();?>
         <?php if ($articles->count() > 0): ?>
-            <div class="text-center mt-4">
-                <ul class="list-unstyled list-inline" id="article-filter">
-                    <li class="list-inline-item"><a href="#" class="btn animation<?= ('all' === $page->getActiveTagGroup()) ? ' active' : '';?>" data-group="all">Alles</a></li>
-                    <?php foreach ($page->getUsedTags() as $tag): ?>
-                        <li class="list-inline-item"><a href="#" class="btn animation<?= ($tag === $page->getActiveTagGroup()) ? ' active' : '';?>" data-group="<?= $tag; ?>"><?= $tag; ?></a></li>
-                    <?php endforeach; ?>
-                </ul>
+            <div class="mt-4">
+                <?php snippet('news-filter', ['tags' => $page->getTagCounts(), 'total' => $articles->count(), 'active' => $page->getActiveTagGroup()]); ?>
             </div>
             <div class="row blog-post" id="article-grid">
                 <?php foreach ($articles as $article): ?>
@@ -42,7 +37,7 @@
         <?php endif; ?>
     </div>
 </div>
-<?php snippet('footer'); ?>
+<?php snippet('footer', ['scripts' => ['news-filter']]); ?>
 <script>
   $(function() {
 
@@ -64,10 +59,8 @@
       initialSort: $sortObject
     });
 
-    $('#article-filter li a').click(function (e) {
-      // set active class
-      $('#article-filter li a').removeClass('active');
-      $(this).addClass('active');
+    // the active chip is set by news-filter.js
+    $('#article-filter [data-group]').click(function (e) {
       // get group name from clicked item
       var groupName = $(this).attr('data-group');
       // reshuffle grid

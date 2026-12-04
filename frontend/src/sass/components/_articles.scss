@@ -131,44 +131,191 @@
   }
 }
 
-// Filter chips
-ul#article-filter {
-  margin: 0 0 1.25rem;
+// Topic filter of the article overviews (snippet news-filter, behaviour in news-filter.js): one chip per topic, uppercase
+// like the chips on the photo cards, with the number of articles. Wide screens wrap the chips, small screens get one row
+// to swipe whose edges fade out as long as more chips are hidden.
+.news-filter {
+  position: relative;
+  margin: 0 0 1.75rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem 1.5rem;
+}
+
+.news-filter-label {
+  padding-top: 0.55rem;
+  flex: none;
+  color: $textMuted;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+
+  .fa {
+    margin-right: 0.5rem;
+    color: $brightBlue;
+  }
+}
+
+.news-filter-list {
+  margin: 0;
   padding: 0;
+  position: relative;
+  min-width: 0;
+  flex: 1 1 auto;
   display: flex;
   flex-wrap: wrap;
+  gap: 0.6rem;
+  list-style: none;
 
   li {
-    margin: 0 0.5rem 0.65rem 0;
+    margin: 0;
     padding: 0;
     display: block;
   }
+}
 
-  li a.btn {
-    padding: 0.35rem 1.1rem;
-    color: $darkBlue;
-    font-size: 0.92rem;
-    font-weight: 500;
-    cursor: pointer;
-    background-color: $mistBlue;
-    border: 1px solid $borderColor;
-    border-radius: 999px;
-    box-shadow: none;
-    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+.article-filter-chip {
+  height: 2.3rem;
+  margin: 0;
+  padding: 0 0.4rem 0 1.05rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: $darkBlue;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  background-color: #fff;
+  border: 1px solid $borderColor;
+  border-radius: 999px;
+  box-shadow: $shadowSm;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease, transform 0.25s ease;
+
+  &:focus-visible {
+    outline: 2px solid $brightBlue;
+    outline-offset: 3px;
   }
 
-  li a.btn:hover,
-  li a.btn:focus,
-  li a.btn.active {
+  &.active {
     color: #fff;
-    outline: none;
-    background-color: $brightBlue;
-    border-color: $brightBlue;
-  }
-
-  li a.btn.active {
     background-color: $darkBlue;
     border-color: $darkBlue;
+    box-shadow: 0 6px 16px rgba($deepBlue, 0.28);
+  }
+
+  // the lift is for the mouse, a touch device would keep it after the tap
+  @media (hover: hover) {
+    &:hover {
+      color: $brightBlue;
+      border-color: $brightBlue;
+      box-shadow: 0 6px 14px rgba($deepBlue, 0.14);
+      transform: translateY(-2px);
+
+      .article-filter-count {
+        color: #fff;
+        background-color: $brightBlue;
+      }
+    }
+
+    &.active:hover {
+      color: #fff;
+      background-color: $darkBlue;
+      border-color: $darkBlue;
+      box-shadow: 0 8px 18px rgba($deepBlue, 0.32);
+
+      .article-filter-count {
+        color: $darkBlue;
+        background-color: $accentYellow;
+      }
+    }
+  }
+}
+
+.article-filter-count {
+  min-width: 1.55rem;
+  height: 1.55rem;
+  padding: 0 0.45rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: $brightBlue;
+  font-size: 0.72rem;
+  letter-spacing: 0;
+  background-color: $paleBlue;
+  border-radius: 999px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+
+  .article-filter-chip.active & {
+    color: $darkBlue;
+    background-color: $accentYellow;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .news-filter {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .news-filter-label {
+    padding-top: 0;
+  }
+
+  .news-filter-list {
+    width: 100%;
+    // the row scrolls and clips, so it keeps the room for the shadow of the chips
+    margin: -0.35rem 0 -0.45rem;
+    padding: 0.35rem 0.25rem 0.9rem;
+    flex: none;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding: 0 1rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    li {
+      flex: none;
+      scroll-snap-align: start;
+    }
+  }
+
+  // news-filter.js: more chips are hidden at the end and/or the start of the row
+  .news-filter.has-more-end .news-filter-list {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+  }
+
+  .news-filter.has-more-start .news-filter-list {
+    -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(to left, #000 calc(100% - 2.5rem), transparent);
+  }
+
+  .news-filter.has-more-start.has-more-end .news-filter-list {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .article-filter-chip {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
   }
 }
 
