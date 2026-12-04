@@ -5,4 +5,4 @@ fields:
     type: textarea
     label: Einleitung
     size: medium
-    help: Kurzer Text oberhalb des Formulars. Die Empfängeradresse wird in der config.php eingestellt (sfb.svz.recipient).
+    help: Kurzer Text oberhalb des Formulars. Die Empfängeradresse wird in der config.php eingestellt (sfb.svz.recipient), optional auch eine BCC-Adresse (sfb.svz.bcc).

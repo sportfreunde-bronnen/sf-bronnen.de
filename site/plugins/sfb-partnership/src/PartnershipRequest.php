@@ -11,6 +11,7 @@ use Kirby\Toolkit\V;
  *
  * Options (see sfb-partnership/index.php):
  * - sfb.partnership.recipient: e-mail address which receives the requests
+ * - sfb.partnership.bcc:       optional, e-mail address(es) which receive a blind copy of every request
  */
 class PartnershipRequest
 {
@@ -80,6 +81,38 @@ class PartnershipRequest
         $recipient = trim($recipient);
 
         return $recipient !== '' && V::email($recipient) ? $recipient : null;
+    }
+
+    /**
+     * E-mail addresses which receive a blind copy (BCC) of every request (option sfb.partnership.bcc).
+     * The option is a single address, several addresses separated by comma/semicolon or a list of addresses.
+     * Invalid addresses are ignored.
+     *
+     * @return string[]
+     */
+    public static function bcc(): array
+    {
+        $bcc = static::option('bcc');
+
+        if (is_string($bcc)) {
+            $bcc = preg_split('/[\s,;]+/', $bcc, -1, PREG_SPLIT_NO_EMPTY);
+        }
+
+        if (!is_array($bcc)) {
+            return [];
+        }
+
+        $addresses = [];
+
+        foreach ($bcc as $address) {
+            $address = is_string($address) ? trim($address) : '';
+
+            if ($address !== '' && V::email($address)) {
+                $addresses[strtolower($address)] ??= $address;
+            }
+        }
+
+        return array_values($addresses);
     }
 
     /**

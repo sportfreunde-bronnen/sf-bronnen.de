@@ -16,6 +16,9 @@ Kirby::plugin('sfb/membership', [
         // e-mail address of the membership administration which receives the applications (page 'Mitglied werden').
         // Set 'sfb.membership.recipient' in the (gitignored) site/config/config.php. As long as it is empty the form rejects every submission.
         'recipient' => null,
+        // optional: e-mail address(es) which receive a blind copy (BCC) of every application, a single address,
+        // several addresses separated by comma or a list. Set 'sfb.membership.bcc' in the (gitignored) site/config/config.php.
+        'bcc' => null,
         // path of the PDF form which is filled in. Empty: data/beitrittserklarung_stand_03.2026.pdf in the project folder
         'template' => null,
     ],

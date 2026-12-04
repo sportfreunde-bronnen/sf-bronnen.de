@@ -35,6 +35,11 @@ class MembershipMailAction extends PhpMailerAction
 
             $mail = $this->createMailer('sf-bronnen.de - Mitgliedsantrag');
             $mail->addAddress($recipient);
+
+            foreach (\MembershipApplication::bcc() as $bcc) {
+                $mail->addBCC($bcc);
+            }
+
             $mail->addReplyTo($application['email'], $name);
             $mail->isHTML(true);
             $mail->Subject = 'Neuer Mitgliedsantrag: ' . $name;

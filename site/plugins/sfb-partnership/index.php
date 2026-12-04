@@ -15,6 +15,9 @@ Kirby::plugin('sfb/partnership', [
         // e-mail address which receives the partnership requests (page 'Partnerschaft' below 'Förderverein').
         // Set 'sfb.partnership.recipient' in the (gitignored) site/config/config.php. As long as it is empty the form rejects every submission.
         'recipient' => null,
+        // optional: e-mail address(es) which receive a blind copy (BCC) of every request, a single address,
+        // several addresses separated by comma or a list. Set 'sfb.partnership.bcc' in the (gitignored) site/config/config.php.
+        'bcc' => null,
     ],
     // rules of the form fields, see site/controllers/partnership.php
     'validators' => [

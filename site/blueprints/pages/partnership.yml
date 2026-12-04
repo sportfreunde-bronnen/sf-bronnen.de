@@ -6,5 +6,5 @@ fields:
     type: textarea
     label: Einleitung
     size: medium
-    help: Kurzer Text oberhalb des Formulars. Die Empfängeradresse der Anfragen wird in der config.php eingestellt (sfb.partnership.recipient).
+    help: Kurzer Text oberhalb des Formulars. Die Empfängeradresse der Anfragen wird in der config.php eingestellt (sfb.partnership.recipient), optional auch eine BCC-Adresse (sfb.partnership.bcc).
   people: fields/people

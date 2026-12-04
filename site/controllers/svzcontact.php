@@ -4,7 +4,7 @@ use Uniform\Form;
 /**
  * Contact form of the Sportvereinszentrum (SVZ).
  *
- * The recipient is configured in the config.php (option sfb.svz.recipient), see SvzMailAction.
+ * The recipient is configured in the config.php (option sfb.svz.recipient, optional blind copy: sfb.svz.bcc), see SvzMailAction.
  */
 return function ($site, $pages, $page) {
     $packages = array_keys(SvzPage::PACKAGES);

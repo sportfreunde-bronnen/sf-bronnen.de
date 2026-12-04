@@ -12,6 +12,7 @@ use Kirby\Toolkit\V;
  *
  * Options (see sfb-membership/index.php):
  * - sfb.membership.recipient: e-mail address of the membership administration which receives the applications
+ * - sfb.membership.bcc:       optional, e-mail address(es) which receive a blind copy of every application
  * - sfb.membership.template:  path of the PDF form (default: data/beitrittserklarung_stand_03.2026.pdf)
  */
 class MembershipApplication
@@ -127,6 +128,38 @@ class MembershipApplication
         $recipient = trim($recipient);
 
         return $recipient !== '' && V::email($recipient) ? $recipient : null;
+    }
+
+    /**
+     * E-mail addresses which receive a blind copy (BCC) of every application (option sfb.membership.bcc).
+     * The option is a single address, several addresses separated by comma/semicolon or a list of addresses.
+     * Invalid addresses are ignored.
+     *
+     * @return string[]
+     */
+    public static function bcc(): array
+    {
+        $bcc = static::option('bcc');
+
+        if (is_string($bcc)) {
+            $bcc = preg_split('/[\s,;]+/', $bcc, -1, PREG_SPLIT_NO_EMPTY);
+        }
+
+        if (!is_array($bcc)) {
+            return [];
+        }
+
+        $addresses = [];
+
+        foreach ($bcc as $address) {
+            $address = is_string($address) ? trim($address) : '';
+
+            if ($address !== '' && V::email($address)) {
+                $addresses[strtolower($address)] ??= $address;
+            }
+        }
+
+        return array_values($addresses);
     }
 
     /**

@@ -30,6 +30,11 @@ class PartnershipMailAction extends PhpMailerAction
 
             $mail = $this->createMailer('sf-bronnen.de - Partnerschaft');
             $mail->addAddress($recipient);
+
+            foreach (\PartnershipRequest::bcc() as $bcc) {
+                $mail->addBCC($bcc);
+            }
+
             $mail->addReplyTo($request['email'], $request['ansprechpartner']);
             $mail->isHTML(true);
             $mail->Subject = $this->subject($request);

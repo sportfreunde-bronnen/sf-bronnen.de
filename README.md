@@ -221,9 +221,11 @@ The domain is configurable in the (gitignored) `site/config/config.php`:
 // 'sfb.svz.page' => 'gesamtverein/allgemeines/svz',
 // recipient of the requests of the SVZ contact form, as long as it is empty the form rejects every submission
 'sfb.svz.recipient' => 'svz@example.com',
+// optional, blind copy (BCC) of every request: one address, several addresses separated by comma or a list
+// 'sfb.svz.bcc' => 'archiv@example.com, vorstand@example.com',
 ```
 
-The nested notation (`'sfb' => ['svz' => ['host' => '...', 'recipient' => '...']]`) is supported as well.
+The nested notation (`'sfb' => ['svz' => ['host' => '...', 'recipient' => '...', 'bcc' => '...']]`) is supported as well.
 
 ### SVZ contact form
 
@@ -291,11 +293,13 @@ The recipient is configurable in the (gitignored) `site/config/config.php`, as l
 ```php
 // e-mail address of the membership administration which receives the applications
 'sfb.membership.recipient' => 'mitglieder@example.com',
+// optional, blind copy (BCC) of every application: one address, several addresses separated by comma or a list
+// 'sfb.membership.bcc' => 'archiv@example.com, vorstand@example.com',
 // optional, path of the PDF form, default: data/beitrittserklarung_stand_03.2026.pdf in the project folder
 // 'sfb.membership.template' => '/path/to/beitrittserklaerung.pdf',
 ```
 
-The nested notation (`'sfb' => ['membership' => ['recipient' => '...']]`) is supported as well.
+The nested notation (`'sfb' => ['membership' => ['recipient' => '...', 'bcc' => '...']]`) is supported as well.
 
 What is filled in:
 
@@ -334,9 +338,11 @@ The recipient is configurable in the (gitignored) `site/config/config.php`, as l
 ```php
 // e-mail address which receives the partnership requests
 'sfb.partnership.recipient' => 'foerderverein@example.com',
+// optional, blind copy (BCC) of every request: one address, several addresses separated by comma or a list
+// 'sfb.partnership.bcc' => 'archiv@example.com, vorstand@example.com',
 ```
 
-The nested notation (`'sfb' => ['partnership' => ['recipient' => '...']]`) is supported as well.
+The nested notation (`'sfb' => ['partnership' => ['recipient' => '...', 'bcc' => '...']]`) is supported as well.
 
 The offers are defined in `PartnershipRequest::INTERESTS` (plugin `sfb-partnership`). **If the offers of the Förderverein change, this list has to be adapted.**
 The texts of the page and the contact person are editable in the panel (page "Partnerschaft" below "Förderverein").

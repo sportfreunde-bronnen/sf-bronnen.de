@@ -14,6 +14,7 @@ use Kirby\Toolkit\V;
  * - sfb.svz.mainUrl:   URL of the main site, optional (default: the SVZ host without its first label)
  * - sfb.svz.page:      id of the SVZ page
  * - sfb.svz.recipient: e-mail address which receives the requests of the SVZ contact form
+ * - sfb.svz.bcc:       optional, e-mail address(es) which receive a blind copy of every request of the SVZ contact form
  *
  * The feature is only active for requests to the SVZ host or to the main host. Requests to any
  * other host (e.g. localhost:1949 of the docker setup) behave exactly as before.
@@ -219,6 +220,38 @@ class SvzDomain
         $recipient = trim($recipient);
 
         return $recipient !== '' && V::email($recipient) ? $recipient : null;
+    }
+
+    /**
+     * E-mail addresses which receive a blind copy (BCC) of every request of the SVZ contact form (option sfb.svz.bcc).
+     * The option is a single address, several addresses separated by comma/semicolon or a list of addresses.
+     * Invalid addresses are ignored.
+     *
+     * @return string[]
+     */
+    public static function bcc(): array
+    {
+        $bcc = static::option('bcc');
+
+        if (is_string($bcc)) {
+            $bcc = preg_split('/[\s,;]+/', $bcc, -1, PREG_SPLIT_NO_EMPTY);
+        }
+
+        if (!is_array($bcc)) {
+            return [];
+        }
+
+        $addresses = [];
+
+        foreach ($bcc as $address) {
+            $address = is_string($address) ? trim($address) : '';
+
+            if ($address !== '' && V::email($address)) {
+                $addresses[strtolower($address)] ??= $address;
+            }
+        }
+
+        return array_values($addresses);
     }
 
     /**

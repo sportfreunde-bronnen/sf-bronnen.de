@@ -10,4 +10,4 @@ fields:
     type: textarea
     label: Einleitung
     size: medium
-    help: Kurzer Text oberhalb des Formulars. Die Empfängeradresse des Antrags wird in der config.php eingestellt (sfb.membership.recipient).
+    help: Kurzer Text oberhalb des Formulars. Die Empfängeradresse des Antrags wird in der config.php eingestellt (sfb.membership.recipient), optional auch eine BCC-Adresse (sfb.membership.bcc).

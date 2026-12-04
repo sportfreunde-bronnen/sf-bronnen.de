@@ -17,6 +17,9 @@ Kirby::plugin('sfb/svz', [
         // e-mail address which receives the requests of the SVZ contact form (subpage 'anfrage' of the SVZ page).
         // Set 'sfb.svz.recipient' in the (gitignored) site/config/config.php. As long as it is empty the form rejects every submission.
         'recipient' => null,
+        // optional: e-mail address(es) which receive a blind copy (BCC) of every request of the SVZ contact form, a single address,
+        // several addresses separated by comma or a list. Set 'sfb.svz.bcc' in the (gitignored) site/config/config.php.
+        'bcc' => null,
     ],
     // Kirby only looks up templates directly in site/templates, so the templates grouped in site/templates/svz are registered here
     'templates' => [

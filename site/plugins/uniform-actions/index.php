@@ -109,6 +109,11 @@ class SvzMailAction extends PhpMailerAction
 
             $mail = $this->createMailer('sf-bronnen.de - SVZ Anfrage');
             $mail->addAddress($recipient);
+
+            foreach (\SvzDomain::bcc() as $bcc) {
+                $mail->addBCC($bcc);
+            }
+
             $mail->addReplyTo($rawData['email'], trim($rawData['vorname'] . ' ' . $rawData['nachname']));
 
             $mail->isHTML(true);
