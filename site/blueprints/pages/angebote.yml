@@ -4,19 +4,11 @@ options:
   url: false
   delete: false
 columns:
-  main:
-    width: 2/3
-    fields: {}
   sidebar:
-    width: 1/3
     fields:
       pages:
         label: Seiten
         type: pagelist
         status: all
-        layout: list
+        layout: cards
         blueprints: kurs
-      files:
-        label: Dateien
-        type: filelist
-        layout: list
