@@ -23,6 +23,16 @@ $isDarts = (string)$page->parents()->last()?->title()->lower() === 'darts';
     <?php endif; ?>
 
     <link href="/assets/images/sfb/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon" />
+    <?php // web app: the site can be saved on the home screen of a phone (manifest, icons, service worker with offline page), see public/manifest.webmanifest and public/sw.js ?>
+    <link href="/assets/images/sfb/icons/icon-192.png" rel="icon" type="image/png" sizes="192x192">
+    <link href="/assets/images/sfb/icons/apple-touch-icon.png" rel="apple-touch-icon">
+    <link href="/manifest.webmanifest" rel="manifest">
+    <meta name="theme-color" content="#004869">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="SFB">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <script src="/assets/js/pwa.js?d=<?= filemtime('assets/js/pwa.js');?>" defer></script>
     <link href="/assets/css/sfb.css?d=<?= filemtime('assets/css/sfb.css');?>" rel="stylesheet">
     <link href="/assets/fonts/font-awesome/css/font-awesome.min.css" rel="stylesheet">
     <link href="/assets/js/plugins/magnific-popup/magnific-popup.css" rel="stylesheet">

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#004869">
+    <title>Keine Verbindung - Sportfreunde Bronnen</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            background: #004869;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        main {
+            max-width: 26rem;
+        }
+
+        img {
+            display: block;
+            width: 7rem;
+            height: 7rem;
+            margin: 0 auto 1.5rem;
+            border-radius: 1.25rem;
+        }
+
+        h1 {
+            margin: 0 0 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        p {
+            margin: 0 0 1.75rem;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        button {
+            padding: 0.75rem 2rem;
+            border: 0;
+            border-radius: 2px;
+            background: #ffb703;
+            color: #00222f;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button:hover, button:focus {
+            background: #ffc933;
+        }
+    </style>
+</head>
+<body>
+<main>
+    <img src="/assets/images/sfb/icons/icon-192.png" width="192" height="192" alt="Wappen der Sportfreunde Bronnen">
+    <h1>Keine Verbindung</h1>
+    <p>Die Seite konnte nicht geladen werden, da dein Gerät gerade nicht mit dem Internet verbunden ist. Bitte prüfe deine Verbindung und versuche es erneut.</p>
+    <button type="button" onclick="window.location.reload()">Erneut versuchen</button>
+</main>
+<script>
+    // reload automatically as soon as the connection is back
+    window.addEventListener('online', function () {
+        window.location.reload();
+    });
+</script>
+</body>
+</html>

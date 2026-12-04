@@ -398,6 +398,39 @@ Options (all optional, in the `config.php`):
 
 To refresh the data immediately delete the folder `storage/cache/<host>/sfb/dvos` (the folder name depends on the host name).
 
+## Web app (save the website on the phone)
+
+The website can be saved on the home screen of a phone and then opens like an app (without the address bar of the browser).
+
+|File|Description|
+|---|---|
+|`public/manifest.webmanifest`|web app manifest: name ("Sportfreunde Bronnen"), short name under the icon ("SFB"), start page, colors and icons|
+|`public/sw.js`|service worker: shows `public/offline.html` if a page cannot be loaded without internet connection. Pages and files are **not** cached, so visitors never see outdated content|
+|`public/offline.html`|small, self-contained page for the offline case|
+|`public/assets/js/pwa.js`|registers the service worker (included in `snippets/header.php`)|
+|`public/assets/images/sfb/icons/`|app icons (192 px, 512 px, maskable 512 px for round Android masks, `apple-touch-icon.png` for iOS)|
+|`design/app-icons/`|sources of the icons (`src/*.svg`) and the script to export them|
+
+The manifest, the theme color and the icons are linked in the `<head>` of `snippets/header.php`. The service worker has to stay in the root directory (`/sw.js`), otherwise it cannot control the pages of the site.
+The web app needs HTTPS (or `localhost`), `docker/site.conf` delivers `/sw.js` with `Cache-Control: no-cache`, so a new version is picked up quickly.
+
+### Install on the phone
+
+- **Android (Chrome)**: menu (three dots) -> "App installieren" / "Zum Startbildschirm hinzufügen"
+- **iPhone / iPad (Safari)**: share button -> "Zum Home-Bildschirm"
+
+### Change name, colors or icons
+
+- Name, short name and colors: `public/manifest.webmanifest` (`theme_color` is also set in `snippets/header.php` and `public/offline.html`). Browsers load a changed manifest again after a while, a saved app may have to be removed and added again.
+- Icons: change `design/app-icons/src/icon.svg` / `icon-maskable.svg` (or the crest `public/assets/images/sfb/logo.svg`) and export the PNG files again
+  (Node.js 20 or newer and Google Chrome / Chromium needed, no npm packages):
+
+```bash
+node design/app-icons/build.mjs
+```
+
+- Offline page or precached files: after a change of `public/offline.html` increase `VERSION` in `public/sw.js`, so the old cache is replaced.
+
 ## Role based page permissions ("Seitenrechte")
 
 Kirby only knows page permissions (`access`, `list`, `read`, `update`, ...) per user role **and page template**, they are never page specific and are not inherited by subpages.

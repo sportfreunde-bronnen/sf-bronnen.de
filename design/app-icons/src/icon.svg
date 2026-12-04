@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- App icon (purpose "any" and apple-touch-icon): crest on the dark blue of the header. The crest is 348 px high (68 % of the icon). -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#004869"/>
+  <image xlink:href="../../../public/assets/images/sfb/logo.svg" x="99.2" y="82" width="313.6" height="348" preserveAspectRatio="xMidYMid meet"/>
+</svg>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Maskable app icon: Android crops the icon with a mask (circle, rounded square, ...), so everything important has to stay inside the
+     safe zone (a circle with 80 % of the icon diameter). The crest is 276 px high (54 %), its corners are at 0.36 of the icon size from the center. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#004869"/>
+  <image xlink:href="../../../public/assets/images/sfb/logo.svg" x="132.9" y="118" width="248.7" height="276" preserveAspectRatio="xMidYMid meet"/>
+</svg>
