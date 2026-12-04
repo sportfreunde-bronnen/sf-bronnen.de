@@ -592,44 +592,71 @@
     }
   }
 
+  // Compact chips (icon and name next to each other). On phones they wrap into as few rows as possible and share the
+  // free room of their row; on tablets and small desktops they sit in an even grid of three columns and on wide
+  // desktops in one row of six equally wide columns (narrower columns would be too tight for "Gesamtverein").
+  // (.news-filter and .news-filter-label are also used by the article overviews, see components/_articles.scss: the
+  // layout is reset here.)
   .news-filter {
-    margin-bottom: 1.75rem;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.75rem;
-    @include media-breakpoint-up(sm) {
-      grid-template-columns: repeat(3, 1fr);
+    margin-bottom: 1.25rem;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 0.5rem;
+    @include media-breakpoint-between(sm, xl) {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
     @include media-breakpoint-up(lg) {
-      grid-template-columns: repeat(6, 1fr);
+      margin-bottom: 1.5rem;
+    }
+    @include media-breakpoint-up(xl) {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
     }
   }
 
   .news-filter-card {
     margin: 0;
-    padding: 1rem 0.5rem 0.9rem;
-    display: flex;
-    flex-direction: column;
+    padding: 0.3rem 0.9rem 0.3rem 0.3rem;
+    flex: 1 1 auto;
+    display: inline-flex;
     align-items: center;
+    justify-content: center;
     color: $darkBlue;
     font-family: inherit;
-    font-size: 1rem;
+    font-size: 0.95rem;
     font-weight: 600;
     line-height: 1.2;
-    text-align: center;
+    text-align: left;
     cursor: pointer;
     background-color: #fff;
     border: 1px solid $borderColor;
-    border-radius: $radius;
+    border-radius: 999px;
     box-shadow: $shadowSm;
     transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    @include media-breakpoint-up(lg) {
+      padding: 0.35rem 1.1rem 0.35rem 0.35rem;
+      font-size: 1rem;
+    }
 
     &:hover,
     &:focus-visible {
       border-color: $brightBlue;
       box-shadow: $shadow;
       outline: none;
-      transform: translateY(-3px);
+      transform: translateY(-2px);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $brightBlue;
+      outline-offset: 2px;
+    }
+
+    // a chip alone in the last row of the phone layout keeps its size instead of stretching over the whole width
+    &:last-child {
+      flex-grow: 0;
     }
 
     &.is-active {
@@ -641,17 +668,34 @@
   }
 
   .news-filter-icon {
-    margin-bottom: 0.55rem;
-    width: 2.6rem;
-    height: 2.6rem;
+    margin-right: 0.5rem;
+    width: 2rem;
+    height: 2rem;
+    flex: 0 0 auto;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     color: $brightBlue;
-    font-size: 1.15rem;
+    font-size: 0.95rem;
     background-color: $paleBlue;
     border-radius: 50%;
     transition: background-color 0.2s ease, color 0.2s ease;
+    @include media-breakpoint-up(lg) {
+      margin-right: 0.6rem;
+      width: 2.2rem;
+      height: 2.2rem;
+      font-size: 1rem;
+    }
+  }
+
+  // the label takes the colour of the chip (the global label style of the article filter is grey and uppercase)
+  .news-filter-card .news-filter-label {
+    padding: 0;
+    color: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    letter-spacing: 0;
+    text-transform: none;
   }
 
   .news-filter-card.is-active .news-filter-icon {
