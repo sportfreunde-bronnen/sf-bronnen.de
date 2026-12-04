@@ -3,6 +3,8 @@
  *
  * 1. Parallax: the photo behind the introduction moves a little slower than the content while scrolling
  * 2. Filter of the news by area ("Gesamtverein", "Fußball", ...)
+ *
+ * The sliders of the news and the events are driven by card-slider.js.
  */
 
 /**
@@ -86,7 +88,7 @@
   }
 
   var filter = root.querySelector('[data-news-filter]');
-  var grid = root.querySelector('[data-news-grid]');
+  var grid = root.querySelector('[data-card-track]');
   var empty = root.querySelector('[data-news-empty]');
   var archive = root.querySelector('[data-news-archive]');
   if (!filter || !grid) {
@@ -124,10 +126,14 @@
       empty.hidden = shown > 0;
     }
 
+    // lets the news slider start at the first card and update its controls
+    grid.dispatchEvent(new CustomEvent('cards:change'));
+
     if (archive) {
       var url = button.getAttribute('data-archive-url');
       var link = archive.querySelector('a');
-      archive.hidden = area === 'all' || !url;
+      // no button for "all areas", for an area without an archive page and for an area without any news (e.g. "Aikido")
+      archive.hidden = area === 'all' || !url || shown === 0;
       if (url && link) {
         link.setAttribute('href', url);
         link.textContent = button.getAttribute('data-archive-label') || 'Alle Beiträge';

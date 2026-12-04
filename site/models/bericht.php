@@ -42,6 +42,17 @@ class BerichtPage extends DownloadsPage
     }
 
     /**
+     * Title of the area (top level page, e.g. "Fußball") the article belongs to
+     *
+     * @return string
+     */
+    public function getAreaTitle()
+    {
+        $area = $this->parents()->last();
+        return $area ? (string)$area->title() : '';
+    }
+
+    /**
      * Returns the name of the author (internal or external)
      *
      * @return string

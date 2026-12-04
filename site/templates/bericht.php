@@ -84,16 +84,16 @@ $imageCaption = static function ($image) {
             <section class="post-related">
                 <div class="container ps-sm-0 pe-sm-0">
                     <h2 class="blog-section-title">Auch interessant</h2>
-                    <div class="row">
+                    <?php snippet('card-slider', ['label' => 'Weitere Beiträge'], slots: true); ?>
                         <?php foreach ($related as $post): ?>
-                            <div class="col-12 col-md-6 col-lg-4 post-related-item">
-                                <?php snippet('post-card', ['post' => $post]); ?>
+                            <div class="card-slider-item">
+                                <?php snippet('news-slide', ['post' => $post, 'areaTitle' => $post->getAreaTitle()]); ?>
                             </div>
                         <?php endforeach; ?>
-                    </div>
+                    <?php endsnippet(); ?>
                 </div>
             </section>
         <?php endif; ?>
     </article>
 </div>
-<?php snippet('footer'); ?><?php snippet('close'); ?>
+<?php snippet('footer', ['scripts' => ['card-slider']]); ?><?php snippet('close'); ?>

@@ -15,6 +15,7 @@ $exterior = $page->image('svz_footer.jpg');
 
 // sketch of the floor plan with the dimensions of the rooms (subpage with the template svzplan)
 $floorplan = $page->children()->template('svzplan')->first();
+$downloads = $page->children()->template('svzdownloads')->first();
 ?>
 
 <div class="svz-band svz-band--mist">
@@ -26,6 +27,7 @@ $floorplan = $page->children()->template('svzplan')->first();
             <div class="svz-actions">
                 <a href="#verfuegbarkeit" data-svz-tab="verfuegbarkeit" class="svz-btn svz-btn--primary"><i class="fa fa-calendar-check-o" aria-hidden="true"></i> Verfügbarkeit prüfen</a>
                 <a href="#preise" data-svz-tab="preise" class="svz-btn svz-btn--outline"><i class="fa fa-eur" aria-hidden="true"></i> Preise ansehen</a>
+                <a href="<?= $downloads->url();?>" class="svz-btn svz-btn--outline"><i class="fa fa-download" aria-hidden="true"></i> Downloads</a>
             </div>
         </div>
 

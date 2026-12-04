@@ -66,11 +66,11 @@ class MembershipApplication
         'gymnastik' => [
             'title' => 'Gymnastik/Fitness',
             'groups' => [
-                '7002' => '(Kurs) Rückenfit | Ulrike Walser',
                 '7005' => 'Bodystyling | Edith Zagst',
                 '7006' => 'SFB SchulKIDS | Nadine Stehle',
                 '7007' => 'Spielturnen | Conny Wilhelm',
                 '7008' => 'Eltern+Kind Turnen | Oli Maunz',
+                '7002' => '(Kurs) Rückenfit | Ulrike Walser',
                 '7010' => '(Kurs) Zumba | Edith Zagst',
                 '7013' => '(Kurs) Zwergen Turnen | Bianca Leiprecht',
                 'sonstiges' => 'Sonstiges',

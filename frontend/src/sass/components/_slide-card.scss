@@ -1,0 +1,423 @@
+// Photo cards in a slider: articles (snippet news-slide) and events (snippet event-slide) on the start page and in the box
+// "Auch interessant" of the article and event pages. The row (snippet card-slider) snaps card by card and is a plain
+// scroll container, so it works without JavaScript too (public/assets/js/card-slider.js adds the controls).
+// The scope keeps the weight of the selectors the cards had as part of the start page, so the legacy theme rules do not win.
+
+:is(.template--home, .page--bericht, .page--veranstaltung) {
+  // -------------------------------------------------------------------------------------------------------------------
+  // Slider: a row of cards which snaps card by card (swipe, drag, arrow buttons or arrow keys)
+  // -------------------------------------------------------------------------------------------------------------------
+
+  // the controls are revealed by JavaScript (and the news filter hides cards), the pages do not all share a global rule
+  .card-slider [hidden] {
+    display: none !important;
+  }
+
+  .card-slider {
+    // room around the track for the shadow and the lift of the cards (the track clips its content)
+    --card-bleed: 0.9rem;
+    --card-gap: 1.5rem;
+    position: relative;
+  }
+
+  .card-slider-track {
+    position: relative;
+    margin: -0.5rem calc(var(--card-bleed) * -1) -0.75rem;
+    padding: 0.5rem var(--card-bleed) 1.75rem;
+    display: flex;
+    gap: var(--card-gap);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--card-bleed);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $brightBlue;
+      outline-offset: -2px;
+    }
+
+    // while the mouse drags the row, the snapping would fight the movement
+    &.is-dragging {
+      cursor: grabbing;
+      user-select: none;
+      scroll-snap-type: none;
+    }
+  }
+
+  // Cards per view: one with a peek of the next card on small screens, then 2, 3 and 4
+  .card-slider-item {
+    min-width: 0;
+    flex: 0 0 86%;
+    scroll-snap-align: start;
+    @include media-breakpoint-up(sm) {
+      flex-basis: 62%;
+    }
+    @include media-breakpoint-up(md) {
+      flex-basis: calc((100% - var(--card-gap)) / 2);
+    }
+    @include media-breakpoint-up(lg) {
+      flex-basis: calc((100% - 2 * var(--card-gap)) / 3);
+    }
+    @include media-breakpoint-up(xxl) {
+      flex-basis: calc((100% - 3 * var(--card-gap)) / 4);
+    }
+
+    &.is-entering {
+      animation: home-fade-in 0.4s ease both;
+    }
+  }
+
+  .slide-card {
+    position: relative;
+    padding: 1.25rem;
+    height: 100%;
+    min-height: 25rem;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #fff;
+    background: linear-gradient(135deg, $darkBlue 0%, $brightBlue 100%);
+    border-radius: $radiusLg;
+    box-shadow: $shadow;
+    // keeps the photo and the gradient (negative z-index) above the card background but below the text
+    isolation: isolate;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+    @include media-breakpoint-up(lg) {
+      padding: 1.5rem;
+      min-height: 28rem;
+    }
+
+    // readability of the text on any photo: dark towards the bottom, a little at the top for the chips
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        linear-gradient(to bottom, rgba($deeperBlue, 0.4) 0%, rgba($deeperBlue, 0) 28%),
+        linear-gradient(to top, rgba($deeperBlue, 0.94) 0%, rgba($deeperBlue, 0.7) 38%, rgba($deeperBlue, 0.08) 75%);
+      transition: opacity 0.3s ease;
+    }
+
+    // yellow accent line which grows from the left
+    &::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 4px;
+      background: $accentYellow;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.4s ease;
+    }
+
+    &:hover,
+    &:focus-within {
+      box-shadow: $shadowLg;
+      transform: translateY(-6px);
+
+      &::after {
+        transform: scaleX(1);
+      }
+
+      .slide-card-media {
+        transform: scale(1.07);
+      }
+
+      .slide-card-more .fa {
+        margin-left: 0.9rem;
+      }
+    }
+  }
+
+  .slide-card-media {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    user-select: none;
+    transition: transform 0.8s ease;
+  }
+
+  // Chips on top of the photo: the area is highlighted, the topic is frosted glass
+  .slide-card-tags {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+
+    li {
+      padding: 0.2rem 0.8rem;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      line-height: 1.5;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background-color: rgba(#fff, 0.2);
+      border: 1px solid rgba(#fff, 0.25);
+      border-radius: 999px;
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+    }
+
+    .slide-card-area {
+      color: $darkBlue;
+      background-color: $accentYellow;
+      border-color: $accentYellow;
+    }
+  }
+
+  .slide-card-content {
+    margin-top: auto;
+    padding-top: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .slide-card-date {
+    margin-bottom: 0.55rem;
+    color: rgba(#fff, 0.85);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    .fa {
+      margin-right: 0.45rem;
+      color: $accentYellow;
+    }
+  }
+
+  .slide-card-title {
+    margin: 0 0 0.6rem;
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-shadow: 0 2px 12px rgba($deeperBlue, 0.5);
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    /*! autoprefixer: ignore next */
+    -webkit-box-orient: vertical;
+    @include media-breakpoint-up(lg) {
+      font-size: 1.6rem;
+    }
+
+    &::after {
+      content: none;
+    }
+
+    a,
+    a:hover,
+    a:focus {
+      color: #fff;
+    }
+
+    a:focus-visible {
+      outline: none;
+
+      &::after {
+        outline: 3px solid $accentYellow;
+        outline-offset: -3px;
+      }
+    }
+  }
+
+  .slide-card-excerpt {
+    margin: 0;
+    color: rgba(#fff, 0.88);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    /*! autoprefixer: ignore next */
+    -webkit-box-orient: vertical;
+  }
+
+  .slide-card-more {
+    margin-top: 1rem;
+    display: inline-flex;
+    align-items: center;
+    color: $accentYellow;
+    font-size: 0.95rem;
+    font-weight: 600;
+
+    .fa {
+      margin-left: 0.5rem;
+      transition: margin-left 0.2s ease;
+    }
+  }
+
+  // Events: date badge in the corner of the photo and a list with date, time and place below the text
+  .slide-card-badge {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    min-width: 3.6rem;
+    padding: 0.45rem 0.6rem 0.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: $darkBlue;
+    line-height: 1;
+    text-align: center;
+    background-color: #fff;
+    border-top: 4px solid $accentYellow;
+    border-radius: $radiusSm;
+    box-shadow: $shadow;
+    @include media-breakpoint-up(lg) {
+      top: 1.5rem;
+      right: 1.5rem;
+    }
+  }
+
+  .slide-card-badge-day {
+    font-family: 'Saira Semi Condensed', sans-serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+  }
+
+  .slide-card-badge-month {
+    margin-top: 0.25rem;
+    color: $brightBlue;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  // the chips must not run below the badge
+  .slide-card--event .slide-card-tags {
+    padding-right: 4.75rem;
+  }
+
+  .slide-card-meta {
+    margin: 0.9rem 0 0;
+    padding: 0.8rem 0 0;
+    width: 100%;
+    list-style: none;
+    border-top: 1px solid rgba(#fff, 0.25);
+
+    li {
+      margin: 0 0 0.3rem;
+      padding: 0;
+      display: flex;
+      align-items: baseline;
+      color: rgba(#fff, 0.92);
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    .fa {
+      width: 1.5rem;
+      flex: 0 0 auto;
+      color: $accentYellow;
+    }
+  }
+
+  // Progress bar and arrow buttons below the row
+  .card-slider-controls {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .card-slider-progress {
+    position: relative;
+    height: 4px;
+    flex: 1;
+    overflow: hidden;
+    background-color: $paleBlue;
+    border-radius: 2px;
+  }
+
+  .card-slider-progress-bar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(90deg, $darkBlue, $lightBlue);
+    border-radius: 2px;
+    transition: left 0.15s linear, width 0.2s ease;
+  }
+
+  .card-slider-buttons {
+    display: flex;
+    gap: 0.6rem;
+  }
+
+  .card-slider-btn {
+    margin: 0;
+    padding: 0;
+    width: 2.9rem;
+    height: 2.9rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: $darkBlue;
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+    background-color: #fff;
+    border: 1px solid $borderColor;
+    border-radius: 50%;
+    box-shadow: $shadowSm;
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+
+    &:hover:not(:disabled),
+    &:focus-visible {
+      color: #fff;
+      background: linear-gradient(135deg, $darkBlue 0%, $brightBlue 100%);
+      border-color: transparent;
+      box-shadow: $shadow;
+      outline: none;
+    }
+
+    &:disabled {
+      cursor: default;
+      opacity: 0.4;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.template--home, .page--bericht, .page--veranstaltung) {
+    .card-slider-item.is-entering {
+      animation: none;
+    }
+
+    .slide-card,
+    .slide-card::after,
+    .slide-card-media {
+      transition: none;
+    }
+  }
+}

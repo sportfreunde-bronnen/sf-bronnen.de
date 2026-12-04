@@ -104,6 +104,7 @@ fields:
       verfügbaren Platz (auf kleinen Bildschirmen untereinander). Ein einzelner Slide nimmt die ganze Breite ein.
       Die Reihenfolge kann per Drag and Drop angepasst werden. Bilder werden zugeschnitten, das Motiv sollte daher
       mittig liegen. Empfohlen: Querformat, mindestens 1200 Pixel breit.
+      Mit dem Schalter "Aktiv" kann ein Slide vorübergehend ausgeblendet werden, ohne ihn zu löschen.
     type: structure
     entry: >
       <b>{{title}}</b><br/>{{text}}
@@ -111,6 +112,14 @@ fields:
       infos:
         label: Informationen
         type: headline
+      active:
+        label: Aktiv
+        type: toggle
+        default: true
+        text:
+          - Nein
+          - Ja
+        help: Nur aktive Slides werden auf der Startseite angezeigt. Inaktive Slides bleiben gespeichert.
       title:
         label: Überschrift
         type: text

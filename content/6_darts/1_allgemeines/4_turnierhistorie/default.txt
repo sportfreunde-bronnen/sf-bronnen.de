@@ -2,6 +2,10 @@ Title: Turnierhistorie
 
 ----
 
+Folder: false
+
+----
+
 Headline: 
 
 ----

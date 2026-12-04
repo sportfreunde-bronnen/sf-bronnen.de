@@ -124,14 +124,14 @@ $overviewUrl = $site->url() . '#veranstaltungen';
             <section class="post-related">
                 <div class="container ps-sm-0 pe-sm-0">
                     <h2 class="blog-section-title">Auch interessant</h2>
-                    <div class="row">
-                        <div class="col-12 col-md-6 col-lg-4 post-related-item">
-                            <?php snippet('event-card', ['event' => $related]); ?>
+                    <?php snippet('card-slider', ['label' => 'Weitere Veranstaltungen'], slots: true); ?>
+                        <div class="card-slider-item">
+                            <?php snippet('event-slide', ['event' => $related]); ?>
                         </div>
-                    </div>
+                    <?php endsnippet(); ?>
                 </div>
             </section>
         <?php endif; ?>
     </article>
 </div>
-<?php snippet('footer'); ?><?php snippet('close'); ?>
+<?php snippet('footer', ['scripts' => ['card-slider']]); ?><?php snippet('close'); ?>

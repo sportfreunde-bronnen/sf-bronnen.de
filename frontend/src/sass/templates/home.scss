@@ -566,26 +566,6 @@
     background-color: #fff;
   }
 
-  .news-grid,
-  .event-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
-    gap: 1.5rem;
-  }
-
-  .news-grid-item {
-    min-width: 0;
-
-    &.is-entering {
-      animation: home-fade-in 0.4s ease both;
-    }
-  }
-
-  .post-tags .post-tag--area {
-    color: #fff;
-    background-color: $brightBlue;
-  }
-
   .news-empty,
   .event-empty {
     margin: 0;
@@ -603,7 +583,7 @@
   }
 
   // -------------------------------------------------------------------------------------------------------------------
-  // Upcoming events (the cards themselves: components/_event-card.scss)
+  // Upcoming events (the slider and its cards: components/_slide-card.scss)
   // -------------------------------------------------------------------------------------------------------------------
 
   .home-events {
@@ -650,10 +630,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .template--home {
-    .news-grid-item.is-entering {
-      animation: none;
-    }
-
     .home-slide-media {
       transition: none;
     }

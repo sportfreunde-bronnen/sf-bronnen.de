@@ -19,7 +19,7 @@ $isDarts = $isDarts ?? false;
             <ul class="mh-social list-unstyled mb-0">
                 <?php snippet('social-links', ['itemClass' => 'mh-social-item']); ?>
             </ul>
-            <p class="mh-department mb-0"><span class="mh-department-dot" aria-hidden="true"></span><?php snippet('department'); ?></p>
+            <p class="mh-department mb-0"><?php snippet('department'); ?></p>
         </div>
     </div>
 </div>

@@ -1,5 +1,8 @@
 <?php
-$slides = $page->slides()->toStructure();
+// only active slides are shown, slides without the switch (saved before it existed) count as active
+$slides = $page->slides()->toStructure()->filter(function ($slide) {
+    return $slide->active()->toBool(true);
+});
 $slideCount = $slides->count();
 $areas = $page->getAreaLinks();
 $newsAreas = $page->getNewsAreas();
@@ -126,17 +129,17 @@ $events = $page->getNextEvents();
                     <?php endforeach; ?>
                 </div>
 
-                <div class="news-grid" data-news-grid>
+                <?php snippet('card-slider', ['label' => 'Aktuelle Beiträge'], slots: true); ?>
                     <?php $i = 0; foreach ($news as $post): $i++; ?>
                         <?php
                         $areaSlug = $page->getAreaSlug($post);
                         $areaTitle = isset($newsAreas[$areaSlug]) ? $newsAreas[$areaSlug]['title'] : (string)$post->parents()->last()?->title();
                         ?>
-                        <div class="news-grid-item" data-area="<?= $areaSlug;?>"<?= ($i > $newsLimit) ? ' hidden' : '';?>>
-                            <?php snippet('post-card', ['post' => $post, 'areaTitle' => $areaTitle]); ?>
+                        <div class="card-slider-item" data-area="<?= $areaSlug;?>"<?= ($i > $newsLimit) ? ' hidden' : '';?>>
+                            <?php snippet('news-slide', ['post' => $post, 'areaTitle' => $areaTitle]); ?>
                         </div>
                     <?php endforeach; ?>
-                </div>
+                <?php endsnippet(); ?>
 
                 <p class="news-empty" data-news-empty<?= ($news->count() > 0) ? ' hidden' : '';?>>Für diesen Bereich gibt es aktuell keine Beiträge.</p>
                 <p class="news-archive" data-news-archive hidden><a class="btn btn-1" href="#"></a></p>
@@ -147,11 +150,13 @@ $events = $page->getNextEvents();
             <div class="container">
                 <h2 class="blog-section-title">Kommende Veranstaltungen</h2>
                 <?php if ($events->isNotEmpty()): ?>
-                    <div class="event-grid">
+                    <?php snippet('card-slider', ['label' => 'Kommende Veranstaltungen'], slots: true); ?>
                         <?php foreach ($events as $event): ?>
-                            <?php snippet('event-card', ['event' => $event]); ?>
+                            <div class="card-slider-item">
+                                <?php snippet('event-slide', ['event' => $event]); ?>
+                            </div>
                         <?php endforeach; ?>
-                    </div>
+                    <?php endsnippet(); ?>
                 <?php else: ?>
                     <p class="event-empty">Aktuell sind keine Veranstaltungen geplant.</p>
                 <?php endif; ?>
@@ -161,4 +166,4 @@ $events = $page->getNextEvents();
     </div>
 
 </div>
-<?php snippet('footer', ['scripts' => ['home']]); ?><?php snippet('close'); ?>
+<?php snippet('footer', ['scripts' => ['card-slider', 'home']]); ?><?php snippet('close'); ?>
