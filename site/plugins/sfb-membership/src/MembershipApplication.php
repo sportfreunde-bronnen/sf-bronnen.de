@@ -40,13 +40,6 @@ class MembershipApplication
      * 'sonstiges' stands for the entry "Sonstiges" of the PDF form.
      */
     public const DEPARTMENTS = [
-        'aikido' => [
-            'title' => 'Aikido',
-            'groups' => [
-                '8001' => 'Aktive Aikido',
-                '8002' => 'Jugend Aikido',
-            ],
-        ],
         'fussball' => [
             'title' => 'Fußball',
             'groups' => [
@@ -61,6 +54,13 @@ class MembershipApplication
             'groups' => [
                 '9001' => 'Erwachsene Darts',
                 '9002' => 'Jugendliche Darts',
+            ],
+        ],
+        'aikido' => [
+            'title' => 'Aikido',
+            'groups' => [
+                '8001' => 'Aktive Aikido',
+                '8002' => 'Jugend Aikido',
             ],
         ],
         'gymnastik' => [

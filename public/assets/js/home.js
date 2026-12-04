@@ -2,7 +2,8 @@
  * Start page
  *
  * 1. Parallax: the photo behind the introduction moves a little slower than the content while scrolling
- * 2. Filter of the news by area ("Gesamtverein", "Fußball", ...)
+ * 2. Introduction text: shortened on small screens, "Weiterlesen" opens it
+ * 3. Filter of the news by area ("Gesamtverein", "Fußball", ...)
  *
  * The sliders of the news and the events are driven by card-slider.js.
  */
@@ -69,6 +70,60 @@
   }
 
   update();
+
+})();
+
+/**
+ * Introduction text on small screens
+ *
+ * Below the large breakpoint the text is shortened to a few lines (CSS, only if <html> has the class home-js) so the quick
+ * links below it come into view without scrolling. The button opens and closes the whole text again. If the text is short
+ * enough to be shown completely anyway, the button is dropped. From the large breakpoint on the text is always shown in full.
+ */
+(function () {
+
+  'use strict';
+
+  var root = document.querySelector('[data-intro-more]');
+  var text = root && root.querySelector('[data-intro-text]');
+  var button = root && root.querySelector('[data-intro-toggle]');
+  if (!text || !button) {
+    return;
+  }
+
+  var label = button.querySelector('[data-intro-toggle-label]');
+
+  function set(open) {
+    root.classList.toggle('is-open', open);
+    button.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (label) {
+      label.textContent = open ? 'Weniger anzeigen' : 'Weiterlesen';
+    }
+  }
+
+  // Is there anything to reveal? Only measurable while the text is shortened, so not while it is open.
+  function measure() {
+    if (root.classList.contains('is-open')) {
+      return;
+    }
+    root.classList.remove('is-short');
+    if (text.scrollHeight <= text.clientHeight + 1) {
+      root.classList.add('is-short');
+    }
+  }
+
+  button.addEventListener('click', function () {
+    set(!root.classList.contains('is-open'));
+  });
+
+  // a link in the shortened text which gets the focus (keyboard) must not stay hidden
+  text.addEventListener('focusin', function () {
+    set(true);
+  });
+
+  window.addEventListener('resize', measure);
+  window.addEventListener('load', measure);
+  measure();
 
 })();
 

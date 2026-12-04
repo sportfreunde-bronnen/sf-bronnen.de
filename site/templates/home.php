@@ -11,6 +11,8 @@ $newsLimit = HomePage::NEWS_LIMIT;
 $events = $page->getNextEvents();
 ?>
 <?php snippet('header'); ?>
+<?php // marks that JavaScript is available: only then the introduction is shortened on small screens (see home.js), without it the whole text is shown ?>
+<script>document.documentElement.classList.add('home-js');</script>
 <div class="template--home">
     <div class="page">
 
@@ -23,8 +25,13 @@ $events = $page->getNextEvents();
                         <?php if ($page->zitat()->isNotEmpty()): ?>
                             <p class="lead"><?= esc((string)$page->zitat());?></p>
                         <?php endif; ?>
-                        <div class="home-intro-text">
-                            <?= $page->text()->kirbytext(); ?>
+                        <div class="home-intro-more" data-intro-more>
+                            <div class="home-intro-text" id="home-intro-text" data-intro-text>
+                                <?= $page->text()->kirbytext(); ?>
+                            </div>
+                            <button type="button" class="home-intro-toggle" aria-expanded="false" aria-controls="home-intro-text" data-intro-toggle>
+                                <span data-intro-toggle-label>Weiterlesen</span><i class="fa fa-angle-down" aria-hidden="true"></i>
+                            </button>
                         </div>
                     </div>
                     <?php if ($areas): ?>
