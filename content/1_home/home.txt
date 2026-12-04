@@ -39,17 +39,6 @@ Slides:
 
 -
   active: 'true'
-  title: 'Location zum Feiern gesucht?'
-  text: 'Wir haben da was - unser SVZ!'
-  textposition: left
-  sliderimage:
-    - 'file://7DBTWdRCRQ6H48JD'
-  internallink:
-    - 'page://CTiBBmnrhRlQJEKg'
-  externallink: ''
-  buttontext: 'Jetzt informieren und mieten'
--
-  active: 'true'
   title: 'Neu: Hatha Yoga'
   text: 'Unser neuer Yoga Kurs ab 18.02.2027'
   textposition: left
@@ -59,6 +48,17 @@ Slides:
     - 'page://qkbtl4jlywvstyrx'
   externallink: ''
   buttontext: 'Jetzt informieren'
+-
+  active: 'true'
+  title: 'Location zum Feiern gesucht?'
+  text: 'Wir haben da was - unser SVZ!'
+  textposition: left
+  sliderimage:
+    - 'file://7DBTWdRCRQ6H48JD'
+  internallink:
+    - 'page://CTiBBmnrhRlQJEKg'
+  externallink: ''
+  buttontext: 'Jetzt informieren und mieten'
 -
   active: 'true'
   title: 'Sportfreunde Fanshop'
