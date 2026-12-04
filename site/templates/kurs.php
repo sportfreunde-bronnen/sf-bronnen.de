@@ -111,7 +111,6 @@ $quote = $department?->zitate()->toStructure()->shuffle()->first();
                 <?php endif; ?>
 
                 <article class="kurs-fact kurs-fact--cta">
-                    <span class="kurs-fact__icon"><i class="fa fa-pencil-square-o" aria-hidden="true"></i></span>
                     <h3 class="kurs-fact__label">Anmeldung / Infos</h3>
                     <div class="kurs-fact__value"><?= $page->anmeldung()->kirbytext(); ?></div>
                     <?php if ($email || $phone): ?>

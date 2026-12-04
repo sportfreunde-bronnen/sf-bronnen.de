@@ -346,28 +346,12 @@ $kursNoticeText: #5c4300;
 
 // Registration card: highlighted call to action
 .kurs-fact--cta {
-  color: #fff;
-  background: linear-gradient(135deg, $darkBlue 0%, $brightBlue 100%);
-  border-color: transparent;
-  box-shadow: $shadow;
 
   .kurs-fact__icon {
     background: rgba(255, 255, 255, 0.18);
     box-shadow: none;
   }
 
-  .kurs-fact__label {
-    color: rgba(255, 255, 255, 0.75);
-  }
-
-  .kurs-fact__value {
-    color: #fff;
-
-    a {
-      color: #fff;
-      text-decoration: underline;
-    }
-  }
 }
 
 .kurs-actions {
@@ -454,7 +438,6 @@ $kursNoticeText: #5c4300;
       'icon label actions'
       'icon value actions';
     align-items: center;
-    column-gap: 1.25rem;
 
     .kurs-fact__icon {
       grid-area: icon;
