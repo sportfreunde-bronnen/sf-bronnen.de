@@ -1,6 +1,9 @@
 // Start page: slides as boxes, introduction, values, filterable news and upcoming events.
 // Shares its design language with the blog (components/_articles.scss): sober cards, hardly rounded corners, blue/yellow accents.
 
+// Room above the text of the introduction and between the text and the quick links below it: one value for all screen sizes
+$homeIntroSpace: 3rem;
+
 .template--home {
   p.lead {
     margin-bottom: 1rem;
@@ -209,8 +212,8 @@
   // light text stays readable (the photo itself: .home-intro-bg, the parallax effect: public/assets/js/home.js).
   .home-intro {
     position: relative;
-    // compact on small screens, so the quick links below the introduction come into view
-    padding: 2.25rem 0 2rem;
+    // the same room above and below the text on every screen size
+    padding: $homeIntroSpace 0;
     overflow: hidden;
     // same width as the gaps between the slides (.home-slides), so the photo and the slides are separated evenly
     border-bottom: 4px solid #fff;
@@ -218,11 +221,11 @@
     background-color: $deeperBlue;
     // keeps the photo and the darkening (negative z-index) above the page background but below the content
     isolation: isolate;
-    @include media-breakpoint-up(md) {
-      padding: 4rem 0 3.5rem;
-    }
-    @include media-breakpoint-up(lg) {
-      padding: 5.5rem 0 5rem;
+
+    // the quick links (.home-areas) are a bar on the lower edge: no room below it (their distance to the text is the
+    // margin of the bar)
+    &.home-intro--areas {
+      padding-bottom: 0;
     }
 
     // darkening: stronger towards the bottom, on large screens additionally behind the text on the left
@@ -262,10 +265,6 @@
       color: #fff;
       border-left-color: $accentYellow;
       text-shadow: 0 1px 10px rgba($deeperBlue, 0.5);
-    }
-
-    .home-areas {
-      box-shadow: $shadowLg;
     }
   }
 
@@ -331,10 +330,10 @@
 
   // Small screens: the text is shortened to a few lines with a fade-out and "Weiterlesen" opens it, so the quick links
   // below (.home-areas) are visible right away. Only with JavaScript (class home-js on <html>, toggle: home.js),
-  // otherwise the whole text is shown. From the large breakpoint on, where the quick links sit next to the text, the
-  // text is always shown in full.
+  // otherwise the whole text is shown. From the large breakpoint on, where there is room enough, the text is always
+  // shown in full.
   .home-intro-toggle {
-    margin-top: 0.4rem;
+    margin: 0.4rem 0 -0.35rem;
     padding: 0.35rem 0;
     display: none;
     align-items: center;
@@ -387,91 +386,96 @@
     }
   }
 
+  // The quick links are a bar below the text, directly on the lower edge of the introduction (the section has no bottom
+  // padding then, see .home-intro--areas), so it adjoins the slides below. It is as wide as the container, i.e. as the
+  // text. Blue and yellow like the photo section, but flat and plain: a single see-through blue tint (no gradient, no
+  // blur, no glow), so the photo of the club grounds shimmers through unchanged; the yellow edge on top, the yellow icons
+  // and the yellow title (the accent colour of the introduction, see the lead text and the links) make it stand out.
   .home-areas {
-    margin-top: 1.25rem;
-    padding: 1rem;
-    background-color: #fff;
-    border: 1px solid $borderColor;
-    border-radius: $radiusLg;
-    box-shadow: $shadow;
+    margin-top: $homeIntroSpace;
+    padding: 0.7rem 0 0.75rem;
+    color: #fff;
     @include media-breakpoint-up(sm) {
-      margin-top: 2.25rem;
-      padding: 1.5rem;
+      padding: 0.9rem 0 1rem;
     }
     @include media-breakpoint-up(lg) {
-      margin-top: 0.25rem;
+      padding: 1rem 0;
+      display: flex;
+      align-items: center;
     }
   }
 
-  .home-areas-title {
-    margin: 0 0 0.75rem;
-    color: $brightBlue;
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    @include media-breakpoint-up(sm) {
-      margin-bottom: 1.1rem;
-    }
-  }
-
+  // The entries share the free room of the bar (as many as the panel offers): two next to each other on phones, wrapping
+  // when a row gets too tight.
   .home-areas-list {
     margin: 0;
     padding: 0;
-    display: grid;
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
     gap: 0.5rem;
     list-style: none;
     @include media-breakpoint-up(sm) {
-      gap: 0.65rem;
+      gap: 0.75rem;
     }
-    @include media-breakpoint-between(sm, lg) {
-      grid-template-columns: repeat(2, 1fr);
+
+    li {
+      min-width: 0;
+      display: flex;
+      flex: 1 1 calc(50% - 0.25rem);
+      @include media-breakpoint-up(sm) {
+        flex-basis: 13rem;
+      }
     }
   }
 
   .home-area {
-    padding: 0.5rem 0.75rem;
+    padding: 0.4rem 0.5rem;
+    min-width: 0;
     display: flex;
+    flex: 1 1 auto;
     align-items: center;
-    color: $darkBlue;
-    font-size: 1rem;
+    color: #fff;
+    font-size: 0.95rem;
     font-weight: 600;
-    background-color: $mistBlue;
-    border: 1px solid transparent;
+    line-height: 1.2;
+    background-color: rgba(#fff, 0.1);
     border-radius: $radius;
-    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    transition: background-color 0.2s ease;
     @include media-breakpoint-up(sm) {
-      padding: 0.7rem 0.9rem;
+      padding: 0.5rem 0.9rem 0.5rem 0.6rem;
       font-size: 1.05rem;
     }
 
     &:hover,
     &:focus {
-      color: $darkBlue;
-      background-color: #fff;
-      border-color: $brightBlue;
-      box-shadow: $shadow;
-      transform: translateX(4px);
+      color: #fff;
+      background-color: rgba(#fff, 0.22);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $accentYellow;
+      outline-offset: 2px;
     }
   }
 
   .home-area-icon {
-    margin-right: 0.75rem;
-    width: 2.2rem;
-    height: 2.2rem;
+    margin-right: 0.5rem;
+    width: 1.9rem;
+    height: 1.9rem;
     flex: 0 0 auto;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: #fff;
-    font-size: 1rem;
-    background: linear-gradient(135deg, $brightBlue 0%, $darkBlue 100%);
+    color: $deeperBlue;
+    font-size: 0.9rem;
+    background-color: $accentYellow;
     border-radius: 50%;
     @include media-breakpoint-up(sm) {
-      margin-right: 0.9rem;
-      width: 2.5rem;
-      height: 2.5rem;
-      font-size: 1.05rem;
+      margin-right: 0.8rem;
+      width: 2.3rem;
+      height: 2.3rem;
+      font-size: 1rem;
     }
   }
 
@@ -479,10 +483,16 @@
     flex: 1;
   }
 
+  // phones: no room for the arrow next to the label
   .home-area-arrow {
-    color: $brightBlue;
+    margin-left: 0.5rem;
+    display: none;
+    color: $accentYellow;
     font-size: 1.5rem;
     transition: transform 0.2s ease;
+    @include media-breakpoint-up(sm) {
+      display: inline-block;
+    }
   }
 
   .home-area:hover .home-area-arrow,

@@ -16,44 +16,40 @@ $events = $page->getNextEvents();
 <div class="template--home">
     <div class="page">
 
-        <section class="home-intro">
+        <section class="home-intro<?= $areas ? ' home-intro--areas' : '';?>">
             <div class="home-intro-bg" data-parallax aria-hidden="true"></div>
             <div class="container">
-                <div class="row gx-xl-5">
-                    <div class="col-lg-7 home-intro-main home-reveal">
-                        <h2 class="home-title">Herzlich willkommen bei den <span>Sportfreunden Bronnen</span></h2>
-                        <?php if ($page->zitat()->isNotEmpty()): ?>
-                            <p class="lead"><?= esc((string)$page->zitat());?></p>
-                        <?php endif; ?>
-                        <div class="home-intro-more" data-intro-more>
-                            <div class="home-intro-text" id="home-intro-text" data-intro-text>
-                                <?= $page->text()->kirbytext(); ?>
-                            </div>
-                            <button type="button" class="home-intro-toggle" aria-expanded="false" aria-controls="home-intro-text" data-intro-toggle>
-                                <span data-intro-toggle-label>Weiterlesen</span><i class="fa fa-angle-down" aria-hidden="true"></i>
-                            </button>
-                        </div>
-                    </div>
-                    <?php if ($areas): ?>
-                        <div class="col-lg-5 col-xxl-4">
-                            <?php /* no <nav> element: custom.js pins every <nav> to the top of the window while scrolling */ ?>
-                            <div class="home-areas home-reveal" role="navigation" aria-label="Schnell zum Ziel">
-                                <h3 class="home-areas-title">Schnell zum Ziel</h3>
-                                <ul class="home-areas-list">
-                                    <?php foreach ($areas as $area): ?>
-                                        <li>
-                                            <a class="home-area" href="<?= esc($area['url']);?>" title="Zum Bereich <?= esc($area['title']);?>">
-                                                <span class="home-area-icon"><i class="fa <?= $area['icon'];?>"></i></span>
-                                                <span class="home-area-label"><?= esc($area['title']);?></span>
-                                                <i class="fa fa-angle-right home-area-arrow"></i>
-                                            </a>
-                                        </li>
-                                    <?php endforeach; ?>
-                                </ul>
-                            </div>
-                        </div>
+                <?php /* the text takes the whole width of the container, i.e. the same width as the quick links below */ ?>
+                <div class="home-intro-main home-reveal">
+                    <h2 class="home-title">Herzlich willkommen bei den <span>Sportfreunden Bronnen</span></h2>
+                    <?php if ($page->zitat()->isNotEmpty()): ?>
+                        <p class="lead"><?= esc((string)$page->zitat());?></p>
                     <?php endif; ?>
+                    <div class="home-intro-more" data-intro-more>
+                        <div class="home-intro-text" id="home-intro-text" data-intro-text>
+                            <?= $page->text()->kirbytext(); ?>
+                        </div>
+                        <button type="button" class="home-intro-toggle" aria-expanded="false" aria-controls="home-intro-text" data-intro-toggle>
+                            <span data-intro-toggle-label>Weiterlesen</span><i class="fa fa-angle-down" aria-hidden="true"></i>
+                        </button>
+                    </div>
                 </div>
+                <?php if ($areas): ?>
+                    <?php /* a bar below the text, directly on the lower edge of the introduction; no <nav> element: custom.js pins every <nav> to the top of the window while scrolling */ ?>
+                    <div class="home-areas home-reveal" role="navigation" aria-label="Schnell zum Ziel">
+                        <ul class="home-areas-list">
+                            <?php foreach ($areas as $area): ?>
+                                <li>
+                                    <a class="home-area" href="<?= esc($area['url']);?>" title="Zum Bereich <?= esc($area['title']);?>">
+                                        <span class="home-area-icon"><i class="fa <?= $area['icon'];?>"></i></span>
+                                        <span class="home-area-label"><?= esc($area['title']);?></span>
+                                        <i class="fa fa-angle-right home-area-arrow"></i>
+                                    </a>
+                                </li>
+                            <?php endforeach; ?>
+                        </ul>
+                    </div>
+                <?php endif; ?>
             </div>
         </section>
 
