@@ -1,9 +1,10 @@
-// Photo cards in a slider: articles (snippet news-slide) and events (snippet event-slide) on the start page and in the box
-// "Auch interessant" of the article and event pages. The row (snippet card-slider) snaps card by card and is a plain
-// scroll container, so it works without JavaScript too (public/assets/js/card-slider.js adds the controls).
+// Photo cards: articles (snippet news-slide) and events (snippet event-slide) as slider on the start page and in the box
+// "Auch interessant" of the article and event pages, the articles also as filterable grid on the article overview
+// ("Aktuelles", .page--blog). The row (snippet card-slider) snaps card by card and is a plain scroll container, so it
+// works without JavaScript too (public/assets/js/card-slider.js adds the controls).
 // The scope keeps the weight of the selectors the cards had as part of the start page, so the legacy theme rules do not win.
 
-:is(.template--home, .page--bericht, .page--veranstaltung) {
+:is(.template--home, .page--bericht, .page--veranstaltung, .page--blog) {
   // -------------------------------------------------------------------------------------------------------------------
   // Slider: a row of cards which snaps card by card (swipe, drag, arrow buttons or arrow keys)
   // -------------------------------------------------------------------------------------------------------------------
@@ -184,6 +185,10 @@
       color: $darkBlue;
       background-color: $accentYellow;
       border-color: $accentYellow;
+
+      .fa {
+        margin-right: 0.4rem;
+      }
     }
   }
 
@@ -268,6 +273,36 @@
     .fa {
       margin-left: 0.5rem;
       transition: margin-left 0.2s ease;
+    }
+  }
+
+  // Article overview: the filter plugin clips its container, but the shadow and the lift of the cards need room
+  #article-grid {
+    overflow: visible !important;
+  }
+
+  // Latest article of the overview: the card spans the whole width
+  .slide-card--featured {
+    min-height: 26rem;
+    @include media-breakpoint-up(lg) {
+      padding: 2.5rem 3rem;
+      min-height: 32rem;
+    }
+
+    .slide-card-content {
+      max-width: 46rem;
+    }
+
+    .slide-card-title {
+      font-size: 1.9rem;
+      @include media-breakpoint-up(lg) {
+        font-size: 2.6rem;
+      }
+    }
+
+    .slide-card-excerpt {
+      font-size: 1.05rem;
+      -webkit-line-clamp: 4;
     }
   }
 
@@ -409,7 +444,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :is(.template--home, .page--bericht, .page--veranstaltung) {
+  :is(.template--home, .page--bericht, .page--veranstaltung, .page--blog) {
     .card-slider-item.is-entering {
       animation: none;
     }

@@ -40,7 +40,7 @@ $overviewUrl = $site->url() . '#veranstaltungen';
         <div class="container ps-sm-0 pe-sm-0">
             <?php if ($image && !$imageBottom): ?>
                 <figure class="post-cover">
-                    <img src="<?= $image->resize(1500)->url();?>" alt="<?= esc($imageAlt);?>">
+                    <img src="<?= $image->resize(1500)->url();?>" alt="<?= esc($imageAlt);?>"<?= $image->focusStyle();?>>
                 </figure>
             <?php endif; ?>
 

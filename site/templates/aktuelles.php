@@ -4,39 +4,7 @@
     <div class="main-container container ps-sm-0 pe-sm-0 page--blog">
         <?php $firstArticle = $page->getArticles()->first();?>
         <?php if ($firstArticle): ?>
-            <?php
-            $firstTitle = (string)$firstArticle->title();
-            $firstTeaser = $firstArticle->teaserimage()->isNotEmpty() ? $firstArticle->teaserimage()->toFile() : null;
-            $firstTags = $firstArticle->getDisplayTags();
-            ?>
-            <article class="post-featured<?= $firstTeaser ? '' : ' post-featured--text'; ?>">
-                <?php if ($firstTeaser): ?>
-                    <a class="post-featured-media" href="<?= $firstArticle->url();?>" tabindex="-1" aria-hidden="true">
-                        <img src="<?= $firstTeaser->resize(1500)->url();?>" alt="Artikelbild - <?= esc($firstTitle);?> - Sportfreunde Bronnen">
-                    </a>
-                <?php endif; ?>
-                <div class="post-featured-body">
-                    <div class="post-featured-label"><i class="fa fa-star-o"></i> Neuester Beitrag</div>
-                    <?php if ($firstTags): ?>
-                        <ul class="post-tags">
-                            <?php foreach (array_slice($firstTags, 0, 3) as $tag): ?>
-                                <li><?= esc($tag);?></li>
-                            <?php endforeach; ?>
-                        </ul>
-                    <?php endif; ?>
-                    <h2 class="post-featured-title">
-                        <a href="<?= $firstArticle->url();?>" title="Zum Artikel: <?= esc($firstTitle);?>"><?= $firstTitle;?></a>
-                    </h2>
-                    <p class="post-featured-excerpt"><?= $firstArticle->getExcerpt(260);?></p>
-                    <div class="post-featured-footer">
-                        <div class="post-meta">
-                            <time datetime="<?= $firstArticle->getDateIso();?>"><i class="fa fa-calendar-o"></i><?= $firstArticle->getDateLong();?></time>
-                            <span><i class="fa fa-user-o"></i><?= esc($firstArticle->getAuthorName());?></span>
-                        </div>
-                        <a class="btn btn-1" href="<?= $firstArticle->url();?>" title="Zum Artikel: <?= esc($firstTitle);?>">Artikel lesen</a>
-                    </div>
-                </div>
-            </article>
+            <?php snippet('news-slide', ['post' => $firstArticle, 'featured' => true, 'tagLimit' => 3]); ?>
         <?php endif; ?>
 
         <h2 class="blog-section-title" id="archive--headline">Archiv</h2>
@@ -50,7 +18,7 @@
             <div class="row blog-post" id="article-grid">
                 <?php foreach ($page->getArticles()->slice(0, 1000) as $post): ?>
                     <div class="col-xxl-3 col-lg-4 col-md-6 col-sm-12 article-grid-item" data-groups='<?= $post->getNewsGroupsAsShuffleArray();?>'>
-                        <?php snippet('post-card', ['post' => $post]); ?>
+                        <?php snippet('news-slide', ['post' => $post, 'tagLimit' => 2]); ?>
                     </div>
                 <?php endforeach; ?>
             </div>

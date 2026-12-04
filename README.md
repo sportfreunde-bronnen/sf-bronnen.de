@@ -65,11 +65,14 @@ The Sportvereinszentrum site (own domain) always uses its own header.
 
 ## Card slider (news, events and recommendations)
 
-The articles and the events are shown as a slider of large photo cards, the text lies on the photo (hover effect with zoom and yellow accent line):
+The articles and the events are shown as large photo cards, the text lies on the photo (hover effect with zoom and yellow accent line):
 
-- start page, section "Aktuelles aus dem Verein": the latest articles (`site/snippets/news-slide.php`: area and topic chips, date, headline and teaser)
+- start page, section "Aktuelles aus dem Verein": the latest articles as slider (`site/snippets/news-slide.php`: area and topic chips, date, headline and teaser)
 - start page, section "Kommende Veranstaltungen": the next events (`site/snippets/event-slide.php`: area chip, date badge, headline, short description, date, time and place)
 - box "Auch interessant" at the bottom of the article page (the latest articles) and of the event page (the recommended event)
+- article overview "Aktuelles" of every area (`site/templates/aktuelles.php`): no slider here, the same article card (`news-slide.php`) lies in the filterable grid (filter by topic).
+  The latest article is the wide card above the grid (option `featured`, labelled "Neuester Beitrag"); the cards of the grid show up to two topic chips (option `tagLimit`), the area is not repeated as every article of the page belongs to it.
+  The press page keeps its own text cards (`.post-card--press` in `_articles.scss`).
 
 The row itself is the snippet `site/snippets/card-slider.php`, the cards are its slot:
 
@@ -85,7 +88,8 @@ The row itself is the snippet `site/snippets/card-slider.php`, the cards are its
   and it still works without JavaScript. Per view: one card with a peek of the next one on small screens, then 2 (from `md`), 3 (from `lg`) and 4 cards (from `xxl`).
 - `public/assets/js/card-slider.js` (load it with `snippet('footer', ['scripts' => ['card-slider']])`) reveals the controls below the row (only if the cards do not fit next to each other):
   progress bar, arrow buttons (one card at a time), and adds dragging with the mouse and the arrow keys (row focused).
-- The styles apply on the start page and on the article and event page (selector scope at the top of `_slide-card.scss`).
+- The styles apply on the start page, on the article and event page and on the article overview (selector scope at the top of `_slide-card.scss`).
+  The filter plugin of the overview clips its grid, so `_slide-card.scss` lets the grid overflow for the shadow and the lift of the cards.
 - The filter by area (`public/assets/js/home.js`) works with the news slider: after a filter change the row starts at the first card again (`cards:change` event).
 - The button "Alle Beiträge: <area>" below the news slider only shows for an area which has news. For "Alle" and for an area without news (the hint "keine Beiträge" is shown instead) it stays hidden.
 - The number of articles is `HomePage::NEWS_LIMIT` (per area as well as in total), the number of events `HomePage::getNextEvents()`.
@@ -98,6 +102,30 @@ The boxes below the welcome text are the field "Slides" of the start page (`site
 
 - Every slide has the switch "Aktiv" (field `active`, default on). Only active slides are shown on the start page, so a slide can be switched off temporarily without deleting it.
 - Slides saved before the switch existed have no value and count as active. If all slides are inactive, the section is not rendered at all.
+
+## Focus point of images (cover image and photo cards)
+
+The cover image of an article and an event and the photo cards (articles and events, see "Card slider") are cropped by the browser to the available format
+(`object-fit: cover`): the cover is limited to 560px height, the cards change their format with the screen width. So that the important part of a photo stays visible
+(e.g. the heads on a group photo), the crop follows the focus point of the image:
+
+- The focus point is set in the Panel: open the image (files list of the page), click on the important spot in the preview. It is saved in the field `focus` of the image (e.g. `46.6% 46.2%`).
+  The help texts of the fields "Teaser Bild" and "Bilder für Text" (`site/blueprints/pages/bericht.yml`) mention it.
+- The plugin `site/plugins/sfb-focus` adds the file methods `focusPosition()` (value for `object-position`) and `focusStyle()` (the ready `style` attribute, empty without a focus point).
+  They are used for the cover image in `templates/bericht.php` and `templates/veranstaltung.php` and for the cards in `snippets/news-slide.php` (start page, "Auch interessant", "Aktuelles" overview including the wide card of the latest article) and `snippets/event-slide.php`.
+- The focus point always stays inside the visible area, whatever the format is. Images without a focus point keep the default position of the stylesheet (`center 30%`).
+- The image is not cropped on the server, so the same file serves every format.
+
+## "Bearbeiten" button on the article page
+
+Whoever is logged in to the Panel sees the button "Bearbeiten" (pencil icon) in the line with date, author and reading time of an article (`site/templates/bericht.php`, styles `.post-meta-edit` in `frontend/src/sass/components/_articles.scss`).
+It opens the editing view of exactly this article in the Panel.
+
+- The URL comes from `BerichtPage::getPanelEditUrl()` (`site/models/bericht.php`). It is `null`, i.e. no button is rendered, for visitors who are not logged in,
+  for roles without access to the Panel and when the user may not change the article. The last check uses the guards of the page, so the page tree rules of `sfb-roles`
+  (hidden or read only pages, see "Role based page permissions") are respected: e.g. the "Darts Redakteur" sees the button on darts articles only.
+- The output depends on the login, so the pages cache must not be used for logged in users. It is off by default; if it is ever switched on (`cache.pages.active`),
+  add an ignore rule for logged in users (`'ignore' => fn ($page) => kirby()->user() !== null`).
 
 ## Event pages ("Veranstaltung")
 

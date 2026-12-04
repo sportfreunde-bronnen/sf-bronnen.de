@@ -4,6 +4,7 @@ $title = (string)$page->title();
 $titleImage = $page->getTitleImage();
 $tags = $page->getDisplayTags();
 $overviewUrl = $page->parent()->url();
+$panelUrl = $page->getPanelEditUrl();
 $imageCaption = static function ($image) {
     $caption = trim((string)$image->caption()->value());
     return $caption !== '' ? $caption : trim((string)$image->description()->value());
@@ -27,6 +28,9 @@ $imageCaption = static function ($image) {
                         <time datetime="<?= $page->getDateIso();?>"><i class="fa fa-calendar-o"></i><?= $page->getDateLong();?></time>
                         <span><i class="fa fa-user-o"></i><?= esc($page->getAuthorName());?></span>
                         <span><i class="fa fa-clock-o"></i><?= $page->getReadingTime();?> Min. Lesezeit</span>
+                        <?php if ($panelUrl): ?>
+                            <a class="post-meta-edit" href="<?= $panelUrl;?>" title="Diesen Bericht im Panel bearbeiten"><i class="fa fa-pencil"></i>Bearbeiten</a>
+                        <?php endif; ?>
                     </div>
                 </div>
             </div>
@@ -35,7 +39,7 @@ $imageCaption = static function ($image) {
         <div class="container ps-sm-0 pe-sm-0">
             <?php if ($titleImage): ?>
                 <figure class="post-cover">
-                    <img src="<?= $titleImage->resize(1500)->url();?>" alt="Titelbild - <?= esc($title);?> - Sportfreunde Bronnen">
+                    <img src="<?= $titleImage->resize(1500)->url();?>" alt="Titelbild - <?= esc($title);?> - Sportfreunde Bronnen"<?= $titleImage->focusStyle();?>>
                     <?php if ($imageCaption($titleImage) !== ''): ?>
                         <figcaption><?= esc($imageCaption($titleImage));?></figcaption>
                     <?php endif; ?>

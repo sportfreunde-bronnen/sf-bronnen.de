@@ -38,14 +38,20 @@ columns:
             options: query
             required: true
             multiple: false
-            help: Bild, das in der Artikel-Übersicht angezeigt wird
+            help: >
+              Bild, das in der Artikel-Übersicht angezeigt wird. Je nach Bildschirmbreite wird es zugeschnitten.
+              Damit wichtige Stellen (z.B. Köpfe auf Gruppenfotos) sichtbar bleiben, im Bild den Fokuspunkt setzen:
+              Bild in der Dateiliste öffnen und in der Vorschau auf die wichtige Stelle klicken.
             query: page.images
           textImages:
             label: Bilder für Text
             type: filepicker
             mode: multiple
             query: page.images
-            help: Das erste Bild ist das Hauptbild des Berichts ganz oben. Alle weiteren Bilder werden in den Text eingebettet.
+            help: >
+              Das erste Bild ist das Hauptbild des Berichts ganz oben. Alle weiteren Bilder werden in den Text eingebettet.
+              Das Hauptbild wird je nach Bildschirmbreite zugeschnitten. Damit wichtige Stellen (z.B. Köpfe auf Gruppenfotos)
+              sichtbar bleiben, im Bild den Fokuspunkt setzen: Bild in der Dateiliste öffnen und in der Vorschau auf die wichtige Stelle klicken.
           text:
             label: Text
             type: textarea

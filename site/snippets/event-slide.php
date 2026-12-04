@@ -16,7 +16,7 @@ $place = trim((string)$event->ort());
          src="<?= $image ? $image->resize(900)->url() : '/assets/images/blog/blog-thumb-2.jpg';?>"
          alt=""
          loading="lazy"
-         draggable="false">
+         draggable="false"<?= $image ? $image->focusStyle() : '';?>>
     <?php if ($event->getStart()): ?>
         <time class="slide-card-badge" datetime="<?= date('Y-m-d', $event->getStart());?>">
             <span class="slide-card-badge-day"><?= $event->getDay();?></span>

@@ -68,6 +68,27 @@ class BerichtPage extends DownloadsPage
     }
 
     /**
+     * Returns the URL of the editing view of the article in the Panel, but only for a visitor who is logged in and
+     * allowed to change this article (access to the Panel, and the page is neither hidden nor read only for the
+     * role, see RolePagePermissions). For everybody else null is returned, so no button is shown.
+     *
+     * @return string|null
+     */
+    public function getPanelEditUrl()
+    {
+        $user = $this->kirby()->user();
+        if ($user === null || !$user->role()->permissions()->for('access', 'panel')) {
+            return null;
+        }
+
+        if (!$this->guards()->isAvailable('update')) {
+            return null;
+        }
+
+        return $this->panel()->url();
+    }
+
+    /**
      * Returns the date of the article in a readable german format (e.g. 10. März 2025)
      *
      * @return string
