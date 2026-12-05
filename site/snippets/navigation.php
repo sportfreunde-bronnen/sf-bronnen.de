@@ -2,6 +2,9 @@
 <?php
 // external link pages (template "link") are opened in a new tab if wanted
 $linkAttributes = fn ($item) => ($item instanceof LinkPage && $item->opensInNewTab()) ? ' target="_blank" rel="noopener"' : '';
+$topLevelPages = $pages->listed();
+$topLevelCount = $topLevelPages->count();
+$topLevelIndex = 0;
 ?>
 <nav id="nav" class="main-menu navbar navbar-expand-md rounded-0">
     <div class="container ps-sm-0 pe-sm-0">
@@ -11,35 +14,19 @@ $linkAttributes = fn ($item) => ($item instanceof LinkPage && $item->opensInNewT
             </button>
             <div class="collapse navbar-collapse navbar-cat-collapse animation">
                 <ul class="nav navbar-nav text-weight-bold">
-                    <?php foreach($pages->listed() as $page): ?>
+                    <?php foreach($topLevelPages as $page): ?>
+                        <?php // all mega menus with several columns open at the left edge of the menu bar, a compact menu with one column opens below its entry (aligned to the right edge of the entry in the right half) ?>
+                        <?php $alignRight = $topLevelIndex++ >= ceil($topLevelCount / 2); ?>
                         <?php if ($page->children()->listed()->count()): ?>
-                            <li class="nav-item dropdown<?= ($page->isOpen()) ? ' active show' : '';?>">
+                            <li class="nav-item dropdown mega<?= $page->hasCompactMegaMenu() ? ' mega-compact' : '';?><?= ($page->isOpen()) ? ' active show' : '';?>">
                                 <a href="<?= $page->url();?>" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"><?= $page->title();?> <i class="fa fa-angle-down"></i></a>
-                                <?php if ($page->hasChildren()): ?>
-                                    <div class="dropdown-menu rounded-0">
-                                        <?php foreach ($page->children()->listed() as $subPage): ?>
-                                            <?php if ($subPage->hasChildren()): ?>
-                                                <a class="dropdown-item sub <?= ($subPage->isOpen()) ? ' active' : '';?>"><?= $subPage->title();?></a>
-                                                <?php if ($subPage->title() == 'Veranstaltungen'):?>
-                                                    <?php foreach ($subPage->children()->listed()->sortBy('datum') as $subSubPage): ?>
-                                                        <a class="dropdown-item<?= ($subSubPage->isOpen()) ? ' active' : '';?>" href="<?= $subSubPage->url();?>"<?= $linkAttributes($subSubPage);?>><?= $subSubPage->title();?></a>
-                                                    <?php endforeach;?>
-                                                <?php else: ?>
-                                                    <?php foreach ($subPage->children()->listed() as $subSubPage): ?>
-                                                        <a class="dropdown-item<?= ($subSubPage->isOpen()) ? ' active' : '';?>" href="<?= $subSubPage->url();?>"<?= $linkAttributes($subSubPage);?>><?= $subSubPage->title();?></a>
-                                                    <?php endforeach;?>
-                                                <?php endif; ?>
-                                            <?php else: ?>
-                                                <a class="dropdown-item<?= ($subPage->isOpen()) ? ' active' : '';?>" href="<?= $subPage->url();?>"<?= $linkAttributes($subPage);?>><?= $subPage->title();?></a>
-                                            <?php endif; ?>
-                                        <?php endforeach; ?>
-                                    </div>
-                                <?php endif; ?>
+                                <?php snippet('navigation-mega', ['topLevelPage' => $page, 'alignEnd' => $alignRight]); ?>
                             </li>
                         <?php else: ?>
                             <li class="nav-item<?= ($page->isOpen()) ? ' active' : '';?>"><a href="<?= $page->url();?>" class="nav-link"<?= $linkAttributes($page);?>><?= $page->title();?></a></li>
                         <?php endif; ?>
                     <?php endforeach; ?>
+                </ul>
             </div>
         </div>
         <div id="departmentViewScroll" class="d-none d-md-block invisible">

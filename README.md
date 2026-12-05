@@ -63,6 +63,29 @@ The nested notation (`'sfb' => ['header' => 'modern']`) is supported as well. Fo
 `?header=modern` or `?header=classic` (the query parameter wins over the configuration, it is not kept on further page views).
 The Sportvereinszentrum site (own domain) always uses its own header.
 
+### Mega menu
+
+Every main entry with subpages opens a mega menu (both variants) instead of one long list, which was cut off on small windows and devices
+(e.g. "Gesamtverein" with 18 entries): the pages of a group (a subpage with subpages of its own, e.g. "Allgemeines", "Mitgliedschaft", "Förderverein", "Veranstaltungen")
+form one column with the group name as heading. Subpages without subpages of their own are collected in one column without heading.
+
+- The markup is the snippet `site/snippets/navigation-mega.php`, used by `navigation.php` and `navigation-modern.php`. The columns come from the page methods of the plugin
+  `site/plugins/sfb-navigation` (`megaMenuColumns()`, `megaMenuColumnCount()`, `hasCompactMegaMenu()`). The events are sorted by date (field `datum`),
+  a group with more than 10 pages takes two columns (`$wideFrom`). A group heading is no link, only the pages below it are. Only listed pages appear in the menu.
+- Desktop (modern: from `lg`, classic: from `md`): the panel lies below the menu bar and is as wide as the container, so it lies below every entry of the bar: moving the mouse
+  straight down from any entry (also from the far right one, e.g. "Darts") gets into its panel, and all menus with several columns open at the same position and never leave the window.
+  The columns are as wide as they need (`--mega-cols`, set by the snippet) and centered in the panel (`.mega-menu-grid` with automatic side margins), so a menu with few columns, e.g. "Darts",
+  has the same free space left and right. In the modern header every entry is as high as the bar (the link stays centered),
+  so there is no gap between an entry and its panel where the mouse could switch to the panel of a neighbour.
+  A menu with only one column (e.g. "Aikido" with the single group "Allgemeines") is a compact menu (`.mega-menu-compact`, the entry gets `.mega-compact`): it is not anchored to the container
+  but opens right below its entry, with its left edge aligned to the entry (right edge for the right half of the entries, `.mega-menu-end`), and is at least as wide as the entry.
+  The columns wrap into further rows on narrow containers (CSS grid with `auto-fit`). If the window is too low, the content of the panel scrolls (`$megaViewportOffset`).
+  The panel closes with a short delay, so it stays open while the mouse crosses the bar on the way to a page of a distant column.
+  The modern header opens it on hover and keyboard focus, the classic header on hover from `xl` on and by click below.
+- Mobile (below `lg` / `md`): the groups are stacked below each other in the collapsible menu, the group name is a heading (the modern mobile menu scrolls inside the window).
+- Styles: layout and sizes in `frontend/src/sass/components/_mega-menu.scss` (variables `$megaColumnMin`, `$megaColumnWidth`, `$megaGap`, mixin `mega-menu-panel`),
+  colors and fonts per variant in `_header-modern.scss` (`.mh-menu`) and `_navigation.scss` (`.main-menu`). Run `npm run build` in `frontend/` after a change.
+
 ## Card slider (news, events and recommendations)
 
 The articles and the events are shown as large photo cards, the text lies on the photo (hover effect with zoom and yellow accent line):

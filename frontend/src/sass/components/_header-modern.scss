@@ -105,6 +105,8 @@ $mhMenuBreakpoint: lg;
 }
 
 .mh-container {
+  // positioned ancestor of the mega menu panels: they are as wide as the container at most and never leave the window
+  position: relative;
   min-height: $mhBarHeight;
   padding-top: 0;
   padding-bottom: 0;
@@ -270,31 +272,32 @@ $mhMenuBreakpoint: lg;
   }
 }
 
-.mh-dropdown-label {
-  display: block;
-  margin-top: 0.4rem;
+// Headings of the groups in the mega menu (structure and columns: _mega-menu.scss); the groups are stacked in the mobile menu
+.mh-menu .mega-menu-title {
   padding: 0.65rem 0.9rem 0.3rem;
   color: $steel;
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  border-top: 1px solid $borderColor;
+}
 
-  &:first-child {
-    margin-top: 0;
-    padding-top: 0.4rem;
-    border-top: 0;
-  }
+.mh-menu .mega-menu-group + .mega-menu-group {
+  margin-top: 0.4rem;
+  border-top: 1px solid $borderColor;
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
-// Desktop: menu in the bar, dropdowns open on hover (and by keyboard) as cards below the bar
+// Desktop: menu in the bar, dropdowns open on hover (and by keyboard) as cards below the bar,
+// the dropdowns of the main entries are mega menus: the pages of a group form a column
 // ---------------------------------------------------------------------------------------------------------------------
 
 @include media-breakpoint-up($mhMenuBreakpoint) {
+  // the menu fills the whole height of the bar and so does every entry (the link stays centered in it): there is no gap between an entry
+  // and the panel below the bar, so the panel stays open while the mouse moves down and the entry of a neighbour is not reached by mistake
   .mh-collapse {
     align-self: stretch;
+    align-items: stretch;
   }
 
   .mh-menu {
@@ -304,6 +307,33 @@ $mhMenuBreakpoint: lg;
       position: relative;
       display: flex;
       align-items: center;
+    }
+
+    // the mega menu is positioned relative to the container of the bar (.mh-container), not to its entry
+    // (a compact menu with one column stays positioned relative to its entry and opens right below it)
+    > .nav-item.mega:not(.mega-compact) {
+      position: static;
+    }
+
+    .mega-menu {
+      @include mega-menu-panel(1.25rem);
+
+      .dropdown-item {
+        padding-top: 0.4rem;
+        padding-bottom: 0.4rem;
+      }
+    }
+
+    .mega-menu-title {
+      margin-bottom: 0.35rem;
+      padding: 0.2rem 0.9rem 0.6rem;
+      color: $darkBlue;
+      border-bottom: 2px solid $paleBlue;
+    }
+
+    .mega-menu-group + .mega-menu-group {
+      margin-top: 0;
+      border-top: 0;
     }
 
     .dropdown-menu {
@@ -324,6 +354,12 @@ $mhMenuBreakpoint: lg;
     .dropdown:hover > .dropdown-menu,
     .dropdown:focus-within > .dropdown-menu {
       display: block;
+    }
+
+    // the mega menu is hidden by its visibility (closes with a short delay, see _mega-menu.scss)
+    .dropdown:hover > .mega-menu,
+    .dropdown:focus-within > .mega-menu {
+      @include mega-menu-open;
     }
 
     .dropdown:hover > .dropdown-toggle::after,

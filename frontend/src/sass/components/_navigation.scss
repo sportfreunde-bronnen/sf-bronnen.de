@@ -170,7 +170,7 @@ button.navbar-toggler {
   }
 }
 
-.main-menu .dropdown-menu > a.dropdown-item {
+.main-menu .dropdown-menu a.dropdown-item {
   padding-top: 3px;
   padding-bottom: 3px;
   color: #fff;
@@ -181,52 +181,59 @@ button.navbar-toggler {
     font-size: $navSubFontSize;
     transition: background-color 0.15s ease, color 0.15s ease;
   }
-  &.sub {
-    padding-top: 5px;
-    padding-bottom: 5px;
-    padding-left: 17px;
-    font-size: 1rem;
-    font-weight: bold;
+}
+
+// Mega menu (columns and sizes: _mega-menu.scss): the groups are stacked in the mobile menu, columns of the panel from md on
+.main-menu > .container {
+  // positioned ancestor of the mega menu panels: they are as wide as the container at most and never leave the window
+  position: relative;
+}
+
+.main-menu .navbar-nav > .nav-item.mega:not(.mega-compact) {
+  @include media-breakpoint-up(md) {
+    // the panel is positioned relative to the container of the bar, not to its entry
+    // (a compact menu with one column stays positioned relative to its entry and opens right below it)
+    position: static;
+  }
+}
+
+.main-menu .dropdown-menu.mega-menu {
+  @include media-breakpoint-up(md) {
+    @include mega-menu-panel(1rem);
+  }
+
+  a.dropdown-item {
     @include media-breakpoint-up(md) {
-      padding: 6px 22px;
-      color: $darkBlue;
-      font-size: $navSubFontSize;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      background-color: $paleBlue;
-      border-top: 1px solid $borderColor;
-      border-bottom: 1px solid $borderColor;
-    }
-    &:hover, &:focus {
-      padding-left: 17px;
-      @include media-breakpoint-up(md) {
-        padding-left: 22px;
-        background-color: $paleBlue;
-      }
-    }
-    &.active {
-      padding-left: 17px;
-      @include media-breakpoint-up(md) {
-        padding-left: 22px;
-        background-color: $paleBlue;
-      }
-      &:hover, &:focus {
-        padding-left: 17px;
-        @include media-breakpoint-up(md) {
-          padding-left: 22px;
-          background-color: $paleBlue;
-        }
-      }
-    }
-    &:first-child {
-      border-top: none;
+      padding: 6px 12px;
     }
   }
 }
 
-.main-menu .dropdown-menu > a.dropdown-item:hover,
-.main-menu .dropdown-menu > a.dropdown-item:focus {
+// the menu opens on hover from xl on (_responsive.scss), below by click
+.main-menu .dropdown:hover > .dropdown-menu.mega-menu {
+  @include media-breakpoint-up(xl) {
+    @include mega-menu-open;
+  }
+}
+
+.main-menu .mega-menu-title {
+  padding: 5px 17px;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: bold;
+  @include media-breakpoint-up(md) {
+    margin-bottom: 4px;
+    padding: 4px 12px 8px;
+    color: $darkBlue;
+    font-size: $navSubFontSize;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border-bottom: 2px solid $paleBlue;
+  }
+}
+
+.main-menu .dropdown-menu a.dropdown-item:hover,
+.main-menu .dropdown-menu a.dropdown-item:focus {
   background: none;
   @include media-breakpoint-up(md) {
     color: $darkBlue;
@@ -234,7 +241,7 @@ button.navbar-toggler {
   }
 }
 
-.main-menu .dropdown-menu > a.dropdown-item.active {
+.main-menu .dropdown-menu a.dropdown-item.active {
   background: none;
   @include media-breakpoint-up(md) {
     color: $darkBlue;
@@ -243,8 +250,8 @@ button.navbar-toggler {
   font-weight: bold;
 }
 
-.main-menu .dropdown-menu > a.dropdown-item.active:hover,
-.main-menu .dropdown-menu > a.dropdown-item.active:focus {
+.main-menu .dropdown-menu a.dropdown-item.active:hover,
+.main-menu .dropdown-menu a.dropdown-item.active:focus {
   background: none;
   @include media-breakpoint-up(md) {
     color: $darkBlue;
