@@ -1593,18 +1593,6 @@ html:not(.svz-js) .svz-panel + .svz-panel {
   text-align: center;
   isolation: isolate;
 
-  &::after {
-    position: absolute;
-    bottom: -180px;
-    left: -120px;
-    z-index: -1;
-    width: 420px;
-    height: 420px;
-    border-radius: 50%;
-    content: "";
-    background: rgba($svzAccent, 0.12);
-  }
-
   &__head {
     max-width: 640px;
     margin: 0 auto;
