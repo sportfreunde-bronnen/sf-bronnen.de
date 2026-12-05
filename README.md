@@ -341,6 +341,14 @@ and a department with more than four groups is shown as wide card. The cards are
 The fee classes (`MembershipApplication::FEE_CLASSES`) are shown as cards in the same style, but as radio buttons (round indicator): exactly one fee class can be chosen.
 Icon (`$feeIcons`) and short description (`$feeDescriptions`) of a fee class are set in the template; a fee class without an entry gets the default icon and no description.
 
+The sections of the form (personal data, groups, fee class, family members, bank details, privacy) are numbered boxes that can be collapsed and expanded:
+
+- The numbers are a CSS counter (`counter-reset` on `.membership-form`, `counter-increment` on `.membership-section`), so a section which is not displayed (family members without the fee class "Familienbeitrag") is skipped automatically.
+- By default only the first box is open, the others are rendered collapsed by the template (`$openAll`). After a failed submission (any error) all boxes are open; the same happens in the browser if a required field in a collapsed box is empty.
+- Every box except the last one ("Datenschutz") ends with a button "Weiter zu ..." (`$sectionNext`): `membership.js` closes the current box, opens the next visible one and scrolls to it. There is no "Zurück" button, the user opens a previous box with its heading.
+- The box "Datenschutz" cannot be collapsed (`$sectionHead('Datenschutz', null)`), it is always open.
+- Without JavaScript all boxes are shown (`<noscript>` style in the template) and the "Weiter zu ..." buttons are hidden.
+
 The PDF is created with [FPDI](https://github.com/Setasign/FPDI) and [TCPDF](https://tcpdf.org) (`composer install`). The signature font
 "Herr Von Muellerhoff" (SIL Open Font License, see `site/plugins/sfb-membership/fonts/OFL.txt`) is converted to the TCPDF font format
 (`TCPDF_FONTS::addTTFfont`), the converted files are part of the repository. The IBAN is only partly readable in the e-mail (it is complete in the PDF).

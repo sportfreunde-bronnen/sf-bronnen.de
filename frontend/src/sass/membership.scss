@@ -29,9 +29,17 @@
   // Sections of the form
   // -------------------------------------------------------------------------------------------------------------------
 
+  // the sections are numbered by a CSS counter: sections which are not displayed (family members without family fee) are skipped
+  .membership-form {
+    counter-reset: membership-step;
+  }
+
   .membership-section {
     margin: 0 0 1.75rem;
     padding: 1.25rem 1.25rem 0.5rem;
+    // the sticky header must not cover the section after "Weiter zu ..."
+    scroll-margin-top: 7rem;
+    counter-increment: membership-step;
     min-width: 0;
     background-color: #fff;
     border: 1px solid $borderColor;
@@ -57,6 +65,101 @@
 
     legend + * {
       clear: both;
+    }
+
+    // collapsed: only the heading is shown (the underline of the heading separates it from the content)
+    &.is-collapsed legend {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0;
+      border-bottom-color: transparent;
+    }
+  }
+
+  // heading of a section: number, title and (collapsible sections) the arrow, the whole line is the toggle button
+  .membership-section__toggle,
+  .membership-section__heading {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    line-height: inherit;
+    text-align: left;
+    background: none;
+    border: 0;
+  }
+
+  .membership-section__toggle {
+    cursor: pointer;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $brightBlue;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $lightBlue;
+      outline-offset: 4px;
+      border-radius: $radiusSm;
+    }
+  }
+
+  .membership-section__number {
+    flex: 0 0 auto;
+    width: 2rem;
+    height: 2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1;
+    background-color: $brightBlue;
+    border-radius: 50%;
+
+    &::before {
+      content: counter(membership-step);
+    }
+  }
+
+  .membership-section__text {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .membership-section__chevron {
+    flex: 0 0 auto;
+    color: $brightBlue;
+    font-size: 0.9rem;
+    transform: rotate(180deg);
+    transition: transform 0.2s ease;
+  }
+
+  // collapsed: the arrow points down (expand), open: it points up (collapse)
+  .membership-section__toggle[aria-expanded="false"] .membership-section__chevron {
+    transform: rotate(0deg);
+  }
+
+  // button to the next section
+  .membership-section__next {
+    margin: 0.25rem 0 1.25rem;
+    display: flex;
+    justify-content: flex-end;
+
+    .btn {
+      width: 100%;
+      @media (min-width: 576px) {
+        width: auto;
+      }
+    }
+
+    .fa {
+      margin-left: 0.35rem;
     }
   }
 
@@ -403,7 +506,9 @@
     .membership-fee__label::before,
     .membership-fee__icon,
     .membership-fee__radio,
-    .membership-fee__radio .fa {
+    .membership-fee__radio .fa,
+    .membership-section__toggle,
+    .membership-section__chevron {
       transition: none;
     }
 

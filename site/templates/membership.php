@@ -26,6 +26,9 @@ foreach ($form->errors() as $messages) {
 
 $invalid = fn(string $field): string => $form->error($field) !== [] ? ' is-invalid' : '';
 
+// the sections are collapsible, by default only the first one is open; with errors all of them stay open
+$openAll = $errors !== [];
+
 $selectedGroups = array_map('strval', (array) $form->old('gruppen', []));
 $selectedFeeClass = $form->old('beitragsklasse');
 
@@ -137,6 +140,33 @@ $familyRow = function ($index, array $member) use ($familyGroupSelect, $today): 
         </div>
     </div>
 <?php };
+
+// heading of a section: number (CSS counter, hidden sections are skipped), title and the toggle to collapse the section.
+// $open === null: the section cannot be collapsed (always open)
+$sectionHead = function (string $title, ?bool $open, bool $required = false): void {
+    $heading = '<span class="membership-section__number" aria-hidden="true"></span>'
+        . '<span class="membership-section__text"><span class="membership-section__title">' . esc($title) . '</span>'
+        . ($required ? ' <span class="membership-section__required">*</span>' : '') . '</span>'; ?>
+    <legend>
+        <?php if ($open === null): ?>
+            <span class="membership-section__heading"><?= $heading;?></span>
+        <?php else: ?>
+            <button type="button" class="membership-section__toggle" aria-expanded="<?= $open ? 'true' : 'false';?>" data-membership-toggle>
+                <?= $heading;?>
+                <i class="fa fa-chevron-down membership-section__chevron" aria-hidden="true"></i>
+            </button>
+        <?php endif; ?>
+    </legend>
+<?php };
+
+// button to the next section (JS fills in the title of the next visible section and shows the button)
+$sectionNext = function (string $title): void { ?>
+    <div class="membership-section__next">
+        <button type="button" class="btn btn-1" data-membership-next>
+            Weiter zu <span data-membership-next-title><?= esc($title);?></span> <i class="fa fa-arrow-down" aria-hidden="true"></i>
+        </button>
+    </div>
+<?php };
 ?>
 <?php snippet('header', ['styles' => ['membership']]); ?>
 <div class="page template--membership">
@@ -183,214 +213,240 @@ $familyRow = function ($index, array $member) use ($familyGroupSelect, $today): 
                             </div>
                         <?php endif; ?>
 
+                        <?php // without JavaScript the sections cannot be toggled, so everything is shown ?>
+                        <noscript>
+                            <style>
+                                .template--membership .membership-section__body[hidden] { display: block !important; }
+                                .template--membership .membership-section__next,
+                                .template--membership .membership-section__chevron { display: none !important; }
+                            </style>
+                        </noscript>
+
                         <form id="membership-form" class="membership-form" name="membership-form" method="post" role="form" data-membership-form>
 
-                            <fieldset class="membership-section">
-                                <legend>Persönliche Daten</legend>
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <div class="mb-3">
-                                            <label for="m-nachname">Name *</label>
-                                            <input type="text" class="form-control flat<?= $invalid('nachname');?>" id="m-nachname" name="nachname" value="<?= $form->old('nachname');?>" maxlength="100" autocomplete="family-name" required>
+                            <fieldset class="membership-section" data-membership-section>
+                                <?php $sectionHead('Persönliche Daten', true); ?>
+                                <div class="membership-section__body" data-membership-body>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="m-nachname">Name *</label>
+                                                <input type="text" class="form-control flat<?= $invalid('nachname');?>" id="m-nachname" name="nachname" value="<?= $form->old('nachname');?>" maxlength="100" autocomplete="family-name" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="m-vorname">Vorname *</label>
+                                                <input type="text" class="form-control flat<?= $invalid('vorname');?>" id="m-vorname" name="vorname" value="<?= $form->old('vorname');?>" maxlength="100" autocomplete="given-name" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-12">
+                                            <div class="mb-3">
+                                                <label for="m-strasse">Straße und Hausnummer *</label>
+                                                <input type="text" class="form-control flat<?= $invalid('strasse');?>" id="m-strasse" name="strasse" value="<?= $form->old('strasse');?>" maxlength="100" autocomplete="street-address" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-5 col-md-3">
+                                            <div class="mb-3">
+                                                <label for="m-plz">PLZ *</label>
+                                                <input type="text" class="form-control flat<?= $invalid('plz');?>" id="m-plz" name="plz" value="<?= $form->old('plz');?>" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-7 col-md-9">
+                                            <div class="mb-3">
+                                                <label for="m-ort">Ort *</label>
+                                                <input type="text" class="form-control flat<?= $invalid('ort');?>" id="m-ort" name="ort" value="<?= $form->old('ort');?>" maxlength="100" autocomplete="address-level2" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="m-eintrittsdatum">Gewünschtes Eintrittsdatum *</label>
+                                                <input type="date" class="form-control flat<?= $invalid('eintrittsdatum');?>" id="m-eintrittsdatum" name="eintrittsdatum" value="<?= $form->old('eintrittsdatum', $today);?>" min="<?= $today;?>" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="m-geburtsdatum">Geburtsdatum *</label>
+                                                <input type="date" class="form-control flat<?= $invalid('geburtsdatum');?>" id="m-geburtsdatum" name="geburtsdatum" value="<?= $form->old('geburtsdatum');?>" min="1900-01-01" max="<?= $today;?>" autocomplete="bday" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="m-email">E-Mail Adresse *</label>
+                                                <input type="email" class="form-control flat<?= $invalid('email');?>" id="m-email" name="email" value="<?= $form->old('email');?>" maxlength="200" autocomplete="email" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="m-telefon">Telefonnummer *</label>
+                                                <input type="tel" class="form-control flat<?= $invalid('telefon');?>" id="m-telefon" name="telefon" value="<?= $form->old('telefon');?>" maxlength="30" autocomplete="tel" required>
+                                            </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-6">
-                                        <div class="mb-3">
-                                            <label for="m-vorname">Vorname *</label>
-                                            <input type="text" class="form-control flat<?= $invalid('vorname');?>" id="m-vorname" name="vorname" value="<?= $form->old('vorname');?>" maxlength="100" autocomplete="given-name" required>
-                                        </div>
-                                    </div>
-                                    <div class="col-12">
-                                        <div class="mb-3">
-                                            <label for="m-strasse">Straße und Hausnummer *</label>
-                                            <input type="text" class="form-control flat<?= $invalid('strasse');?>" id="m-strasse" name="strasse" value="<?= $form->old('strasse');?>" maxlength="100" autocomplete="street-address" required>
-                                        </div>
-                                    </div>
-                                    <div class="col-5 col-md-3">
-                                        <div class="mb-3">
-                                            <label for="m-plz">PLZ *</label>
-                                            <input type="text" class="form-control flat<?= $invalid('plz');?>" id="m-plz" name="plz" value="<?= $form->old('plz');?>" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" required>
-                                        </div>
-                                    </div>
-                                    <div class="col-7 col-md-9">
-                                        <div class="mb-3">
-                                            <label for="m-ort">Ort *</label>
-                                            <input type="text" class="form-control flat<?= $invalid('ort');?>" id="m-ort" name="ort" value="<?= $form->old('ort');?>" maxlength="100" autocomplete="address-level2" required>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="mb-3">
-                                            <label for="m-eintrittsdatum">Gewünschtes Eintrittsdatum *</label>
-                                            <input type="date" class="form-control flat<?= $invalid('eintrittsdatum');?>" id="m-eintrittsdatum" name="eintrittsdatum" value="<?= $form->old('eintrittsdatum', $today);?>" min="<?= $today;?>" required>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="mb-3">
-                                            <label for="m-geburtsdatum">Geburtsdatum *</label>
-                                            <input type="date" class="form-control flat<?= $invalid('geburtsdatum');?>" id="m-geburtsdatum" name="geburtsdatum" value="<?= $form->old('geburtsdatum');?>" min="1900-01-01" max="<?= $today;?>" autocomplete="bday" required>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="mb-3">
-                                            <label for="m-email">E-Mail Adresse *</label>
-                                            <input type="email" class="form-control flat<?= $invalid('email');?>" id="m-email" name="email" value="<?= $form->old('email');?>" maxlength="200" autocomplete="email" required>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="mb-3">
-                                            <label for="m-telefon">Telefonnummer *</label>
-                                            <input type="tel" class="form-control flat<?= $invalid('telefon');?>" id="m-telefon" name="telefon" value="<?= $form->old('telefon');?>" maxlength="30" autocomplete="tel" required>
-                                        </div>
-                                    </div>
+                                    <?php $sectionNext('Wahl der Abteilung und/oder Gruppe'); ?>
                                 </div>
                             </fieldset>
 
-                            <fieldset class="membership-section">
-                                <legend>Wahl der Abteilung und/oder Gruppe *</legend>
-                                <p class="membership-hint">Bitte wähle die Gruppe(n) bzw. Abteilung(en), in der bzw. denen Du aktiv sein möchtest, oder die passive Mitgliedschaft. Eine Mehrfachauswahl ist möglich.</p>
-                                <div class="membership-groups<?= $invalid('gruppen');?>">
-                                    <div class="membership-department membership-department--passive" data-membership-department>
-                                        <div class="membership-department__head">
-                                            <span class="membership-department__icon" aria-hidden="true"><i class="fa fa-heart"></i></span>
-                                            <h3 class="membership-department__title">Ohne Abteilung</h3>
-                                        </div>
-                                        <div class="membership-department__options">
-                                            <?php $groupOption('m-gruppe-passiv', MembershipApplication::PASSIVE, 'Passive Mitgliedschaft', in_array(MembershipApplication::PASSIVE, $selectedGroups, true), 'data-membership-passive', '', 'Den Verein unterstützen, ohne aktiv teilzunehmen'); ?>
-                                        </div>
-                                    </div>
-                                    <?php foreach ($departments as $departmentKey => $department): ?>
-                                        <div class="membership-department<?= count($department['groups']) > 4 ? ' membership-department--wide' : '';?>" data-membership-department>
+                            <fieldset class="membership-section<?= $openAll ? '' : ' is-collapsed';?>" data-membership-section>
+                                <?php $sectionHead('Wahl der Abteilung und/oder Gruppe', $openAll, true); ?>
+                                <div class="membership-section__body" data-membership-body<?= $openAll ? '' : ' hidden';?>>
+                                    <p class="membership-hint">Bitte wähle die Gruppe(n) bzw. Abteilung(en), in der bzw. denen Du aktiv sein möchtest, oder die passive Mitgliedschaft. Eine Mehrfachauswahl ist möglich.</p>
+                                    <div class="membership-groups<?= $invalid('gruppen');?>">
+                                        <div class="membership-department membership-department--passive" data-membership-department>
                                             <div class="membership-department__head">
-                                                <span class="membership-department__icon" aria-hidden="true"><i class="fa <?= $departmentIcons[$departmentKey] ?? 'fa-users';?>"></i><span class="membership-department__count" data-membership-count hidden></span></span>
-                                                <h3 class="membership-department__title"><?= esc($department['title']);?></h3>
+                                                <span class="membership-department__icon" aria-hidden="true"><i class="fa fa-heart"></i></span>
+                                                <h3 class="membership-department__title">Ohne Abteilung</h3>
                                             </div>
                                             <div class="membership-department__options">
-                                                <?php foreach ($department['groups'] as $key => $title): ?>
-                                                    <?php [$groupName, $groupLabel, $groupTrainer] = $groupParts((string) $title); ?>
-                                                    <?php $groupOption('m-gruppe-' . $key, (string) $key, $groupName, in_array((string) $key, $selectedGroups, true), 'data-membership-group', $groupLabel, $groupTrainer, 'fa-user-o'); ?>
-                                                <?php endforeach; ?>
+                                                <?php $groupOption('m-gruppe-passiv', MembershipApplication::PASSIVE, 'Passive Mitgliedschaft', in_array(MembershipApplication::PASSIVE, $selectedGroups, true), 'data-membership-passive', '', 'Den Verein unterstützen, ohne aktiv teilzunehmen'); ?>
                                             </div>
                                         </div>
-                                    <?php endforeach; ?>
+                                        <?php foreach ($departments as $departmentKey => $department): ?>
+                                            <div class="membership-department<?= count($department['groups']) > 4 ? ' membership-department--wide' : '';?>" data-membership-department>
+                                                <div class="membership-department__head">
+                                                    <span class="membership-department__icon" aria-hidden="true"><i class="fa <?= $departmentIcons[$departmentKey] ?? 'fa-users';?>"></i><span class="membership-department__count" data-membership-count hidden></span></span>
+                                                    <h3 class="membership-department__title"><?= esc($department['title']);?></h3>
+                                                </div>
+                                                <div class="membership-department__options">
+                                                    <?php foreach ($department['groups'] as $key => $title): ?>
+                                                        <?php [$groupName, $groupLabel, $groupTrainer] = $groupParts((string) $title); ?>
+                                                        <?php $groupOption('m-gruppe-' . $key, (string) $key, $groupName, in_array((string) $key, $selectedGroups, true), 'data-membership-group', $groupLabel, $groupTrainer, 'fa-user-o'); ?>
+                                                    <?php endforeach; ?>
+                                                </div>
+                                            </div>
+                                        <?php endforeach; ?>
+                                    </div>
+                                    <?php $sectionNext('Beitragsklasse'); ?>
                                 </div>
                             </fieldset>
 
-                            <fieldset class="membership-section">
-                                <legend>Beitragsklasse *</legend>
-                                <p class="membership-hint">
-                                    Bitte wähle genau eine Beitragsklasse, eine Mehrfachauswahl ist hier nicht möglich.
-                                    <?php if ($feeUrl): ?>
-                                        Die aktuellen Beiträge findest Du in der <a href="<?= $feeUrl;?>" target="_blank" rel="noopener">Beitragsübersicht</a>.
-                                    <?php endif; ?>
-                                </p>
-                                <div class="membership-fees<?= $invalid('beitragsklasse');?>">
-                                    <?php foreach ($feeClasses as $key => $title): ?>
-                                        <div class="membership-fee">
-                                            <input type="radio" class="membership-fee__input" id="m-beitrag-<?= $key;?>" name="beitragsklasse" value="<?= $key;?>"<?= $selectedFeeClass === $key ? ' checked' : '';?> required>
-                                            <label class="membership-fee__label" for="m-beitrag-<?= $key;?>">
-                                                <span class="membership-fee__head">
-                                                    <span class="membership-fee__icon" aria-hidden="true"><i class="fa <?= $feeIcons[$key] ?? 'fa-user';?>"></i></span>
-                                                    <span class="membership-fee__radio" aria-hidden="true"><i class="fa fa-check"></i></span>
-                                                </span>
-                                                <span class="membership-fee__title"><?= esc($title);?></span>
-                                                <?php if (isset($feeDescriptions[$key])): ?>
-                                                    <span class="membership-fee__description"><?= esc($feeDescriptions[$key]);?></span>
-                                                <?php endif; ?>
-                                            </label>
-                                        </div>
-                                    <?php endforeach; ?>
-                                </div>
-                            </fieldset>
-
-                            <fieldset class="membership-section" id="m-familie" data-membership-family data-max="<?= $maxFamilyMembers;?>">
-                                <legend>Weitere Familienmitglieder</legend>
-                                <p class="membership-hint">
-                                    Beim Familienbeitrag kannst Du hier die weiteren Familienmitglieder erfassen, die Mitglied werden möchten (höchstens <?= $maxFamilyMembers;?>).
-                                    Der Familienbeitrag gilt für Ehepaare mit und ohne Kind/Kinder bis 18 Jahre/n sowie für Alleinerziehende mit Kind/Kindern bis 18 Jahre/n.
-                                </p>
-                                <div class="membership-family-list" data-membership-family-list>
-                                    <?php foreach ($familyRows as $index => $member): ?>
-                                        <?php $familyRow($index, is_array($member) ? $member : []); ?>
-                                    <?php endforeach; ?>
-                                </div>
-                                <button type="button" class="btn btn-outline-primary membership-family-add" data-membership-family-add hidden>
-                                    <i class="fa fa-plus" aria-hidden="true"></i> Weiteres Familienmitglied hinzufügen
-                                </button>
-                                <template id="membership-family-template"><?php $familyRow('__INDEX__', []); ?></template>
-                            </fieldset>
-
-                            <fieldset class="membership-section">
-                                <legend>Bankverbindung (SEPA-Lastschriftmandat)</legend>
-                                <div class="membership-mandate">
-                                    <p>
-                                        <strong>SEPA-Lastschriftmandat</strong> - Gläubiger-Identifikationsnummer DE 20 ZZZ 000 000 883 64<br/>
-                                        Ich ermächtige die Sportfreunde Bronnen e.V., Zahlungen von meinem Konto mittels Lastschrift einzuziehen. Zugleich weise ich mein Kreditinstitut an, die von den Sportfreunden Bronnen e.V. auf mein Konto gezogenen Lastschriften einzulösen.
+                            <fieldset class="membership-section<?= $openAll ? '' : ' is-collapsed';?>" data-membership-section>
+                                <?php $sectionHead('Beitragsklasse', $openAll, true); ?>
+                                <div class="membership-section__body" data-membership-body<?= $openAll ? '' : ' hidden';?>>
+                                    <p class="membership-hint">
+                                        Bitte wähle genau eine Beitragsklasse, eine Mehrfachauswahl ist hier nicht möglich.
+                                        <?php if ($feeUrl): ?>
+                                            Die aktuellen Beiträge findest Du in der <a href="<?= $feeUrl;?>" target="_blank" rel="noopener">Beitragsübersicht</a>.
+                                        <?php endif; ?>
                                     </p>
-                                    <p>
-                                        Hinweis: Ich kann innerhalb von acht Wochen, beginnend mit dem Belastungsdatum, die Erstattung des belasteten Betrages verlangen. Es gelten dabei die mit meinem Kreditinstitut vereinbarten Bedingungen.
-                                        Der Mitgliedsbeitrag wird durch Lastschriftverfahren am 02. Mai jeden Jahres eingezogen.
-                                    </p>
-                                    <p class="mb-0"><strong>Mit dem Absenden des Formulars erteilst Du dieses Mandat.</strong></p>
-                                </div>
-                                <div class="row">
-                                    <div class="col-md-8">
-                                        <div class="mb-3">
-                                            <label for="m-iban">IBAN *</label>
-                                            <input type="text" class="form-control flat<?= $invalid('iban');?>" id="m-iban" name="iban" value="<?= $form->old('iban');?>" maxlength="42" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DE00 0000 0000 0000 0000 00" required>
-                                        </div>
+                                    <div class="membership-fees<?= $invalid('beitragsklasse');?>">
+                                        <?php foreach ($feeClasses as $key => $title): ?>
+                                            <div class="membership-fee">
+                                                <input type="radio" class="membership-fee__input" id="m-beitrag-<?= $key;?>" name="beitragsklasse" value="<?= $key;?>"<?= $selectedFeeClass === $key ? ' checked' : '';?> required>
+                                                <label class="membership-fee__label" for="m-beitrag-<?= $key;?>">
+                                                    <span class="membership-fee__head">
+                                                        <span class="membership-fee__icon" aria-hidden="true"><i class="fa <?= $feeIcons[$key] ?? 'fa-user';?>"></i></span>
+                                                        <span class="membership-fee__radio" aria-hidden="true"><i class="fa fa-check"></i></span>
+                                                    </span>
+                                                    <span class="membership-fee__title"><?= esc($title);?></span>
+                                                    <?php if (isset($feeDescriptions[$key])): ?>
+                                                        <span class="membership-fee__description"><?= esc($feeDescriptions[$key]);?></span>
+                                                    <?php endif; ?>
+                                                </label>
+                                            </div>
+                                        <?php endforeach; ?>
                                     </div>
-                                    <div class="col-md-4">
-                                        <div class="mb-3">
-                                            <label for="m-bic">BIC *</label>
-                                            <input type="text" class="form-control flat<?= $invalid('bic');?>" id="m-bic" name="bic" value="<?= $form->old('bic');?>" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
-                                        </div>
-                                    </div>
-                                    <div class="col-12">
-                                        <div class="mb-3">
-                                            <label for="m-kreditinstitut">Kreditinstitut *</label>
-                                            <input type="text" class="form-control flat<?= $invalid('kreditinstitut');?>" id="m-kreditinstitut" name="kreditinstitut" value="<?= $form->old('kreditinstitut');?>" maxlength="100" autocomplete="off" required>
-                                        </div>
-                                    </div>
-                                    <div class="col-12">
-                                        <p class="membership-hint mb-2"><strong>Kontoinhaber</strong></p>
-                                        <div class="form-check mb-3" data-membership-account-copy-wrap hidden>
-                                            <input type="checkbox" class="form-check-input" id="m-kontoinhaber-gleich" data-membership-account-copy>
-                                            <label class="form-check-label" for="m-kontoinhaber-gleich">Der Kontoinhaber ist das Mitglied selbst (Name aus den persönlichen Daten übernehmen)</label>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="mb-3">
-                                            <label for="m-kontoinhaber-nachname">Kontoinhaber: Name *</label>
-                                            <input type="text" class="form-control flat<?= $invalid('kontoinhaberNachname');?>" id="m-kontoinhaber-nachname" name="kontoinhaberNachname" value="<?= $form->old('kontoinhaberNachname');?>" maxlength="100" autocomplete="off" required>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="mb-3">
-                                            <label for="m-kontoinhaber-vorname">Kontoinhaber: Vorname *</label>
-                                            <input type="text" class="form-control flat<?= $invalid('kontoinhaberVorname');?>" id="m-kontoinhaber-vorname" name="kontoinhaberVorname" value="<?= $form->old('kontoinhaberVorname');?>" maxlength="100" autocomplete="off" required>
-                                        </div>
-                                    </div>
+                                    <?php $sectionNext($selectedFeeClass === 'familie' ? 'Weitere Familienmitglieder' : 'Bankverbindung (SEPA-Lastschriftmandat)'); ?>
                                 </div>
                             </fieldset>
 
-                            <fieldset class="membership-section">
-                                <legend>Datenschutz</legend>
-                                <details class="membership-privacy">
-                                    <summary>Erklärung zur Erhebung und Verarbeitung personenbezogener Daten nach DSGVO anzeigen</summary>
-                                    <div class="membership-privacy__text">
-                                        <p>Die in der Beitrittserklärung erhobenen personenbezogenen Daten werden von den Sportfreunden Bronnen 1949 e.V. gemäß Art. 6 Abs. 1 DS-GVO ausschließlich zur Mitgliederverwaltung und zur Erreichung der in der Satzung vorgeschriebenen Vereinsziele verwendet. Für jede darüber hinausgehende Nutzung der personenbezogenen Daten und die Erhebung zusätzlicher Informationen bedarf es regelmäßig der Einwilligung des Betroffenen.</p>
-                                        <p>Ihre Daten werden für die Dauer des Fortbestands der Mitgliedschaft von uns gespeichert. Nach Beendigung der Mitgliedschaft werden Ihre personenbezogenen Daten gelöscht.</p>
-                                        <p><strong>Rechte des Betroffenen: Auskunft, Berichtigung, Löschung und Sperrung, Widerspruchsrecht</strong></p>
-                                        <p>Sie sind gemäß § 34 BDSG jederzeit berechtigt, gegenüber den Sportfreunden Bronnen 1949 e.V. um umfangreiche Auskunftserteilung zu den zu Ihrer Person gespeicherten Daten zu ersuchen. Gemäß § 35 BDSG können Sie jederzeit gegenüber den Sportfreunden Bronnen 1949 e.V. die Berichtigung, Löschung und Sperrung einzelner personenbezogener Daten verlangen.</p>
-                                        <p class="mb-0">Sie können darüber hinaus jederzeit ohne Angabe von Gründen von Ihrem Widerspruchsrecht Gebrauch machen und die erteilte Einwilligungserklärung mit Wirkung für die Zukunft abändern oder gänzlich widerrufen. Sie können den Widerruf entweder postalisch oder per E-Mail (<a href="mailto:datenschutz@sf-bronnen.de">datenschutz@sf-bronnen.de</a>) an die Sportfreunde Bronnen 1949 e.V. übermitteln. Es entstehen Ihnen dabei keine anderen Kosten als die Portokosten bzw. die Übermittlungskosten nach den bestehenden Basistarifen.</p>
+                            <fieldset class="membership-section<?= $openAll ? '' : ' is-collapsed';?>" id="m-familie" data-membership-section data-membership-family data-max="<?= $maxFamilyMembers;?>">
+                                <?php $sectionHead('Weitere Familienmitglieder', $openAll); ?>
+                                <div class="membership-section__body" data-membership-body<?= $openAll ? '' : ' hidden';?>>
+                                    <p class="membership-hint">
+                                        Beim Familienbeitrag kannst Du hier die weiteren Familienmitglieder erfassen, die Mitglied werden möchten (höchstens <?= $maxFamilyMembers;?>).
+                                        Der Familienbeitrag gilt für Ehepaare mit und ohne Kind/Kinder bis 18 Jahre/n sowie für Alleinerziehende mit Kind/Kindern bis 18 Jahre/n.
+                                    </p>
+                                    <div class="membership-family-list" data-membership-family-list>
+                                        <?php foreach ($familyRows as $index => $member): ?>
+                                            <?php $familyRow($index, is_array($member) ? $member : []); ?>
+                                        <?php endforeach; ?>
                                     </div>
-                                </details>
-                                <div class="form-check membership-consent<?= $invalid('dataDeclaration');?>">
-                                    <input type="checkbox" class="form-check-input" id="m-datenschutz" name="dataDeclaration" value="1" required>
-                                    <label class="form-check-label" for="m-datenschutz">
-                                        * Die Erklärung zur Erhebung und Verarbeitung personenbezogener Daten nach DSGVO sowie die Belehrung meiner Betroffenenrechte habe ich gelesen und zur Kenntnis genommen. Zugleich erteile ich die Einwilligung zur Verwendung meiner personenbezogenen Daten zu den oben angegebenen Zwecken.
-                                        Weitere Informationen zum Datenschutz findest Du auch in der <a href="<?= $privacyUrl;?>" target="_blank" rel="noopener" title="Zur Datenschutzerklärung der Sportfreunde Bronnen">Datenschutzerklärung</a> dieser Webseite.
-                                    </label>
+                                    <button type="button" class="btn btn-outline-primary membership-family-add" data-membership-family-add hidden>
+                                        <i class="fa fa-plus" aria-hidden="true"></i> Weiteres Familienmitglied hinzufügen
+                                    </button>
+                                    <template id="membership-family-template"><?php $familyRow('__INDEX__', []); ?></template>
+                                    <?php $sectionNext('Bankverbindung (SEPA-Lastschriftmandat)'); ?>
+                                </div>
+                            </fieldset>
+
+                            <fieldset class="membership-section<?= $openAll ? '' : ' is-collapsed';?>" data-membership-section>
+                                <?php $sectionHead('Bankverbindung (SEPA-Lastschriftmandat)', $openAll); ?>
+                                <div class="membership-section__body" data-membership-body<?= $openAll ? '' : ' hidden';?>>
+                                    <div class="membership-mandate">
+                                        <p>
+                                            <strong>SEPA-Lastschriftmandat</strong> - Gläubiger-Identifikationsnummer DE 20 ZZZ 000 000 883 64<br/>
+                                            Ich ermächtige die Sportfreunde Bronnen e.V., Zahlungen von meinem Konto mittels Lastschrift einzuziehen. Zugleich weise ich mein Kreditinstitut an, die von den Sportfreunden Bronnen e.V. auf mein Konto gezogenen Lastschriften einzulösen.
+                                        </p>
+                                        <p>
+                                            Hinweis: Ich kann innerhalb von acht Wochen, beginnend mit dem Belastungsdatum, die Erstattung des belasteten Betrages verlangen. Es gelten dabei die mit meinem Kreditinstitut vereinbarten Bedingungen.
+                                            Der Mitgliedsbeitrag wird durch Lastschriftverfahren am 02. Mai jeden Jahres eingezogen.
+                                        </p>
+                                        <p class="mb-0"><strong>Mit dem Absenden des Formulars erteilst Du dieses Mandat.</strong></p>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-8">
+                                            <div class="mb-3">
+                                                <label for="m-iban">IBAN *</label>
+                                                <input type="text" class="form-control flat<?= $invalid('iban');?>" id="m-iban" name="iban" value="<?= $form->old('iban');?>" maxlength="42" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DE00 0000 0000 0000 0000 00" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="mb-3">
+                                                <label for="m-bic">BIC *</label>
+                                                <input type="text" class="form-control flat<?= $invalid('bic');?>" id="m-bic" name="bic" value="<?= $form->old('bic');?>" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-12">
+                                            <div class="mb-3">
+                                                <label for="m-kreditinstitut">Kreditinstitut *</label>
+                                                <input type="text" class="form-control flat<?= $invalid('kreditinstitut');?>" id="m-kreditinstitut" name="kreditinstitut" value="<?= $form->old('kreditinstitut');?>" maxlength="100" autocomplete="off" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-12">
+                                            <p class="membership-hint mb-2"><strong>Kontoinhaber</strong></p>
+                                            <div class="form-check mb-3" data-membership-account-copy-wrap hidden>
+                                                <input type="checkbox" class="form-check-input" id="m-kontoinhaber-gleich" data-membership-account-copy>
+                                                <label class="form-check-label" for="m-kontoinhaber-gleich">Der Kontoinhaber ist das Mitglied selbst (Name aus den persönlichen Daten übernehmen)</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="m-kontoinhaber-nachname">Kontoinhaber: Name *</label>
+                                                <input type="text" class="form-control flat<?= $invalid('kontoinhaberNachname');?>" id="m-kontoinhaber-nachname" name="kontoinhaberNachname" value="<?= $form->old('kontoinhaberNachname');?>" maxlength="100" autocomplete="off" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="m-kontoinhaber-vorname">Kontoinhaber: Vorname *</label>
+                                                <input type="text" class="form-control flat<?= $invalid('kontoinhaberVorname');?>" id="m-kontoinhaber-vorname" name="kontoinhaberVorname" value="<?= $form->old('kontoinhaberVorname');?>" maxlength="100" autocomplete="off" required>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <?php $sectionNext('Datenschutz'); ?>
+                                </div>
+                            </fieldset>
+
+                            <fieldset class="membership-section" data-membership-section>
+                                <?php $sectionHead('Datenschutz', null); ?>
+                                <div class="membership-section__body">
+                                    <details class="membership-privacy">
+                                        <summary>Erklärung zur Erhebung und Verarbeitung personenbezogener Daten nach DSGVO anzeigen</summary>
+                                        <div class="membership-privacy__text">
+                                            <p>Die in der Beitrittserklärung erhobenen personenbezogenen Daten werden von den Sportfreunden Bronnen 1949 e.V. gemäß Art. 6 Abs. 1 DS-GVO ausschließlich zur Mitgliederverwaltung und zur Erreichung der in der Satzung vorgeschriebenen Vereinsziele verwendet. Für jede darüber hinausgehende Nutzung der personenbezogenen Daten und die Erhebung zusätzlicher Informationen bedarf es regelmäßig der Einwilligung des Betroffenen.</p>
+                                            <p>Ihre Daten werden für die Dauer des Fortbestands der Mitgliedschaft von uns gespeichert. Nach Beendigung der Mitgliedschaft werden Ihre personenbezogenen Daten gelöscht.</p>
+                                            <p><strong>Rechte des Betroffenen: Auskunft, Berichtigung, Löschung und Sperrung, Widerspruchsrecht</strong></p>
+                                            <p>Sie sind gemäß § 34 BDSG jederzeit berechtigt, gegenüber den Sportfreunden Bronnen 1949 e.V. um umfangreiche Auskunftserteilung zu den zu Ihrer Person gespeicherten Daten zu ersuchen. Gemäß § 35 BDSG können Sie jederzeit gegenüber den Sportfreunden Bronnen 1949 e.V. die Berichtigung, Löschung und Sperrung einzelner personenbezogener Daten verlangen.</p>
+                                            <p class="mb-0">Sie können darüber hinaus jederzeit ohne Angabe von Gründen von Ihrem Widerspruchsrecht Gebrauch machen und die erteilte Einwilligungserklärung mit Wirkung für die Zukunft abändern oder gänzlich widerrufen. Sie können den Widerruf entweder postalisch oder per E-Mail (<a href="mailto:datenschutz@sf-bronnen.de">datenschutz@sf-bronnen.de</a>) an die Sportfreunde Bronnen 1949 e.V. übermitteln. Es entstehen Ihnen dabei keine anderen Kosten als die Portokosten bzw. die Übermittlungskosten nach den bestehenden Basistarifen.</p>
+                                        </div>
+                                    </details>
+                                    <div class="form-check membership-consent<?= $invalid('dataDeclaration');?>">
+                                        <input type="checkbox" class="form-check-input" id="m-datenschutz" name="dataDeclaration" value="1" required>
+                                        <label class="form-check-label" for="m-datenschutz">
+                                            * Die Erklärung zur Erhebung und Verarbeitung personenbezogener Daten nach DSGVO sowie die Belehrung meiner Betroffenenrechte habe ich gelesen und zur Kenntnis genommen. Zugleich erteile ich die Einwilligung zur Verwendung meiner personenbezogenen Daten zu den oben angegebenen Zwecken.
+                                            Weitere Informationen zum Datenschutz findest Du auch in der <a href="<?= $privacyUrl;?>" target="_blank" rel="noopener" title="Zur Datenschutzerklärung der Sportfreunde Bronnen">Datenschutzerklärung</a> dieser Webseite.
+                                        </label>
+                                    </div>
                                 </div>
                             </fieldset>
 

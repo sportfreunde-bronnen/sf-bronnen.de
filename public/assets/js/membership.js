@@ -2,6 +2,8 @@
  * Membership application ("Mitglied werden"), template membership.php
  *
  * Progressive enhancement: the form also works without JavaScript, the server validates everything again.
+ * - The numbered sections can be collapsed and expanded, "Weiter zu ..." opens the next visible section (see template: the first
+ *   section is open by default, after a failed submission all sections are open)
  * - The passive membership and the groups exclude each other
  * - The department cards show the number of the selected groups and are highlighted
  * - The additional family members are only shown for the fee class "Familienbeitrag" and can be added and removed
@@ -187,6 +189,100 @@
     refresh();
     toggleFamily();
   }
+
+  // ---------------------------------------------------------------------------------------------------------------
+  // Sections: collapse and expand, "Weiter zu ..."
+  // The initial state (first section open, all sections open after errors) is rendered by the template.
+  // ---------------------------------------------------------------------------------------------------------------
+
+  var sections = Array.prototype.slice.call(form.querySelectorAll('[data-membership-section]'));
+  var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // sections without toggle (privacy) are always open
+  var setOpen = function (section, open) {
+    var toggle = section.querySelector('[data-membership-toggle]');
+    var body = section.querySelector('[data-membership-body]');
+
+    if (!toggle || !body) {
+      return;
+    }
+
+    body.hidden = !open;
+    section.classList.toggle('is-collapsed', !open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+
+  // the family members are only visible for the family fee, such a section is skipped
+  var nextSection = function (section) {
+    for (var i = sections.indexOf(section) + 1; i < sections.length; i++) {
+      if (!sections[i].hidden) {
+        return sections[i];
+      }
+    }
+
+    return null;
+  };
+
+  var refreshNext = function () {
+    sections.forEach(function (section) {
+      var button = section.querySelector('[data-membership-next]');
+      var next = nextSection(section);
+
+      if (!button) {
+        return;
+      }
+
+      button.hidden = next === null;
+
+      var label = button.querySelector('[data-membership-next-title]');
+      var title = next ? next.querySelector('.membership-section__title') : null;
+
+      if (label && title) {
+        label.textContent = title.textContent.trim();
+      }
+    });
+  };
+
+  form.addEventListener('click', function (event) {
+    var toggle = event.target.closest('[data-membership-toggle]');
+
+    if (toggle) {
+      setOpen(toggle.closest('[data-membership-section]'), toggle.getAttribute('aria-expanded') !== 'true');
+
+      return;
+    }
+
+    var button = event.target.closest('[data-membership-next]');
+    var current = button ? button.closest('[data-membership-section]') : null;
+    var next = current ? nextSection(current) : null;
+
+    if (!next) {
+      return;
+    }
+
+    // the user can go back to a previous section at any time, so only the next one is shown
+    setOpen(current, false);
+    setOpen(next, true);
+
+    var nextToggle = next.querySelector('[data-membership-toggle]');
+
+    next.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+
+    if (nextToggle) {
+      nextToggle.focus({ preventScroll: true });
+    }
+  });
+
+  // the browser cannot show the message of an invalid field in a collapsed section, so all sections are opened
+  form.addEventListener('invalid', function () {
+    sections.forEach(function (section) {
+      setOpen(section, true);
+    });
+  }, true);
+
+  // runs after the handlers of the fee classes (toggleFamily), the event bubbles up to the form
+  form.addEventListener('change', refreshNext);
+  refreshNext();
 
   // ---------------------------------------------------------------------------------------------------------------
   // The account holder is the member
