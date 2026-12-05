@@ -10,11 +10,6 @@ body {
 // corner. The SVGs live in public/assets/images/sfb/bg/.
 $pageBgPath: "../images/sfb/bg";
 
-// Short pages: the area below the footer matches the dark footer instead of showing a white strip
-html {
-  background-color: $deeperBlue;
-}
-
 div.page {
   // Minimum height so the center circle in the lower left corner never overlaps the content on short pages
   min-height: 560px;

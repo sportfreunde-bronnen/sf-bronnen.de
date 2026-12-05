@@ -246,7 +246,7 @@ $familyRow = function ($index, array $member) use ($familyGroupSelect, $today): 
                             </fieldset>
 
                             <fieldset class="membership-section">
-                                <legend>Gruppe bzw. Abteilung *</legend>
+                                <legend>Wahl der Abteilung und/oder Gruppe *</legend>
                                 <p class="membership-hint">Bitte wähle die Gruppe(n) bzw. Abteilung(en), in der bzw. denen Du aktiv sein möchtest, oder die passive Mitgliedschaft. Eine Mehrfachauswahl ist möglich.</p>
                                 <div class="membership-groups<?= $invalid('gruppen');?>">
                                     <div class="membership-department membership-department--passive" data-membership-department>
