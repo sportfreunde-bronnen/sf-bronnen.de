@@ -37,6 +37,9 @@ class SvzPage extends DownloadsPage
     /**
      * Bookable packages
      *
+     * 'description': default text, used as long as no text is maintained in the panel
+     * (fields 'packageTextGesamt' / 'packageTextRaum', see packageDescription()).
+     *
      * 'fromPrice': the displayed total is only a minimum ("ab XXX €"), because the final invoice
      * amount depends on the actual consumption (e.g. beverages).
      */
@@ -122,6 +125,26 @@ class SvzPage extends DownloadsPage
     }
 
     /**
+     * Returns the description of a package as HTML (inline markup only).
+     *
+     * The text is maintained in the panel (fields 'packageTextGesamt' / 'packageTextRaum').
+     * Falls back to the default text of self::PACKAGES if the field is empty.
+     *
+     * @param string $package key of self::PACKAGES
+     * @return string
+     */
+    public function packageDescription(string $package): string
+    {
+        $text = $this->content()->get('packageText' . ucfirst($package));
+
+        if ($text->isNotEmpty()) {
+            return (string)$text->kirbytextinline();
+        }
+
+        return self::PACKAGES[$package]['description'] ?? '';
+    }
+
+    /**
      * Returns the prices grouped by package, each with its rooms:
      *
      * [
@@ -150,7 +173,9 @@ class SvzPage extends DownloadsPage
                 continue;
             }
 
-            $groups[$package] ??= self::PACKAGES[$package] + ['key' => $package, 'rows' => []];
+            $groups[$package] ??= [
+                'description' => $this->packageDescription($package),
+            ] + self::PACKAGES[$package] + ['key' => $package, 'rows' => []];
 
             $rent = (float)$price->rent()->value();
             $minimum = (float)$price->minimum()->value();

@@ -1586,9 +1586,7 @@ html:not(.svz-js) .svz-panel + .svz-panel {
   position: relative;
   padding: clamp(56px, 8vw, 104px) 0;
   overflow: hidden;
-  background:
-    radial-gradient(900px 420px at 88% -10%, rgba($lightBlue, 0.55), rgba($lightBlue, 0) 60%),
-    linear-gradient(135deg, $deepBlue, $darkBlue 60%, $brightBlue);
+  background: $deepBlue;
   color: #fff;
   text-align: center;
   isolation: isolate;
@@ -1609,11 +1607,8 @@ html:not(.svz-js) .svz-panel + .svz-panel {
 
   li {
     padding: 28px 24px;
-    border: 1px solid rgba(#fff, 0.18);
+    border: 1px solid rgba(#fff, 0.16);
     border-radius: $radiusLg;
-    background: rgba(#fff, 0.08);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
   }
 
   &__num {

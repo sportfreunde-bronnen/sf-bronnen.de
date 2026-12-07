@@ -149,6 +149,14 @@ Prices:
 
 ----
 
+Packagetextgesamt: Kein Stress für Sie. Sie mieten den Raum und beziehen die Getränke zu unseren **(link: file://zv2fzeaorfxsafik text: Konditionen)**. Es gilt der angezeigte Mindestverzehr. Die restlichen Getränke werden nach Verbrauch abgerechnet.
+
+----
+
+Packagetextraum: Sie mieten ausschließlich die Räumlichkeiten. Die Getränke sowie die Verpflegung sind nicht enthalten. Bitte beachten Sie, dass beim Raumpaket die Nutzung unseres Kühlraums **nicht möglich** ist. Ein Kühlschrank steht Ihnen natürlich zur Verfügung.
+
+----
+
 Pricenotes:
 
 Alle Preise in Euro inklusive MwSt. Der Tarif "Vereinsmitglied" gilt für Mitglieder der Sportfreunde Bronnen, die seit mindestens einem Jahr Mitglied (Stichtag: Datum der Vermietung) bei uns im Verein sind.
@@ -189,7 +197,7 @@ Faqs:
     Beispiel: Der Mindestverzehr liegt bei 140€. Sie verbrauchen aber nur Getränke im Wert von 60€. Abrechnen werden wir dann trotzdem den Mindestverzehr von 140€.
 -
   question: 'Was kosten die Getränke?'
-  answer: 'Die jeweils gültige Getränkepreisliste finden Sie im Nutzungsvertrag, den Sie **(link: file://vCYuFzQWHMQJUWpT text: hier einsehen)** können.'
+  answer: 'Die jeweils gültige Getränkepreisliste finden Sie im Nutzungsvertrag, den Sie **(link: file://zv2fzeaorfxsafik text: hier einsehen)** können.'
 -
   question: 'Wer bekommt den Tarif „Vereinsmitglied“?'
   answer: 'Der Tarif gilt für aktive sowie passive Mitglieder der Sportfreunde Bronnen, die seit mindestens einem Jahr Mitglied bei uns im Verein sind (Stichtag: Datum der Vermietung).'

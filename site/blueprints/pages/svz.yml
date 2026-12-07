@@ -139,6 +139,24 @@ columns:
             label: Raummiete aktive Mitglieder (€)
             step: 0.01
             width: 1/3
+      packageTextGesamt:
+        type: textarea
+        label: Beschreibung Gesamtpaket
+        size: small
+        buttons:
+          - bold
+          - italic
+          - link
+        help: Text unter der Überschrift "Gesamtpaket" in der Preisübersicht. Ohne Eintrag erscheint der Standardtext.
+      packageTextRaum:
+        type: textarea
+        label: Beschreibung Raumpaket
+        size: small
+        buttons:
+          - bold
+          - italic
+          - link
+        help: Text unter der Überschrift "Raumpaket" in der Preisübersicht. Ohne Eintrag erscheint der Standardtext.
       priceNotes:
         type: textarea
         label: Hinweise zu den Preisen
