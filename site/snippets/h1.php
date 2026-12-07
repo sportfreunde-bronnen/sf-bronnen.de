@@ -5,5 +5,6 @@
         <?php else: ?>
             <h1 class="text-weight-medium"><?= $page->title() . APPEND_TITLE;; ?></h1>
         <?php endif; ?>
+        <?php snippet('breadcrumb'); ?>
     </div>
 </section>

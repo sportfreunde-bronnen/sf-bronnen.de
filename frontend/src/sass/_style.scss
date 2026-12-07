@@ -573,44 +573,171 @@ h2.main-heading-1 {
 /* Main Banner Styles Starts */
 
 .main-banner {
-  padding-top: 36px;
-  padding-bottom: 36px;
+  position: relative;
+  padding-top: 46px;
+  padding-bottom: 46px;
+  overflow: hidden;
   background-color: $darkBlue;
-  background-image: linear-gradient(120deg, $darkBlue 0%, $brightBlue 100%);
+  background-image: linear-gradient(120deg, $deepBlue 0%, $darkBlue 42%, $brightBlue 100%);
   color: #fff ! important;
-  h1 {
+
+  // soft glow in the upper right corner
+  &::before {
+    content: "";
+    position: absolute;
+    top: -330px;
+    right: -4%;
+    width: 560px;
+    height: 560px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(#fff, 0.18) 0%, rgba(#fff, 0) 70%);
+    pointer-events: none;
+  }
+
+  // sporty, slanted double stripe
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 14%;
+    bottom: 0;
+    width: 190px;
+    background: linear-gradient(90deg, rgba(#fff, 0.08) 0 58%, rgba(#fff, 0) 58% 72%, rgba(#fff, 0.05) 72% 100%);
+    transform: skewX(-24deg);
+    pointer-events: none;
+  }
+
+  // the content lies above the decoration
+  > .container {
+    position: relative;
+    z-index: 1;
+  }
+
+  h1,
+  h2 {
     margin-bottom: 0;
     font-weight: 500;
+    text-shadow: 0 2px 14px rgba($deeperBlue, 0.35);
+
+    // short accent bar below the title
+    &::after {
+      content: "";
+      display: block;
+      width: 56px;
+      height: 4px;
+      margin-top: 16px;
+      border-radius: 4px;
+      background-color: $accentYellow;
+    }
   }
+
   @include media-breakpoint-down(md) {
-    padding-top: 20px;
-    padding-bottom: 20px;
+    padding-top: 26px;
+    padding-bottom: 28px;
+
+    // the title is centered below md
+    h1::after,
+    h2::after {
+      margin-top: 12px;
+      margin-right: auto;
+      margin-left: auto;
+    }
+
+    &::after {
+      right: 4%;
+      width: 120px;
+    }
   }
 }
 
 /* Breadcrumb Styles Starts */
 
-.breadcrumb {
-  padding: 20px 0 15px;
-  background: none;
-  border-bottom: 1px solid $borderColor;
-}
+// small trail below the title of the main banner (snippet breadcrumb): it stays in one line, a long current page is shortened
+.banner-breadcrumb {
+  margin-top: 14px;
+  font-size: 0.84rem;
+  line-height: 1.5;
 
-.breadcrumb .breadcrumb-item,
-.breadcrumb .breadcrumb-item a {
-  color: $textMuted;
-}
+  .banner-breadcrumb__list {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    justify-content: safe center;
+    // the room around the list keeps the focus frame of the links visible (overflow is clipped)
+    margin: -6px -4px;
+    padding: 6px 4px;
+    overflow: hidden;
+    list-style: none;
 
-.breadcrumb > .breadcrumb-item + .breadcrumb-item:before {
-  content: "\f105";
-  margin-left: 5px;
-  margin-right: 7px;
-  color: #a1a1a1;
-}
+    @include media-breakpoint-up(md) {
+      justify-content: flex-start;
+    }
+  }
 
-.breadcrumb .breadcrumb-item.active,
-.breadcrumb .breadcrumb-item a:hover {
-  color: $brightBlue;
+  .banner-breadcrumb__item {
+    display: flex;
+    align-items: center;
+    // on a narrow screen only the current page is shortened, the steps before it stay readable
+    flex: 0 0 auto;
+    min-width: 0;
+    color: rgba(#fff, 0.78);
+
+    // fine chevron between the steps
+    & + .banner-breadcrumb__item::before {
+      content: "";
+      flex: 0 0 auto;
+      width: 5px;
+      height: 5px;
+      margin: 0 0.7rem 0 0.55rem;
+      border-top: 1.5px solid rgba(#fff, 0.5);
+      border-right: 1.5px solid rgba(#fff, 0.5);
+      transform: rotate(45deg);
+    }
+  }
+
+  .banner-breadcrumb__item:last-child {
+    flex-shrink: 1;
+  }
+
+  .banner-breadcrumb__link,
+  .banner-breadcrumb__current {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .banner-breadcrumb__link {
+    padding-bottom: 1px;
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+      color: #fff;
+      text-decoration: none;
+      border-bottom-color: $accentYellow;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $accentYellow;
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    .fa {
+      font-size: 1.05em;
+    }
+  }
+
+  .banner-breadcrumb__current {
+    color: #fff;
+    font-weight: 600;
+  }
 }
 
 /* Main Container Styles Starts */
