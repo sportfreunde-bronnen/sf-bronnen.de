@@ -6,37 +6,40 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-// Content background: diagonal soft gradient, a sporty "center circle" motif and a dot grid in the lower left
-// corner. The SVGs live in public/assets/images/sfb/bg/.
+// Content background: diagonal soft gradient with the founding year "1949" as an almost invisible artwork. The tile
+// (public/assets/images/sfb/bg/founding-year.svg) repeats vertically, so every page height is filled with numerals of
+// different sizes and rotations.
 $pageBgPath: "../images/sfb/bg";
 
 div.page {
-  // Minimum height so the center circle in the lower left corner never overlaps the content on short pages
+  // Minimum height so that short pages show some of the artwork, too
   min-height: 560px;
   background-color: #fff;
   background-image:
-    url("#{$pageBgPath}/pitch.svg"),
-    url("#{$pageBgPath}/dots.svg"),
+    url("#{$pageBgPath}/founding-year.svg"),
     linear-gradient(160deg, #d6eaf7 0%, #eef6fc 32%, #fff 56%, #e1eef7 100%);
-  background-repeat: no-repeat;
+  background-repeat: repeat, no-repeat;
   background-position:
-    left -260px bottom 120px,
-    left 3% bottom 28px,
+    center top,
     0 0;
   background-size:
-    520px 520px,
-    160px 120px,
+    1400px auto,
     100% 100%;
 
   @include media-breakpoint-down(lg) {
     min-height: 420px;
+    background-size:
+      960px auto,
+      100% 100%;
+  }
+
+  // on a phone the tile is smaller and starts at the left edge, so the large numerals are not cut in the middle
+  @include media-breakpoint-down(md) {
     background-position:
-      left -220px bottom 100px,
-      -300px -300px,
+      left top,
       0 0;
     background-size:
-      400px 400px,
-      0 0,
+      680px auto,
       100% 100%;
   }
 
