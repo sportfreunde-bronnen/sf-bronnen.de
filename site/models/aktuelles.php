@@ -15,7 +15,7 @@ class AktuellesPage extends RoleAwarePage
     public function getUsedTags()
     {
         $tags = $this->children()->listed()->pluck('tags', ',', true);
-        $tags = array_diff($tags, ["gesamtverein", "fussball", "gymnastik"]);
+        $tags = array_diff($tags, BerichtPage::AREA_TAGS);
         asort($tags);
         return $tags;
     }

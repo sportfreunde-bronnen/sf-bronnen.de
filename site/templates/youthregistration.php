@@ -49,10 +49,6 @@ $steps = [
                         <h2 class="main-heading-1 text-spl-color text-uppercase text-weight-normal text-center text-md-start"><?= $page->headline();?></h2>
                     <?php endif; ?>
 
-                    <figure class="youth-hero">
-                        <img src="<?= $imageUrl;?>youth-hero.svg" width="1200" height="320" alt="" loading="eager" decoding="async">
-                    </figure>
-
                     <?php if ($page->text()->isNotEmpty()): ?>
                         <div class="membership-intro"><?= $page->text()->kirbytext();?></div>
                     <?php endif; ?>

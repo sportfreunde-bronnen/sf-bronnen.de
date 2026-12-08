@@ -9,6 +9,12 @@ include 'downloads.php';
  */
 class BerichtPage extends DownloadsPage
 {
+    /**
+     * Tags which only name the area (top level page) of an article. They are neither shown as chip nor offered as
+     * filter, because the area is already clear from the page itself.
+     */
+    public const AREA_TAGS = ['gesamtverein', 'fussball', 'gymnastik', 'darts', 'aikido'];
+
     public function getId()
     {
         return md5($this->id());
@@ -34,10 +40,9 @@ class BerichtPage extends DownloadsPage
      */
     public function getDisplayTags()
     {
-        $hidden = ['gesamtverein', 'fussball', 'gymnastik'];
         $tags = array_map('trim', explode(',', (string)$this->tags()));
-        return array_values(array_filter($tags, function ($tag) use ($hidden) {
-            return $tag !== '' && !in_array($tag, $hidden, true);
+        return array_values(array_filter($tags, function ($tag) {
+            return $tag !== '' && !in_array($tag, self::AREA_TAGS, true);
         }));
     }
 
