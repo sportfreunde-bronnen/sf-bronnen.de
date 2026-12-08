@@ -1,0 +1,169 @@
+// Registration of young football players ("Anmeldung" below "Fußball > Jugend", template youthregistration.php)
+// Standalone stylesheet (loaded in addition to membership.css, which provides the design of the form sections,
+// by the youthregistration template). Only the illustrations (images in public/assets/images/youth) are specific to this page.
+
+@import "variables";
+
+.template--youth {
+  // illustration at the top of the card: a wide scene, cropped to the middle on narrow screens
+  .youth-hero {
+    margin: 0 0 1.5rem;
+    overflow: hidden;
+    background-color: $paleBlue;
+    border: 1px solid $borderColor;
+    border-radius: $radius;
+
+    img {
+      display: block;
+      width: 100%;
+      height: clamp(170px, 26vw, 300px);
+      object-fit: cover;
+      object-position: 55% center;
+    }
+  }
+
+  // "So geht's": three cards with a small illustration, one below the other on phones, side by side from md
+  .youth-steps {
+    margin: 1.5rem 0 1.75rem;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: minmax(0, 1fr);
+    counter-reset: none;
+
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .youth-step {
+    position: relative;
+    padding: 1rem 2.75rem 1rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 0;
+    background-color: #fff;
+    border: 1px solid $borderColor;
+    border-radius: $radius;
+    box-shadow: $shadowSm;
+
+    // accent bar on top of the card
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, $brightBlue, $lightBlue);
+    }
+
+    @media (min-width: 768px) {
+      padding: 1.5rem 1rem 1.25rem;
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+
+  .youth-step__image {
+    flex: 0 0 auto;
+    width: 4.5rem;
+    height: 4.5rem;
+
+    @media (min-width: 768px) {
+      width: 6.5rem;
+      height: 6.5rem;
+    }
+  }
+
+  .youth-step__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+
+  .youth-step__number {
+    position: absolute;
+    top: 0.85rem;
+    right: 0.75rem;
+    width: 1.6rem;
+    height: 1.6rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1;
+    background-color: $darkBlue;
+    border-radius: 50%;
+  }
+
+  .youth-step__title {
+    color: $darkBlue;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .youth-step__text {
+    color: $textMuted;
+    font-size: 0.9rem;
+  }
+
+  // a small football in front of the headings of the form sections
+  .youth-section legend::before {
+    content: "";
+    margin-right: 0.6rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    display: inline-block;
+    vertical-align: -0.3rem;
+    background: url("../images/youth/ball.svg") center / contain no-repeat;
+  }
+
+  // marks a field which does not have to be filled in
+  .youth-optional {
+    margin-left: 0.4rem;
+    padding: 0.1rem 0.55rem;
+    color: $textMuted;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    white-space: nowrap;
+    vertical-align: middle;
+    background-color: $paleBlue;
+    border-radius: 999px;
+  }
+
+  // confirmation: the goal on the left, the message on the right (below each other on phones)
+  .youth-success {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    text-align: center;
+
+    @media (min-width: 576px) {
+      flex-direction: row;
+      text-align: left;
+    }
+  }
+
+  .youth-success__image {
+    flex: 0 0 auto;
+    width: 150px;
+    height: auto;
+    border-radius: $radius;
+  }
+
+  .youth-success__text {
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+}

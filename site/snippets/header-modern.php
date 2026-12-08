@@ -33,7 +33,7 @@ $isDarts = $isDarts ?? false;
                     <img class="mh-logo rotate" src="/assets/images/sfb/logo.svg" alt="Logo der Sportfreunde Bronnen">
                 <?php endif; ?>
                 <span class="mh-claim">
-                    <span class="mh-claim-name">Sportfreunde Bronnen e.V.</span>
+                    <span class="mh-claim-name"><span class="mh-claim-first">Sportfreunde</span> <span class="mh-claim-last">Bronnen</span></span>
                 </span>
             </a>
             <button class="navbar-toggler mh-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#mhMenu" aria-controls="mhMenu" aria-expanded="false" aria-label="Menü öffnen oder schließen">

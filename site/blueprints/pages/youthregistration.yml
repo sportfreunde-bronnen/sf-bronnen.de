@@ -1,0 +1,10 @@
+title: Jugend-Anmeldung
+pages: false
+fields:
+  headline: fields/headline
+  text:
+    type: textarea
+    label: Einleitung
+    size: medium
+    help: Kurzer Text oberhalb des Formulars. Die Empfängeradresse der Anmeldungen wird in der config.php eingestellt (sfb.youth.recipient), optional auch eine BCC-Adresse (sfb.youth.bcc).
+  people: fields/people

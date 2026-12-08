@@ -50,6 +50,10 @@ The header and the main navigation exist in two variants:
 - `modern`: graphite info bar with the social links and the department, below it a sticky, frosted main bar with the crest, the name and the menu
   (dropdowns as cards, compact bar and shadow while scrolling, own mobile menu with the social links)
   (`snippets/header-modern.php`, `snippets/navigation-modern.php`, `frontend/src/sass/components/_header-modern.scss`)
+  The name of the club is set in capitals in solid deep blue (a light "SPORTFREUNDE" followed by a heavier "BRONNEN") with a thin line between the crest and the name.
+  From the breakpoint `xl` on it is one line, below the two words are stacked (the capitals would be too wide beside the menu or the toggler).
+  Behind the main bar lies a very faint, slanted double stripe in blue (like the one of the main banner, `.mh-header::before`); it sits below the content (`z-index: -1`)
+  and does not clip the dropdowns.
 
 Both variants show the crest of the club or, on the pages of the darts department, the crest of the darts department, and both show the social links
 (`snippets/social-links.php`). The variant is chosen in the (gitignored) `site/config/config.php`:
@@ -377,6 +381,32 @@ The nested notation (`'sfb' => ['partnership' => ['recipient' => '...', 'bcc' =>
 
 The offers are defined in `PartnershipRequest::INTERESTS` (plugin `sfb-partnership`). **If the offers of the Förderverein change, this list has to be adapted.**
 The texts of the page and the contact person are editable in the panel (page "Partnerschaft" below "Förderverein").
+
+## Registration of young football players ("Anmeldung")
+
+The page "Anmeldung" (`fussball/jugend/anmeldung`, template `youthregistration`) below "Fußball > Jugend" is the registration form for interested young football players or their parents
+(`site/templates/youthregistration.php`, `site/controllers/youthregistration.php`, `frontend/src/sass/youth.scss`). They enter the name of the child, the year of birth (a selection, see below),
+e-mail address and phone number, can add optional questions or remarks (text field `nachricht`, marked as "optional", at most 5000 characters) and confirm the data protection consent.
+The registration is sent as e-mail (summary of all data plus the probable age group, e.g. "D-Junioren", and the questions/remarks if there are any; the parents are set as reply-to address)
+to the youth leaders, who get in touch with the parents and bring the child together with the trainers. The mail is sent with the SMTP account of the main contact form
+(action `YouthRegistrationMailAction`, plugin `site/plugins/sfb-youth`). The form is protected by Cloudflare Turnstile (action `youth-registration`), a honeypot field and the CSRF token, see above.
+
+The recipient is configurable in the (gitignored) `site/config/config.php`, as long as it is empty the form rejects every submission:
+
+```php
+// e-mail address of the youth leaders which receives the registrations
+'sfb.youth.recipient' => 'jugendleiter@example.com',
+// optional, blind copy (BCC) of every registration: one address, several addresses separated by comma or a list
+// 'sfb.youth.bcc' => 'archiv@example.com, vorstand@example.com',
+```
+
+The nested notation (`'sfb' => ['youth' => ['recipient' => '...', 'bcc' => '...']]`) is supported as well.
+
+- The years of birth which can be chosen are the ages 3 to 18 within the current season, a season starts in July (`YouthRegistration::birthYears()`, `MIN_AGE` / `MAX_AGE`), so the oldest year of the A-Junioren stays selectable until the end of the season.
+  The probable age group in the e-mail is derived from the year of birth (`YouthRegistration::AGE_GROUPS`, same groups as on the page "Jugend > Informationen"). **If the age groups of the youth football change, this list has to be adapted.**
+- The illustrations (SVG: scene on top of the page, the three steps "Anmelden / Wir melden uns / Ab aufs Feld", football for the headings, goal for the confirmation) are in `public/assets/images/youth/`.
+  The design of the form is shared with the membership application (`membership.css`), `youth.css` only adds the illustrations. Run `npm run build` in `frontend/` after a change of the styles.
+- The texts of the page and the contact persons (the youth leaders) are editable in the panel (page "Anmeldung" below "Jugend").
 
 ## Fee calculator ("Beitragsrechner")
 
