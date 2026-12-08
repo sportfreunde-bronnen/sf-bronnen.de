@@ -197,7 +197,7 @@ $sectionNext = function (string $title): void { ?>
                             Wir haben Ihren Antrag erhalten. Unsere Mitgliederverwaltung prüft Ihre Angaben und meldet sich bei Ihnen.
                         </div>
                     <?php else: ?>
-                        <?php if (option('debug') === true && MembershipApplication::recipient() === null): ?>
+                        <?php if (option('debug') === true && MembershipApplication::recipients() === []): ?>
                             <div class="alert alert-warning" role="status">
                                 Nur im Debug-Modus sichtbar: Die Empfängeradresse ist nicht eingestellt. Bitte <code>sfb.membership.recipient</code> in der <code>config.php</code> setzen, sonst wird kein Antrag versendet.
                             </div>

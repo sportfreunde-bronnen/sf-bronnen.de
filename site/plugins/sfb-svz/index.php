@@ -14,7 +14,8 @@ Kirby::plugin('sfb/svz', [
         'mainUrl' => null,
         // id of the SVZ page
         'page' => 'gesamtverein/allgemeines/svz',
-        // e-mail address which receives the requests of the SVZ contact form (subpage 'anfrage' of the SVZ page).
+        // e-mail address(es) which receive the requests of the SVZ contact form (subpage 'anfrage' of the SVZ page): a single address,
+        // several addresses separated by comma or a list (all of them are recipients of the same e-mail, they see each other, unlike with bcc).
         // Set 'sfb.svz.recipient' in the (gitignored) site/config/config.php. As long as it is empty the form rejects every submission.
         'recipient' => null,
         // optional: e-mail address(es) which receive a blind copy (BCC) of every request of the SVZ contact form, a single address,

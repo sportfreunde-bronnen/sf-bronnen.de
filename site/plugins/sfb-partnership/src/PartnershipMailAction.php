@@ -8,7 +8,7 @@ use Uniform\Exceptions\PerformerException;
 /**
  * Sends a partnership request (see site/controllers/partnership.php) to the Förderverein.
  *
- * The recipient is not part of the form but configured in the config.php (option sfb.partnership.recipient).
+ * The recipient(s) are not part of the form but configured in the config.php (option sfb.partnership.recipient).
  *
  * This file is loaded on demand by the plugin sfb-partnership, because it extends the PhpMailerAction
  * of the plugin uniform-actions, which is loaded after the plugin sfb-partnership.
@@ -18,9 +18,9 @@ class PartnershipMailAction extends PhpMailerAction
     public function perform()
     {
         try {
-            $recipient = \PartnershipRequest::recipient();
+            $recipients = \PartnershipRequest::recipients();
 
-            if ($recipient === null) {
+            if ($recipients === []) {
                 error_log('Partnership request: sfb.partnership.recipient is not configured.');
                 $this->fail('Die Partnerschaftsanfrage ist derzeit nicht verfügbar. Bitte versuchen Sie es später erneut.');
             }
@@ -29,7 +29,9 @@ class PartnershipMailAction extends PhpMailerAction
             $request = \PartnershipRequest::fromFormData($this->form->data('', '', false));
 
             $mail = $this->createMailer('sf-bronnen.de - Partnerschaft');
-            $mail->addAddress($recipient);
+            foreach ($recipients as $recipient) {
+                $mail->addAddress($recipient);
+            }
 
             foreach (\PartnershipRequest::bcc() as $bcc) {
                 $mail->addBCC($bcc);

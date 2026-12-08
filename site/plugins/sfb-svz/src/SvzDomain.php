@@ -13,7 +13,7 @@ use Kirby\Toolkit\V;
  * - sfb.svz.host:      host name of the SVZ site (without scheme and port), empty = feature disabled
  * - sfb.svz.mainUrl:   URL of the main site, optional (default: the SVZ host without its first label)
  * - sfb.svz.page:      id of the SVZ page
- * - sfb.svz.recipient: e-mail address which receives the requests of the SVZ contact form
+ * - sfb.svz.recipient: e-mail address(es) which receive the requests of the SVZ contact form
  * - sfb.svz.bcc:       optional, e-mail address(es) which receive a blind copy of every request of the SVZ contact form
  *
  * The feature is only active for requests to the SVZ host or to the main host. Requests to any
@@ -206,20 +206,15 @@ class SvzDomain
     }
 
     /**
-     * E-mail address which receives the requests of the SVZ contact form (option sfb.svz.recipient)
-     * or null if it is not configured (or not a valid address).
+     * E-mail addresses which receive the requests of the SVZ contact form (option sfb.svz.recipient).
+     * The option is a single address, several addresses separated by comma/semicolon or a list of addresses.
+     * Invalid addresses are ignored, an empty list means that the option is not configured (or contains no valid address).
+     *
+     * @return string[]
      */
-    public static function recipient(): ?string
+    public static function recipients(): array
     {
-        $recipient = static::option('recipient');
-
-        if (!is_string($recipient)) {
-            return null;
-        }
-
-        $recipient = trim($recipient);
-
-        return $recipient !== '' && V::email($recipient) ? $recipient : null;
+        return static::addresses(static::option('recipient'));
     }
 
     /**
@@ -231,19 +226,29 @@ class SvzDomain
      */
     public static function bcc(): array
     {
-        $bcc = static::option('bcc');
+        return static::addresses(static::option('bcc'));
+    }
 
-        if (is_string($bcc)) {
-            $bcc = preg_split('/[\s,;]+/', $bcc, -1, PREG_SPLIT_NO_EMPTY);
+    /**
+     * Valid, unique e-mail addresses of an option value: a single address, several addresses separated
+     * by comma/semicolon/whitespace or a list of addresses. Invalid addresses are ignored.
+     *
+     * @param mixed $value
+     * @return string[]
+     */
+    protected static function addresses($value): array
+    {
+        if (is_string($value)) {
+            $value = preg_split('/[\s,;]+/', $value, -1, PREG_SPLIT_NO_EMPTY);
         }
 
-        if (!is_array($bcc)) {
+        if (!is_array($value)) {
             return [];
         }
 
         $addresses = [];
 
-        foreach ($bcc as $address) {
+        foreach ($value as $address) {
             $address = is_string($address) ? trim($address) : '';
 
             if ($address !== '' && V::email($address)) {

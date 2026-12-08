@@ -63,7 +63,7 @@ $selectedRoom = $form->old('raum');
                         <a href="<?= $svzUrl;?>" class="svz-btn svz-btn--primary"><i class="fa fa-angle-left" aria-hidden="true"></i> Zurück zum Sportvereinszentrum</a>
                     </div>
                 <?php else: ?>
-                    <?php if (option('debug') === true && SvzDomain::recipient() === null): ?>
+                    <?php if (option('debug') === true && SvzDomain::recipients() === []): ?>
                         <div class="svz-notice svz-notice--warning" role="status">
                             <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
                             <span>Nur im Debug-Modus sichtbar: Die Empfängeradresse ist nicht eingestellt. Bitte <code>sfb.svz.recipient</code> in der <code>config.php</code> setzen, sonst wird keine Anfrage versendet.</span>

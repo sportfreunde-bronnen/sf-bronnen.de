@@ -81,7 +81,7 @@ $steps = [
 
                         <hr/>
 
-                        <?php if (option('debug') === true && YouthRegistration::recipient() === null): ?>
+                        <?php if (option('debug') === true && YouthRegistration::recipients() === []): ?>
                             <div class="alert alert-warning" role="status">
                                 Nur im Debug-Modus sichtbar: Die Empfängeradresse ist nicht eingestellt. Bitte <code>sfb.youth.recipient</code> in der <code>config.php</code> setzen, sonst wird keine Anmeldung versendet.
                             </div>

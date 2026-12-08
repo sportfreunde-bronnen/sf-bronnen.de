@@ -10,7 +10,7 @@ use Uniform\Exceptions\PerformerException;
  * Sends a membership application (see site/controllers/membership.php) to the membership administration:
  * the filled in PDF form is attached to the e-mail, the body contains a summary of the data.
  *
- * The recipient is not part of the form but configured in the config.php (option sfb.membership.recipient).
+ * The recipient(s) are not part of the form but configured in the config.php (option sfb.membership.recipient).
  *
  * This file is loaded on demand by the plugin sfb-membership, because it extends the PhpMailerAction
  * of the plugin uniform-actions, which is loaded after the plugin sfb-membership.
@@ -20,9 +20,9 @@ class MembershipMailAction extends PhpMailerAction
     public function perform()
     {
         try {
-            $recipient = \MembershipApplication::recipient();
+            $recipients = \MembershipApplication::recipients();
 
-            if ($recipient === null) {
+            if ($recipients === []) {
                 error_log('Membership application: sfb.membership.recipient is not configured.');
                 $this->fail('Der Mitgliedsantrag ist derzeit nicht verfügbar. Bitte versuchen Sie es später erneut.');
             }
@@ -34,7 +34,9 @@ class MembershipMailAction extends PhpMailerAction
             $name = trim($application['vorname'] . ' ' . $application['nachname']);
 
             $mail = $this->createMailer('sf-bronnen.de - Mitgliedsantrag');
-            $mail->addAddress($recipient);
+            foreach ($recipients as $recipient) {
+                $mail->addAddress($recipient);
+            }
 
             foreach (\MembershipApplication::bcc() as $bcc) {
                 $mail->addBCC($bcc);

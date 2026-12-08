@@ -10,7 +10,7 @@ use Kirby\Toolkit\V;
  * When the offers of the Förderverein change, the list INTERESTS has to be adapted.
  *
  * Options (see sfb-partnership/index.php):
- * - sfb.partnership.recipient: e-mail address which receives the requests
+ * - sfb.partnership.recipient: e-mail address(es) which receive the requests
  * - sfb.partnership.bcc:       optional, e-mail address(es) which receive a blind copy of every request
  */
 class PartnershipRequest
@@ -68,19 +68,15 @@ class PartnershipRequest
     }
 
     /**
-     * E-mail address which receives the requests (option sfb.partnership.recipient)
+     * E-mail addresses which receive the requests (option sfb.partnership.recipient).
+     * The option is a single address, several addresses separated by comma/semicolon or a list of addresses.
+     * Invalid addresses are ignored, an empty list means that the option is not configured (or contains no valid address).
+     *
+     * @return string[]
      */
-    public static function recipient(): ?string
+    public static function recipients(): array
     {
-        $recipient = static::option('recipient');
-
-        if (!is_string($recipient)) {
-            return null;
-        }
-
-        $recipient = trim($recipient);
-
-        return $recipient !== '' && V::email($recipient) ? $recipient : null;
+        return static::addresses(static::option('recipient'));
     }
 
     /**
@@ -92,19 +88,29 @@ class PartnershipRequest
      */
     public static function bcc(): array
     {
-        $bcc = static::option('bcc');
+        return static::addresses(static::option('bcc'));
+    }
 
-        if (is_string($bcc)) {
-            $bcc = preg_split('/[\s,;]+/', $bcc, -1, PREG_SPLIT_NO_EMPTY);
+    /**
+     * Valid, unique e-mail addresses of an option value: a single address, several addresses separated
+     * by comma/semicolon/whitespace or a list of addresses. Invalid addresses are ignored.
+     *
+     * @param mixed $value
+     * @return string[]
+     */
+    protected static function addresses($value): array
+    {
+        if (is_string($value)) {
+            $value = preg_split('/[\s,;]+/', $value, -1, PREG_SPLIT_NO_EMPTY);
         }
 
-        if (!is_array($bcc)) {
+        if (!is_array($value)) {
             return [];
         }
 
         $addresses = [];
 
-        foreach ($bcc as $address) {
+        foreach ($value as $address) {
             $address = is_string($address) ? trim($address) : '';
 
             if ($address !== '' && V::email($address)) {

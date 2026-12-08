@@ -8,7 +8,7 @@ use Uniform\Exceptions\PerformerException;
 /**
  * Sends a registration of a young football player (see site/controllers/youthregistration.php) to the youth leaders.
  *
- * The recipient is not part of the form but configured in the config.php (option sfb.youth.recipient),
+ * The recipient(s) are not part of the form but configured in the config.php (option sfb.youth.recipient),
  * optional blind copies (BCC) go to the addresses of the option sfb.youth.bcc.
  *
  * This file is loaded on demand by the plugin sfb-youth, because it extends the PhpMailerAction
@@ -19,9 +19,9 @@ class YouthRegistrationMailAction extends PhpMailerAction
     public function perform()
     {
         try {
-            $recipient = \YouthRegistration::recipient();
+            $recipients = \YouthRegistration::recipients();
 
-            if ($recipient === null) {
+            if ($recipients === []) {
                 error_log('Youth registration: sfb.youth.recipient is not configured.');
                 $this->fail('Die Anmeldung ist derzeit nicht verfügbar. Bitte versuchen Sie es später erneut.');
             }
@@ -30,7 +30,9 @@ class YouthRegistrationMailAction extends PhpMailerAction
             $registration = \YouthRegistration::fromFormData($this->form->data('', '', false));
 
             $mail = $this->createMailer('sf-bronnen.de - Jugendfußball');
-            $mail->addAddress($recipient);
+            foreach ($recipients as $recipient) {
+                $mail->addAddress($recipient);
+            }
 
             foreach (\YouthRegistration::bcc() as $bcc) {
                 $mail->addBCC($bcc);

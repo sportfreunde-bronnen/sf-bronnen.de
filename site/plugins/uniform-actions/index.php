@@ -78,7 +78,7 @@ EOM;
 /**
  * Sends a request of the SVZ contact form (see site/controllers/svzcontact.php).
  *
- * The recipient is not part of the form but configured in the config.php (option sfb.svz.recipient).
+ * The recipient(s) are not part of the form but configured in the config.php (option sfb.svz.recipient).
  */
 class SvzMailAction extends PhpMailerAction
 {
@@ -86,9 +86,9 @@ class SvzMailAction extends PhpMailerAction
     {
         try {
 
-            $recipient = \SvzDomain::recipient();
+            $recipients = \SvzDomain::recipients();
 
-            if ($recipient === null) {
+            if ($recipients === []) {
                 error_log('SVZ contact form: sfb.svz.recipient is not configured.');
                 throw new \Exception('Das Kontaktformular ist derzeit nicht verfügbar. Bitte versuchen Sie es später erneut.');
             }
@@ -108,7 +108,9 @@ class SvzMailAction extends PhpMailerAction
             $service = $yesNo[$rawData['servicekraft']] ?? $data['servicekraft'];
 
             $mail = $this->createMailer('sf-bronnen.de - SVZ Anfrage');
-            $mail->addAddress($recipient);
+            foreach ($recipients as $recipient) {
+                $mail->addAddress($recipient);
+            }
 
             foreach (\SvzDomain::bcc() as $bcc) {
                 $mail->addBCC($bcc);

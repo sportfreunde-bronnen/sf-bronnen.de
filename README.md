@@ -247,8 +247,10 @@ The domain is configurable in the (gitignored) `site/config/config.php`:
 // 'sfb.svz.mainUrl' => 'https://www.sf-bronnen.de',
 // optional, id of the SVZ page, default: 'gesamtverein/allgemeines/svz'
 // 'sfb.svz.page' => 'gesamtverein/allgemeines/svz',
-// recipient of the requests of the SVZ contact form, as long as it is empty the form rejects every submission
+// recipient of the requests of the SVZ contact form, as long as it is empty the form rejects every submission:
+// one address, several addresses separated by comma or a list (all recipients get the same e-mail and see each other in the "To" field)
 'sfb.svz.recipient' => 'svz@example.com',
+// 'sfb.svz.recipient' => 'svz@example.com, kasse@example.com',
 // optional, blind copy (BCC) of every request: one address, several addresses separated by comma or a list
 // 'sfb.svz.bcc' => 'archiv@example.com, vorstand@example.com',
 ```
@@ -319,8 +321,10 @@ of the main contact form (action `MembershipMailAction`), the applicant is set a
 The recipient is configurable in the (gitignored) `site/config/config.php`, as long as it is empty the form rejects every submission:
 
 ```php
-// e-mail address of the membership administration which receives the applications
+// e-mail address of the membership administration which receives the applications:
+// one address, several addresses separated by comma or a list (all recipients get the same e-mail and see each other in the "To" field)
 'sfb.membership.recipient' => 'mitglieder@example.com',
+// 'sfb.membership.recipient' => 'mitglieder@example.com, kasse@example.com',
 // optional, blind copy (BCC) of every application: one address, several addresses separated by comma or a list
 // 'sfb.membership.bcc' => 'archiv@example.com, vorstand@example.com',
 // optional, path of the PDF form, default: data/beitrittserklarung_stand_03.2026.pdf in the project folder
@@ -372,8 +376,10 @@ The design is shared with the membership application (`membership.css`), `partne
 The recipient is configurable in the (gitignored) `site/config/config.php`, as long as it is empty the form rejects every submission:
 
 ```php
-// e-mail address which receives the partnership requests
+// e-mail address which receives the partnership requests:
+// one address, several addresses separated by comma or a list (all recipients get the same e-mail and see each other in the "To" field)
 'sfb.partnership.recipient' => 'foerderverein@example.com',
+// 'sfb.partnership.recipient' => 'foerderverein@example.com, vorstand@example.com',
 // optional, blind copy (BCC) of every request: one address, several addresses separated by comma or a list
 // 'sfb.partnership.bcc' => 'archiv@example.com, vorstand@example.com',
 ```
@@ -395,8 +401,10 @@ to the youth leaders, who get in touch with the parents and bring the child toge
 The recipient is configurable in the (gitignored) `site/config/config.php`, as long as it is empty the form rejects every submission:
 
 ```php
-// e-mail address of the youth leaders which receives the registrations
+// e-mail address of the youth leaders which receives the registrations:
+// one address, several addresses separated by comma or a list (all recipients get the same e-mail and see each other in the "To" field)
 'sfb.youth.recipient' => 'jugendleiter@example.com',
+// 'sfb.youth.recipient' => 'jugendleiter@example.com, jugendleiter2@example.com',
 // optional, blind copy (BCC) of every registration: one address, several addresses separated by comma or a list
 // 'sfb.youth.bcc' => 'archiv@example.com, vorstand@example.com',
 ```

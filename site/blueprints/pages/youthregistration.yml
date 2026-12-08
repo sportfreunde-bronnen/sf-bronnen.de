@@ -6,5 +6,5 @@ fields:
     type: textarea
     label: Einleitung
     size: medium
-    help: Kurzer Text oberhalb des Formulars. Die Empfängeradresse der Anmeldungen wird in der config.php eingestellt (sfb.youth.recipient), optional auch eine BCC-Adresse (sfb.youth.bcc).
+    help: Kurzer Text oberhalb des Formulars. Die Empfängeradresse(n) der Anmeldungen werden in der config.php eingestellt (sfb.youth.recipient, mehrere Adressen mit Komma getrennt), optional auch BCC-Adressen (sfb.youth.bcc).
   people: fields/people

@@ -50,7 +50,7 @@ $selectedInterests = array_map('strval', (array) $form->old('interessen', []));
                             Wir haben Ihre Anfrage erhalten. Der Förderverein nimmt in Kürze Kontakt mit Ihnen auf.
                         </div>
                     <?php else: ?>
-                        <?php if (option('debug') === true && PartnershipRequest::recipient() === null): ?>
+                        <?php if (option('debug') === true && PartnershipRequest::recipients() === []): ?>
                             <div class="alert alert-warning" role="status">
                                 Nur im Debug-Modus sichtbar: Die Empfängeradresse ist nicht eingestellt. Bitte <code>sfb.partnership.recipient</code> in der <code>config.php</code> setzen, sonst wird keine Anfrage versendet.
                             </div>

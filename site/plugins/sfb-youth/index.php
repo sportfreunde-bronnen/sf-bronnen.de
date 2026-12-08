@@ -12,7 +12,8 @@ spl_autoload_register(function (string $class): void {
 
 Kirby::plugin('sfb/youth', [
     'options' => [
-        // e-mail address which receives the registrations (page 'Anmeldung' below 'Fußball > Jugend').
+        // e-mail address(es) which receive the registrations (page 'Anmeldung' below 'Fußball > Jugend'): a single address,
+        // several addresses separated by comma or a list (all of them are recipients of the same e-mail, they see each other, unlike with bcc).
         // Set 'sfb.youth.recipient' in the (gitignored) site/config/config.php. As long as it is empty the form rejects every submission.
         'recipient' => null,
         // optional: e-mail address(es) which receive a blind copy (BCC) of every registration, a single address,

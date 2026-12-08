@@ -13,7 +13,8 @@ spl_autoload_register(function (string $class): void {
 
 Kirby::plugin('sfb/membership', [
     'options' => [
-        // e-mail address of the membership administration which receives the applications (page 'Mitglied werden').
+        // e-mail address(es) of the membership administration which receive the applications (page 'Mitglied werden'): a single address,
+        // several addresses separated by comma or a list (all of them are recipients of the same e-mail, they see each other, unlike with bcc).
         // Set 'sfb.membership.recipient' in the (gitignored) site/config/config.php. As long as it is empty the form rejects every submission.
         'recipient' => null,
         // optional: e-mail address(es) which receive a blind copy (BCC) of every application, a single address,
