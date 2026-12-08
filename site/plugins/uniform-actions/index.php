@@ -32,16 +32,41 @@ class PhpMailerAction extends Action
         return $mail;
     }
 
+    /**
+     * E-mail address of the recipient which the visitor has chosen in the contact form.
+     *
+     * The form submits an id (see ContactRecipients), never an address. Only ids of the option 'recipients'
+     * (id => e-mail address, the contact persons of the Panel) are accepted, everything else makes the action fail.
+     * That prevents the use of the form as mail relay by manipulating the HTML.
+     *
+     * @param mixed $choice Submitted value of the field 'empfaenger'
+     * @return string
+     * @throws \Exception if the option 'recipients' is missing
+     */
+    protected function getRecipient($choice)
+    {
+        $allowed = $this->requireOption('recipients');
+
+        if (!is_string($choice) || !array_key_exists($choice, $allowed) || !is_string($allowed[$choice])) {
+            $this->fail('Der gewählte Empfänger ist ungültig. Bitte laden Sie die Seite neu und wählen Sie den Empfänger erneut aus.', 'empfaenger');
+        }
+
+        return $allowed[$choice];
+    }
+
     public function perform()
     {
+        // raw data, the recipient is resolved before anything else and must never be taken over from the form
+        $rawData = $this->form->data('', '', false);
+        $recipient = $this->getRecipient($rawData['empfaenger'] ?? null);
+
         try {
 
             // HTML-escaped data for the HTML body, raw data for the addresses
             $data = $this->form->data();
-            $rawData = $this->form->data('', '', false);
 
             $mail = $this->createMailer();
-            $mail->addAddress($rawData['empfaenger']);
+            $mail->addAddress($recipient);
             $mail->addReplyTo($rawData['email']);
 
             $mail->isHTML(true);

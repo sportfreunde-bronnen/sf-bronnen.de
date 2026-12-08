@@ -25,18 +25,16 @@
                                 <div class="form-group">
                                     <label for="selectEmpfaenger">Empfänger: *</label>
                                     <select class="form-select flat no-border-radius" id="selectEmpfaenger" name="empfaenger">
-                                        <?php $i = 0; foreach ($page->ansprechpartner()->toStructure() as $ansprechpartner): $i++; ?>
-                                            <?php
-                                            $init = get('rec', null);
-                                            $selected = ' ';
-                                            if ($init !== null && empty($form->old('empfaenger'))) {
-                                              $selected = ($init == $ansprechpartner->shortcut()) ? ' selected ' : ' ';
-                                            }
-                                            if (!empty($form->old('empfaenger'))) {
-                                              $selected = ($form->old('empfaenger') == $ansprechpartner->email()) ? ' selected ' : ' ';
-                                            }
-                                            ?>
-                                            <option<?= $selected; ?>value="<?= $ansprechpartner->email();?>"><?= $ansprechpartner->name();?> (<?= $ansprechpartner->aufgabe();?>)</option>
+                                        <?php
+                                        // The form only contains opaque ids of the contact persons of the Panel, never their e-mail addresses.
+                                        // The server resolves the id again and rejects everything else (see ContactRecipients, PhpMailerAction).
+                                        $selectedId = $form->old('empfaenger');
+                                        if (empty($selectedId)) {
+                                            $selectedId = ContactRecipients::idByShortcut($page, get('rec', null));
+                                        }
+                                        ?>
+                                        <?php foreach (ContactRecipients::all($page) as $ansprechpartner): ?>
+                                            <option<?= $ansprechpartner['id'] === $selectedId ? ' selected ' : ' '; ?>value="<?= esc($ansprechpartner['id'], 'attr'); ?>"><?= esc($ansprechpartner['name']); ?> (<?= esc($ansprechpartner['aufgabe']); ?>)</option>
                                         <?php endforeach; ?>
                                     </select>
                                 </div>

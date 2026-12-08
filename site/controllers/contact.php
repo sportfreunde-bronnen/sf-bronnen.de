@@ -9,7 +9,7 @@ return function ($site, $pages, $page) {
         'nachname' => [],
         'empfaenger' => [
             'rules' => ['required'],
-            'message' => 'Bitte geben Sie Ihre Telefonnummer an.',
+            'message' => 'Bitte wählen Sie einen Empfänger aus.',
         ],
         'email' => [
             'rules' => ['required', 'email'],
@@ -26,9 +26,10 @@ return function ($site, $pages, $page) {
     ]);
 
     if (r::is('POST')) {
+        // Only the contact persons of the Panel (page 'Kontakt', field 'Ansprechpartner') are valid recipients.
+        // The form submits an opaque id, the action looks up the address in this list and rejects every other value.
         $form->guard()->turnstileGuard(['action' => 'contact'])->phpMailerAction([
-            'to' => 'me@example.com',
-            'from' => 'info@example.com',
+            'recipients' => ContactRecipients::emails($page),
         ]);
     }
     return compact('form');

@@ -91,6 +91,16 @@ form one column with the group name as heading. Subpages without subpages of the
 - Styles: layout and sizes in `frontend/src/sass/components/_mega-menu.scss` (variables `$megaColumnMin`, `$megaColumnWidth`, `$megaGap`, mixin `mega-menu-panel`),
   colors and fonts per variant in `_header-modern.scss` (`.mh-menu`) and `_navigation.scss` (`.main-menu`). Run `npm run build` in `frontend/` after a change.
 
+## Founding members in the footer
+
+The footer (`site/snippets/footer.php`) honours the founding members of the club: their names run as a very faint, slightly slanted text block behind the footer content.
+
+- The names are listed in `site/snippets/footer-founders.php` (one list, repeated `$repeat` times so the block fills a footer of any size - a wide and tall footer needs more lines than a narrow one).
+  Add or change a name there, no other change is needed.
+- The layer is purely decorative: it is hidden from assistive technologies (`aria-hidden`), cannot be selected or clicked (`pointer-events: none`), is not printed and sits below the footer content (`z-index`), so the text and the links stay readable and usable.
+- The styles are `.footer-founders` in `frontend/src/sass/components/_footer.scss`. The text color is white with only 3% opacity (`rgba(255, 255, 255, 0.03)`) on the dark blue footer, the block is rotated by 5 degrees and fades out at the left and right edge.
+  Make it fainter or stronger with that alpha value. Run `npm run build` in `frontend/` after a change.
+
 ## Card slider (news, events and recommendations)
 
 The articles and the events are shown as large photo cards, the text lies on the photo (hover effect with zoom and yellow accent line):
@@ -221,6 +231,22 @@ Add the secret key of the widget to the (gitignored) `site/config/config.php`. U
 
 The same options can also be written as nested array (`'sfb' => ['turnstile' => ['secret' => '...', 'hostnames' => [...]]]`);
 the guard reads both notations. The public site key is `sfb.turnstile.sitekey` (default is set in the plugin).
+
+## Contact form and its recipients ("Kontakt")
+
+The contact form (`site/templates/contact.php`, `site/controllers/contact.php`, action `PhpMailerAction` in `site/plugins/uniform-actions`) sends the message
+to a contact person which the visitor chooses in a select box. The contact persons are maintained in the Panel (page "Kontakt", structure field "Ansprechpartner").
+
+The form can not be misused as mail relay (sending e-mails to arbitrary addresses by manipulating the HTML):
+
+- The HTML contains no e-mail addresses. Every contact person gets an opaque id (16 hex characters, derived from name, task and address), the select box submits only this id.
+- The server looks the id up again in the contact persons of the page (`ContactRecipients` in `site/plugins/sfb-contact`) and passes the resulting whitelist (id => address) to the action as option `recipients`.
+  The action only accepts ids of that whitelist. Every other value (a foreign address, an address of a contact person in plain text, an array, ...) is rejected with an error message and nothing is sent.
+  Without the option `recipients` the action fails, so a forgotten whitelist never opens the form.
+- Contact persons without a valid e-mail address are not offered. `?rec=<shortcut>` (field "Kürzel" in the Panel) still preselects a contact person, e.g. `?rec=svz`.
+- The id changes if name, task or address of a contact person are edited in the Panel. A form which was opened before the change is rejected with the hint to reload the page.
+
+The other forms (membership, partnership, youth registration, SVZ) do not contain a recipient at all, they use the addresses from the `config.php`, see the sections below.
 
 ## Sportvereinszentrum (SVZ) on its own subdomain
 

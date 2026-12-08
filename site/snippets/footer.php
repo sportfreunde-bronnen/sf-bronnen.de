@@ -1,5 +1,6 @@
 <?php if (EXTRACT_CONTENT === false): ?>
 <section class="footer-top">
+    <?php snippet('footer-founders'); ?>
     <div class="container ps-sm-0 pe-sm-0 text-xs-center text-sm-center text-md-start text-lite-color">
         <div class="row">
             <div class="col-lg-3 col-md-6">

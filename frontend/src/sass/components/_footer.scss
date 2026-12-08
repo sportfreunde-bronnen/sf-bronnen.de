@@ -1,14 +1,57 @@
 /* Footer Top Section Styles Starts */
 
 .footer-top {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   padding-top: 56px;
   padding-bottom: 48px;
   background-color: $deepBlue;
   border-top: 4px solid $brightBlue;
 }
 
-.footer-top.sub {
-  background-image: url(assets/images/footer-top-bg.jpg);
+// The content stays above the founders' names and keeps its contrast and its clickable links
+.footer-top > .container {
+  position: relative;
+  z-index: 1;
+}
+
+// Founding members: the names run as a very faint, slightly slanted text block behind the footer content.
+// The block is larger than the footer, so the slant never leaves a gap in the corners (overflow is clipped by .footer-top).
+.footer-founders {
+  position: absolute;
+  top: -6vw;
+  bottom: -6vw;
+  left: -5rem;
+  right: -5rem;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  // The block fades out towards the left and right edge, so the names do not end abruptly
+  mask-image: linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%);
+
+  p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.04);
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 2.6;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  span {
+    display: inline-block;
+    margin-right: 2.2rem;
+    white-space: nowrap;
+  }
+}
+
+@media print {
+  .footer-founders {
+    display: none;
+  }
 }
 
 .footer-top h5 {
