@@ -1,8 +1,12 @@
-Title: Mitglieder
+Title: Mitgliedschaft
 
 ----
 
 Headline: 
+
+----
+
+Blocks: 
 
 ----
 

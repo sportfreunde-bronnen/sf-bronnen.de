@@ -1,0 +1,269 @@
+// Modern content elements for text pages. Shares its design language with the gymnastics course pages (kurs.scss):
+// sober cards with a thin border, hardly rounded corners, flat shadows and the blue/yellow accent colors.
+// The cards have a slightly tinted surface, a headline at the top of a card sits on a band across the whole card.
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Content card: headline, text and images of a text page (default template) on a card instead of directly on the
+// page background. Same look as the other cards (tinted surface, thin border, hardly rounded corners, flat shadow).
+// ---------------------------------------------------------------------------------------------------------------------
+
+.content-card {
+  position: relative;
+  margin-bottom: 2rem;
+  padding: $cardPadY $cardPadX 1.25rem;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  background-color: $cardBg;
+  border: 1px solid $borderColor;
+  border-radius: $radiusLg;
+  box-shadow: $shadowSm;
+  animation: content-rise 0.5s ease backwards;
+
+  @include media-breakpoint-up(md) {
+    padding: $cardPadYMd $cardPadXMd 2rem;
+  }
+
+  // the card provides the spacing at the bottom
+  > :last-child,
+  .content-card__text > :last-child {
+    margin-bottom: 0;
+  }
+
+  .content-card__text > :first-child {
+    margin-top: 0;
+  }
+
+  // no card within the card: tables lose their own shadow
+  .table {
+    box-shadow: none;
+  }
+
+  // quotes stand out from the tinted surface of the card
+  blockquote {
+    background-color: #fff;
+  }
+
+  // the separator between stacked images (mobile) is not needed below the last one
+  .row > :last-child > hr.d-md-none {
+    display: none;
+  }
+
+  // a figure at the end of the card must not add spacing below the card padding
+  figure:last-child {
+    margin-bottom: 0;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+// Headline at the top of a card (text pages, contact, membership ...): sits on a band across the whole card instead of
+// floating above the text. The band reaches to the edge of the card by compensating the padding of the card.
+.content-card > .main-heading-1:first-child,
+.contact-form-wrap > .main-heading-1:first-child,
+.contact-form-wrap > .sub-heading-1:first-child {
+  margin: (-$cardPadY) (-$cardPadX) 1.5rem;
+  padding: 0.9rem $cardPadX;
+  color: $darkBlue;
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.3;
+  background-color: $cardBandBg;
+  border-bottom: 1px solid $borderColor;
+
+  // the short underline is not needed on a band
+  &::after {
+    display: none;
+  }
+
+  @include media-breakpoint-up(md) {
+    margin: (-$cardPadYMd) (-$cardPadXMd) 2rem;
+    padding: 1.1rem $cardPadXMd;
+    font-size: 1.6rem;
+  }
+}
+
+// Team photo next to the text of a department page (ah template)
+.content-card__media {
+  margin: 0;
+  text-align: center;
+
+  img {
+    width: 100%;
+    border-radius: $radius;
+    box-shadow: $shadow;
+  }
+
+  figcaption {
+    margin-top: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content-card {
+    animation: none;
+  }
+}
+
+@media print {
+  .content-card {
+    box-shadow: none;
+    animation: none;
+  }
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Lists, dividers and images
+// ---------------------------------------------------------------------------------------------------------------------
+
+.main-container li::marker {
+  color: $brightBlue;
+}
+
+.main-container hr {
+  height: 2px;
+  margin: 1.75rem 0;
+  background: linear-gradient(90deg, rgba($lightBlue, 0.35), rgba($lightBlue, 0.04));
+  border: 0;
+  border-radius: 2px;
+}
+
+.page img.figure-img,
+.main-container img.rounded,
+.veranstaltung--container img.img-fluid {
+  border-radius: $radius;
+  box-shadow: $shadow;
+}
+
+.main-container figcaption,
+.page .figure-caption {
+  color: $textMuted;
+  font-size: 0.88rem;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Tables
+// ---------------------------------------------------------------------------------------------------------------------
+
+.main-container .table {
+  // the stripes and the hover color are painted on the rows below, not by the cells of Bootstrap 5
+  --#{$prefix}table-striped-bg: transparent;
+  --#{$prefix}table-hover-bg: transparent;
+  width: 100%;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+  color: $textColor;
+  background-color: #fff;
+  border: 1px solid $borderColor;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: $radius;
+  box-shadow: $shadowSm;
+
+  th,
+  td {
+    padding: 0.85rem 1.1rem;
+    vertical-align: middle;
+    border: 0;
+    border-top: 1px solid $borderColor;
+  }
+
+  thead {
+    background-color: $darkBlue;
+    background-image: linear-gradient(135deg, $darkBlue 0%, $brightBlue 100%);
+
+    th {
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: transparent;
+      border: 0;
+    }
+  }
+
+  tbody tr:first-child td,
+  tbody tr:first-child th {
+    border-top: 0;
+  }
+
+  tbody tr {
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background-color: $paleBlue;
+    }
+  }
+
+  &.table-striped tbody tr:nth-of-type(odd) {
+    background-color: $mistBlue;
+
+    &:hover {
+      background-color: $paleBlue;
+    }
+  }
+
+  .btn {
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
+    font-size: 0.9rem;
+  }
+}
+
+// Event facts ("Kurz und knapp"): label | value
+.main-container .table--facts {
+  td:first-child {
+    width: 34%;
+    color: $textMuted;
+    font-size: 0.8rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    background-color: $mistBlue;
+  }
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Notices
+// ---------------------------------------------------------------------------------------------------------------------
+
+.main-container .alert {
+  padding: 1rem 1.25rem;
+  border: 0;
+  border-left: 5px solid;
+  border-radius: $radius;
+  box-shadow: $shadowSm;
+}
+
+.main-container .alert-success {
+  color: #1e5b36;
+  background-color: #e6f5ec;
+  border-left-color: #28a745;
+}
+
+.main-container .alert-info {
+  color: $darkBlue;
+  background-color: $paleBlue;
+  border-left-color: $lightBlue;
+}
+
+.main-container .alert-warning {
+  color: #5c4300;
+  background-color: #fff8e1;
+  border-left-color: $accentYellow;
+}
+
+.main-container .alert-danger {
+  color: #7d2a27;
+  background-color: #fdecea;
+  border-left-color: $color-red;
+}
+
+@media print {
+  .main-container .table,
+  .main-container .alert {
+    box-shadow: none;
+  }
+}

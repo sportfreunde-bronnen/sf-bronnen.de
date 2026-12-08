@@ -1,8 +1,14 @@
 title: Angebote
-preset: page
 options:
   template: false
   url: false
   delete: false
-pages:
-  template: kurs
+columns:
+  sidebar:
+    fields:
+      pages:
+        label: Seiten
+        type: pagelist
+        status: all
+        layout: cards
+        blueprints: kurs

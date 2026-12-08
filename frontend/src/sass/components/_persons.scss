@@ -1,0 +1,103 @@
+// Person cards: board members ("Vorstand", "Ehrenriege") and responsible persons of a department.
+// Same look as the other cards: the name sits on a band across the whole card (see _content.scss).
+
+@keyframes content-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.person-card {
+  position: relative;
+  height: 100%;
+  padding: $cardPadY $cardPadX 1.35rem;
+  overflow: hidden;
+  text-align: left;
+  background: $cardBg;
+  border: 1px solid $borderColor;
+  border-radius: $radius;
+  box-shadow: $shadowSm;
+  transition: $transition;
+  animation: content-rise 0.5s ease backwards;
+
+  &:hover {
+    box-shadow: $shadow;
+    transform: translateY(-3px);
+  }
+
+  @for $i from 1 through 8 {
+    .row > div:nth-child(#{$i}) > & {
+      animation-delay: 0.06s * $i;
+    }
+  }
+}
+
+// Name on a band which reaches to the edge of the card by compensating the padding of the card
+.person-card .person-card__name {
+  margin: (-$cardPadY) (-$cardPadX) 1.1rem;
+  padding: 0.8rem $cardPadX;
+  color: $darkBlue;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0;
+  background-color: $cardBandBg;
+  border-bottom: 1px solid $borderColor;
+}
+
+.person-card .person-card__role {
+  margin: 0;
+  color: $textMuted;
+  line-height: 1.45;
+
+  b {
+    display: block;
+    color: $brightBlue;
+    font-weight: 600;
+  }
+
+  span {
+    font-size: 0.9rem;
+  }
+}
+
+.person-card--contact {
+  .person-card__role {
+    font-size: 1.02rem;
+  }
+}
+
+.person-card .person-card__contact {
+  margin: 1rem 0 0;
+  padding: 1rem 0 0;
+  border-top: 1px dashed $borderColor;
+
+  li {
+    margin-bottom: 0.55rem;
+    line-height: 1.45;
+    word-break: break-word;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .person-card {
+    animation: none;
+    transition: none;
+  }
+}
+
+@media print {
+  .person-card {
+    animation: none;
+    box-shadow: none;
+  }
+}

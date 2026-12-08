@@ -5,7 +5,7 @@
  *
  * @author Magnus Buk <MagnusBuk@gmx.de>
  */
-class PressPage extends Page
+class PressPage extends RoleAwarePage
 {
     /**
      * Get all used tags for the page
@@ -17,6 +17,21 @@ class PressPage extends Page
         $tags = $this->articles()->toStructure()->pluck('tags', ',', true);
         asort($tags);
         return $tags;
+    }
+
+    /**
+     * Get all used tags for the page with the number of articles of each tag (for the filter of the overview)
+     *
+     * @return int[] number of articles by tag, in the order of getUsedTags()
+     */
+    public function getTagCounts()
+    {
+        $articles = $this->articles()->toStructure();
+        $counts = [];
+        foreach ($this->getUsedTags() as $tag) {
+            $counts[trim($tag)] = $articles->filterBy('tags', trim($tag), ',')->count();
+        }
+        return $counts;
     }
 
     /**
@@ -38,7 +53,7 @@ class PressPage extends Page
     public function getNewsGroupsAsShuffleArray($structure)
     {
         $tags = $structure->tags();
-        $tags = explode(',', $tags);
+        $tags = array_map('trim', explode(',', $tags));
         return sprintf('["all","%s"]', implode('","', $tags));
     }
 }

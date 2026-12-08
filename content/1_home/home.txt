@@ -10,7 +10,7 @@ Text:
 
 In unseren Abteilungen [Fitness/Gymnastik](/gymnastik/allgemeines/infos), [Fußball](/fussball/allgemeines/infos), [Aikido](/aikido/allgemeines/infos) und [Darts](/darts/allgemeines/informationen) trainieren unsere Mitglieder gemeinsam für ihre sportlichen Erfolge und Ziele. Unser Ziel ist es, für Mitglieder jeden Alters die bestmöglichen Voraussetzungen zu schaffen. Dafür setzen sich unsere ehrenamtlichen Helfer mit viel Einsatz, Freude und Herzblut ein. **Kameradschaft, Engagement und gegenseitiger Respekt** sind unsere Leitsätze.
 
-Mit unseren tollen [Sponsoren](/gesamtverein/allgemeines/sponsoren) und Unterstützern und in Zusammenarbeit mit unserer Heimatgemeinde wollen wir diesen Weg auch in Zukunft zielstrebig weiter gehen. Werden Sie Teil der Sportfreunde Familie und begleiten Sie uns auf diesem Weg.
+Mit unseren tollen [Sponsoren](/gesamtverein/allgemeines/sponsoren) und Unterstützern und in Zusammenarbeit mit unserer Heimatgemeinde wollen wir diesen Weg auch in Zukunft zielstrebig weiter gehen. (link: page://mV7pQ2xRk9LdWe4T text: Werden Sie Teil) der Sportfreunde Familie und begleiten Sie uns auf diesem Weg.
 
 Nun wünschen wir Ihnen viel Spaß beim Stöbern auf unserer Homepage.
 
@@ -18,50 +18,67 @@ Bleiben Sie sportlich.
 
 ----
 
-Homebannertext: Unsere <span>Werte</span>
+Areas:
+
+-
+  name: 'Mitglied werden'
+  icon: fa-file-text-o
+  link: 'page://mV7pQ2xRk9LdWe4T'
+-
+  name: 'SVZ mieten'
+  icon: fa-building
+  link: 'page://CTiBBmnrhRlQJEKg'
 
 ----
 
-Homebanner: - file://9O7IcYVV3GVUHWUN
+Homebannertext: Unsere <span>Werte</span>
 
 ----
 
 Slides:
 
-- 
-  title: Location zum Feiern gesucht?
+-
+  active: 'true'
+  title: 'Neu: Hatha Yoga'
+  text: 'Unser neuer Yoga Kurs ab 18.02.2027'
+  textposition: left
+  sliderimage:
+    - 'file://y1ytx9a1cbecw1d1'
+  internallink:
+    - 'page://qkbtl4jlywvstyrx'
+  externallink: ''
+  buttontext: 'Jetzt informieren'
+-
+  active: 'true'
+  title: 'Location zum Feiern gesucht?'
   text: 'Wir haben da was - unser SVZ!'
   textposition: left
   sliderimage:
-    - file://7DBTWdRCRQ6H48JD
+    - 'file://7DBTWdRCRQ6H48JD'
   internallink:
-    - page://CTiBBmnrhRlQJEKg
-  externallink: ""
-  buttontext: Jetzt informieren und mieten
-- 
-  title: Sportfreunde Fanshop
-  text: >
-    Unseren neuen Fanshop schon entdeckt?
-    Viel Spaß beim Shoppen!
+    - 'page://CTiBBmnrhRlQJEKg'
+  externallink: ''
+  buttontext: 'Jetzt informieren und mieten'
+-
+  active: 'true'
+  title: 'Sportfreunde Fanshop'
+  text: 'Auf der Suche nach SFB Merch oder Geschenken? Viel Spaß beim Shoppen!'
   textposition: left
   sliderimage:
-    - file://kTxVllEu9wPnC1pu
-  internallink: [ ]
-  externallink: https://fanshop.sf-bronnen.de
-  buttontext: Zum Fanshop
-- 
+    - 'file://kTxVllEu9wPnC1pu'
+  internallink: []
+  externallink: 'https://fanshop.sf-bronnen.de'
+  buttontext: 'Zum Fanshop'
+-
+  active: 'false'
   title: Photovoltaikanlage
-  text: >
-    Für Interessierte stellen wir die
-    aktuellen Echtzeit Leistungsdaten
-    unserer 44,8 kWp PV-Anlage öffentlich
-    zur Verfügung
+  text: 'Für Interessierte stellen wir die aktuellen Echtzeit Leistungsdaten unserer 44,8 kWp PV-Anlage öffentlich zur Verfügung'
   textposition: left
   sliderimage:
-    - file://pe2gldWNZ0MACnLZ
-  internallink: [ ]
-  externallink: https://pv.sf-bronnen.de
-  buttontext: Leistungsdaten einsehen
+    - 'file://pe2gldWNZ0MACnLZ'
+  internallink: []
+  externallink: 'https://pv.sf-bronnen.de'
+  buttontext: 'Leistungsdaten einsehen'
 
 ----
 
@@ -85,21 +102,21 @@ Telefon: 07392 / 9289899
 
 Links:
 
-- 
-  name: Musikverein Oberholzheim
-  link: http://mv-oberholzheim.de/
-- 
-  name: Lebensfreude Oberholzheim
-  link: https://lebensfreude-oberholzheim.de/
-- 
-  name: Gemeinde Achstetten
-  link: https://www.achstetten.de
-- 
-  name: Narrenzunft Bronnen
-  link: https://nz-bronnen.de/
-- 
-  name: TSG Achstetten
-  link: http://tsg-achstetten.de/
+-
+  name: 'Musikverein Oberholzheim'
+  link: 'http://mv-oberholzheim.de/'
+-
+  name: 'Lebensfreude Oberholzheim'
+  link: 'https://lebensfreude-oberholzheim.de/'
+-
+  name: 'Gemeinde Achstetten'
+  link: 'https://www.achstetten.de'
+-
+  name: 'Narrenzunft Bronnen'
+  link: 'https://nz-bronnen.de/'
+-
+  name: 'TSG Achstetten'
+  link: 'http://tsg-achstetten.de/'
 
 ----
 

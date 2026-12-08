@@ -1,13 +1,107 @@
+// Brand colors
 $lightBlue: #0088df;
 $brightBlue: #007cb5;
 $darkBlue: #004869;
 $color-red: #d9534f;
+$accentYellow: #ffb703;
 
-$navBgColor: #f9f9f9;
-$navBgColorDarker: #EAEAEA;
+// Extended blue palette (derived from the brand blues)
+$deepBlue: #00314a;
+$deeperBlue: #00222f;
+$paleBlue: #e8f3f9;
+$mistBlue: #f4f8fb;
+
+// Graphite greys (cool, slightly tinted blue): complement the blues, e.g. in the modern header
+$graphite: #1b242d;
+$slate: #2b3744;
+$steel: #8a99a8;
+$fog: #f1f4f7;
+
+// Neutrals (slightly tinted blue)
+$textColor: #243240;
+$textMuted: #5f7080;
+$borderColor: #dde6ec;
+
+$navBgColor: #ffffff;
+$navBgColorDarker: $paleBlue;
+
+// Dropdown entries and their parent headings share one font size, so a page never appears larger than its parent
+$navSubFontSize: 0.9rem;
+
+// Shape & elevation: sober look, only slightly softened corners and flat shadows
+$radiusSm: 2px;
+$radius: 2px;
+$radiusLg: 2px;
+$shadowSm: 0 1px 2px rgba(0, 49, 74, 0.08);
+$shadow: 0 1px 4px rgba(0, 49, 74, 0.1);
+$shadowLg: 0 6px 18px rgba(0, 49, 74, 0.14);
+$transition: all 0.2s ease;
+
+// Cards: slightly tinted surface instead of pure white; a headline at the top of a card sits on a band
+// ($cardPad*: inner spacing of the cards with such a headline, the band reaches to the edge of the card)
+$cardBg: #f7fafc;
+$cardBandBg: $paleBlue;
+$cardPadY: 1.5rem;
+$cardPadX: 1.25rem;
+$cardPadYMd: 2.25rem;
+$cardPadXMd: 2.75rem;
+
+// Grid breakpoints: sm, md, lg and xl are the Bootstrap defaults, "xxl" is the additional largest breakpoint.
+// $breakpointXxl: viewport width (min-width) from which the breakpoint "xxl" applies (col-xxl-*, d-xxl-*, ...)
+// $containerMaxWidthXxl: max width of the .container from the breakpoint "xxl" on
+$breakpointXxl: 1800px;
+$containerMaxWidthXxl: 1600px;
 
 // Bootstrap overwrites
+$grid-breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+  xxl: $breakpointXxl
+);
+$container-max-widths: (
+  sm: 540px,
+  md: 720px,
+  lg: 960px,
+  xl: 1140px,
+  xxl: $containerMaxWidthXxl
+);
+// Gutter and container padding of Bootstrap 4 (Bootstrap 5 uses 1.5rem)
+$grid-gutter-width: 30px;
+// Bootstrap 5 fades <hr> to 25%, the color is set by the site itself
+$hr-opacity: 1;
+// Checkboxes and radio buttons: indent and spacing of the Bootstrap 4 custom controls
+$form-check-padding-start: 1.5rem;
+$form-check-margin-bottom: 0;
+
 $blue: $darkBlue;
+$body-color: $textColor;
+$link-color: $brightBlue;
+$link-hover-color: $darkBlue;
+$link-decoration: none;
+$link-hover-decoration: none;
+
+$border-radius: $radiusSm;
+$border-radius-lg: $radius;
+$border-radius-sm: 4px;
+$border-color: $borderColor;
+
+// Tables: transparent cells and the text color of the body like in Bootstrap 4 (Bootstrap 5 paints the cells white)
+$table-color: $textColor;
+$table-bg: transparent;
+$table-striped-bg: rgba(0, 0, 0, 0.05);
+$table-hover-bg: rgba(0, 0, 0, 0.075);
+
+$input-border-color: #c9d6df;
+$input-focus-border-color: $brightBlue;
+$input-focus-box-shadow: 0 0 0 0.2rem rgba(0, 124, 181, 0.2);
+$input-btn-focus-color: rgba(0, 124, 181, 0.25);
+
+$dropdown-border-radius: $radius;
+$card-border-color: $borderColor;
+$card-border-radius: $radius;
 
 $navigationHeightXS: 116px;
 $navigationHeightXSArticle: 196px;

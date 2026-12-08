@@ -1,7 +1,6 @@
 title: Veranstaltung
 options:
   url: false
-  delete: false
 columns:
   main:
     width: 3/4
@@ -10,7 +9,7 @@ columns:
         extends: fields/veranstaltung
   sidebar:
     width: 1/4
-    sections:
+    fields:
       files:
-        type: files
-        headline: Dateien
+        type: filelist
+        label: Dateien

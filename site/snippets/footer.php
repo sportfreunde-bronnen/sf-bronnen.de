@@ -1,6 +1,7 @@
 <?php if (EXTRACT_CONTENT === false): ?>
 <section class="footer-top">
-    <div class="container pl-sm-0 pr-sm-0 text-xs-center text-sm-center text-md-left text-lite-color">
+    <?php snippet('footer-founders'); ?>
+    <div class="container ps-sm-0 pe-sm-0 text-xs-center text-sm-center text-md-start text-lite-color">
         <div class="row">
             <div class="col-lg-3 col-md-6">
                 <div class="foot-info">
@@ -25,7 +26,7 @@
                 <h5>Auf die Schnelle</h5>
                 <ul class="list-unstyled foot-list-style-1 text-weight-light">
                     <?php foreach ($site->homePage()->children() as $item): ?>
-                        <li><a href="<?= $item->url();?>"><?php echo $item->title();?></a></li>
+                        <li><a href="<?= SvzDomain::pageUrl($item);?>"><?php echo $item->title();?></a></li>
                     <?php endforeach; ?>
                 </ul>
             </div>
@@ -41,15 +42,16 @@
     </div>
 </section>
 <footer class="copyright">
-    <div class="container pl-sm-0 pr-sm-0 text-center text-lite-color">
-        <em class="text-weight-light">&copy; <?= date('Y');?> - Sportfreunde Bronnen 1949 e.V. | Made with <a href="https://getkirby.com/">Kirby</a> and <b class="red">♥</b></em>
+    <div class="container ps-sm-0 pe-sm-0 text-center text-lite-color">
+        <em class="text-weight-light">&copy; <?= date('Y');?> Sportfreunde Bronnen e.V.</em>
     </div>
 </footer>
 <?php endif; ?>
 <script src="/assets/js/jquery-3.3.1.min.js"></script>
-<script src="/assets/js/popper.min.js"></script>
-<script src="/assets/js/bootstrap.js"></script>
+<script src="/assets/js/bootstrap.bundle.min.js?d=<?= filemtime('assets/js/bootstrap.bundle.min.js');?>"></script>
 <script src="/assets/js/plugins/shuffle/jquery.shuffle.modernizr.min.js"></script>
-<script src="/assets/js/plugins/owl-carousel2/owl.carousel.min.js"></script>
 <script src="/assets/js/plugins/magnific-popup/jquery.magnific-popup.min.js"></script>
 <script src="/assets/js/custom.js?d=<?= filemtime('assets/js/custom.js');?>"></script>
+<?php foreach (($scripts ?? []) as $script): ?>
+<script src="/assets/js/<?= $script;?>.js?d=<?= filemtime('assets/js/' . $script . '.js');?>"></script>
+<?php endforeach; ?>

@@ -1,0 +1,36 @@
+Title: Anmeldung
+
+----
+
+Headline: Jugendfußball bei der SGM
+
+----
+
+Text: **Ihr Kind möchte Fußball spielen? Dann sind Sie bei der SGM Achstetten/Bronnen/Hüttisheim genau richtig! Hinterlassen Sie uns einfach Namen und Jahrgang des Kindes sowie Ihre Kontaktdaten. Unsere Jugendleiter melden sich bei Ihnen und vermitteln Ihr Kind an die Trainer der passenden Mannschaft.**
+
+----
+
+People:
+
+-
+  name: 'Sven Halder'
+  aufgabe: Jugendleitung
+  email: jugendleiter@sf-bronnen.de
+  phone: ''
+  address: ''
+-
+  name: 'Stefan Schoenenberger'
+  aufgabe: Jugendleitung
+  email: jugendleiter@sf-bronnen.de
+  phone: ''
+  address: ''
+-
+  name: 'Dominik Hergert'
+  aufgabe: Jugendleitung
+  email: jugendleiter@sf-bronnen.de
+  phone: ''
+  address: ''
+
+----
+
+Uuid: yK4mQ8vTn2LbX7cR

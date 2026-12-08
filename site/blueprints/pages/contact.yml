@@ -10,6 +10,7 @@ fields:
   headline: fields/headline
   ansprechpartner:
     label: Ansprechpartner
+    help: Nur diese Kontakte können im Kontaktformular als Empfänger ausgewählt werden. Die E-Mail-Adressen stehen nicht im Quelltext der Seite. Wer das Formular beim Ändern von Name, Aufgabe oder E-Mail gerade geöffnet hat, muss die Seite neu laden.
     type: structure
     entry: >
       <b>{{name}}</b> ({{aufgabe}} / {{email}})

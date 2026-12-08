@@ -1,5 +1,10 @@
-title: Veranstaltungen
-preset: page
-pages:
-  template:
-    - veranstaltung
+title: Sammelseite für Veranstaltungen
+columns:
+  main:
+    fields:
+      pages:
+        label: Veranstaltungen
+        type: pagelist
+        status: all
+        layout: cards
+        blueprints: veranstaltung

@@ -1,0 +1,35 @@
+{
+  "id": "/",
+  "name": "Sportfreunde Bronnen",
+  "short_name": "SFB",
+  "description": "Die Webseite der Sportfreunde Bronnen e.V.",
+  "lang": "de",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#004869",
+  "theme_color": "#004869",
+  "categories": ["sports"],
+  "icons": [
+    {
+      "src": "/assets/images/sfb/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/images/sfb/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/images/sfb/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

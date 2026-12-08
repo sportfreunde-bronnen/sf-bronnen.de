@@ -1,0 +1,13 @@
+title: Mitgliedsantrag
+pages: false
+fields:
+  headline: fields/headline
+  subTitle:
+    label: Text Überschrift
+    type: text
+    help: Überschrift im Kopfband der Karte oberhalb des Formulars (optional)
+  text:
+    type: textarea
+    label: Einleitung
+    size: medium
+    help: Kurzer Text oberhalb des Formulars. Die Empfängeradresse(n) des Antrags werden in der config.php eingestellt (sfb.membership.recipient, mehrere Adressen mit Komma getrennt), optional auch BCC-Adressen (sfb.membership.bcc).

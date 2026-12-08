@@ -1,25 +1,119 @@
 body {
-  font: 16px/24px 'Saira Semi Condensed', sans-serif;
-  color: #323946;
+  font: 17px/1.65 'Saira Semi Condensed', sans-serif;
+  color: $textColor;
+  background-color: #fff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
+// Content background: diagonal soft gradient with the founding year "1949" as an almost invisible artwork. The tile
+// (public/assets/images/sfb/bg/founding-year.svg) repeats vertically, so every page height is filled with numerals of
+// different sizes and rotations.
+$pageBgPath: "../images/sfb/bg";
+
 div.page {
-  background: linear-gradient(to bottom, #ffffff 30%, #dddddd 100%);
+  // Minimum height so that short pages show some of the artwork, too
+  min-height: 560px;
+  background-color: #fff;
+  background-image:
+    url("#{$pageBgPath}/founding-year.svg"),
+    linear-gradient(160deg, #d6eaf7 0%, #eef6fc 32%, #fff 56%, #e1eef7 100%);
+  background-repeat: repeat, no-repeat;
+  background-position:
+    center top,
+    0 0;
+  background-size:
+    1400px auto,
+    100% 100%;
+
+  @include media-breakpoint-down(lg) {
+    min-height: 420px;
+    background-size:
+      960px auto,
+      100% 100%;
+  }
+
+  // on a phone the tile is smaller and starts at the left edge, so the large numerals are not cut in the middle
+  @include media-breakpoint-down(md) {
+    background-position:
+      left top,
+      0 0;
+    background-size:
+      680px auto,
+      100% 100%;
+  }
+
+  @media print {
+    min-height: 0;
+    background: none;
+  }
+}
+
+::selection {
+  color: #fff;
+  background: $brightBlue;
 }
 
 /* Standard Styles Starts */
 
 a {
   color: $brightBlue;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
 
 a:hover,
 a:focus {
-  color: #2d2d2d;
+  color: $darkBlue;
 }
 
 a:focus {
   outline: none;
+}
+
+a:focus-visible {
+  outline: 2px solid $lightBlue;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+hr {
+  border-top: 1px solid $borderColor;
+}
+
+// Bootstrap 4 gave every label a bottom margin, Bootstrap 5 only does so for .form-label
+label:not(.form-check-label) {
+  margin-bottom: $form-label-margin-bottom;
+}
+
+// Bootstrap 4 reset the font weight of <small>, Bootstrap 5 inherits it
+small,
+.small {
+  font-weight: 400;
+}
+
+// Bootstrap 5 reduces the indent of lists to 2rem, Bootstrap 4 kept the 40px of the browser
+ol,
+ul {
+  padding-left: 2.5rem;
+}
+
+.main-container img.img-fluid,
+.main-container figure img,
+.page img.figure-img {
+  border-radius: $radius;
+}
+
+blockquote {
+  padding: 0.75rem 1.25rem;
+  color: $textMuted;
+  background-color: $mistBlue;
+  border-left: 4px solid $brightBlue;
+  border-radius: 0 $radiusSm $radiusSm 0;
+}
+
+p.lead {
+  color: $darkBlue;
+  line-height: 1.5;
 }
 
 /* Heading Styles Starts */
@@ -31,47 +125,49 @@ h4,
 h5,
 h6 {
   font-family: 'Saira Semi Condensed', sans-serif;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
 }
 
 h1 {
-  font-size: 3.5rem;
-}
-
-h2 {
   font-size: 3rem;
 }
 
+h2 {
+  font-size: 2.5rem;
+}
+
 h3 {
-  font-size: 2rem;
+  font-size: 1.9rem;
 }
 
 h4 {
-  font-size: 1.75rem;
+  font-size: 1.6rem;
 }
 
 h5 {
-  font-size: 1.5rem;
+  font-size: 1.35rem;
 }
 
 h6 {
-  font-size: 1.25rem;
+  font-size: 1.15rem;
+}
+
+@include media-breakpoint-down(lg) {
+  h1 {
+    font-size: 2.25rem;
+  }
+  h2 {
+    font-size: 1.9rem;
+  }
 }
 
 @include media-breakpoint-down(md) {
   h1 {
-    font-size: 2.5rem;
+    font-size: 1.85rem;
   }
   h2 {
-    font-size: 2rem;
-  }
-}
-
-@include media-breakpoint-down(sm) {
-  h1 {
-    font-size: 2rem;
-  }
-  h2 {
-    font-size: 1.25rem;
+    font-size: 1.5rem;
   }
 }
 
@@ -92,7 +188,8 @@ h6 {
 }
 
 h2.main-heading-1 {
-  color: #004869;
+  color: $darkBlue;
+  font-weight: 500;
 }
 
 .main-heading-1::after,
@@ -102,12 +199,13 @@ h2.main-heading-1 {
 }
 
 .main-heading-1::after {
-  margin-top: 30px;
-  width: 100px;
-  height: 2px;
-  background-color: #d5d5d5;
-  @include media-breakpoint-down(sm) {
-    margin-top: 20px;
+  margin-top: 20px;
+  width: 64px;
+  height: 4px;
+  border-radius: 4px;
+  background-color: $brightBlue;
+  @include media-breakpoint-down(md) {
+    margin-top: 15px;
   }
 }
 
@@ -137,42 +235,44 @@ h2.main-heading-1 {
 
 .sub-heading-1::after {
   margin-top: 20px;
-  width: 70px;
-  height: 2px;
+  width: 56px;
+  height: 3px;
+  border-radius: 3px;
   background-color: $brightBlue;
 }
 
 .sub-heading-1.tiny::after {
   margin-top: 12px;
-  width: 70px;
-  height: 2px;
+  width: 56px;
+  height: 3px;
 }
 
 .sub-heading-2 {
   margin-top: 0;
   margin-bottom: 15px;
   padding-bottom: 15px;
-  border-bottom: 1px solid #b4b4b4;
+  border-bottom: 1px solid $borderColor;
 }
 
 .section-heading-1 {
   margin-top: 30px;
   margin-bottom: 25px;
-  color: #222;
-  font-size: 30px;
-  font-weight: 300;
+  color: $darkBlue;
+  font-size: 2rem;
+  font-weight: 400;
 }
 
 .section-heading-1 span {
-  font-weight: 500;
+  font-weight: 700;
 }
 
 .section-heading-1:after {
   content: "";
-  margin-top: 15px;
-  width: 70px;
-  height: 3px;
+  margin-top: 14px;
+  width: 56px;
+  height: 4px;
   display: block;
+  border-radius: 4px;
   background-color: $brightBlue;
 }
 
@@ -187,30 +287,59 @@ h2.main-heading-1 {
 
 /* Form & Buttons Styles Starts */
 
+.btn {
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  border-radius: $radiusSm;
+  transition: $transition;
+}
+
+.btn-1,
+.btn-main,
+.btn-black,
+.btn-primary {
+  padding: 0.55rem 1.5rem;
+  border: none;
+  border-radius: 999px;
+  box-shadow: $shadowSm;
+}
+
+.btn-1:hover,
+.btn-main:hover,
+.btn-black:hover,
+.btn-primary:hover {
+  box-shadow: $shadow;
+  transform: translateY(-1px);
+}
+
 .btn-main {
-  background-color: #323946;
+  background-color: $darkBlue;
 }
 
 .btn-main:hover,
 .btn-main:focus,
 .btn-main:active,
 .btn-main.active {
-  background-color: #2d2d2d;
+  background-color: $deepBlue;
 }
 
 .btn-black {
-  background-color: #252525;
+  background-color: $deepBlue;
 }
 
 .btn-black:hover,
 .btn-black:focus,
 .btn-black:active,
 .btn-black.active {
-  background-color: #414a5c;
+  background-color: $darkBlue;
 }
 
 .btn-1 {
   background-color: $brightBlue;
+  background-image: linear-gradient(135deg, $lightBlue 0%, $brightBlue 50%, $darkBlue 100%);
+  background-size: 180% 100%;
+  background-position: 0 0;
+  transition: $transition, background-position 0.4s ease;
 }
 
 .btn-1:hover,
@@ -218,6 +347,11 @@ h2.main-heading-1 {
 .btn-1:active,
 .btn-1.active {
   background-color: $lightBlue;
+  background-position: 100% 0;
+}
+
+.btn-outline-primary {
+  border-radius: 999px;
 }
 
 .btn-main,
@@ -247,14 +381,15 @@ h2.main-heading-1 {
 /* Top Bar Styles Starts */
 
 .top-bar {
-  padding-top: 15px;
-  padding-bottom: 15px;
-  background-color: $brightBlue;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  font-size: 15px;
+  background-color: $deepBlue;
 }
 
 .top-bar,
 .top-bar a {
-  color: #fff;
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .top-bar ul {
@@ -264,9 +399,10 @@ h2.main-heading-1 {
 .top-bar li {
   padding-left: 5px;
   padding-right: 5px;
-  font-size: 18px;
+  font-size: 17px;
 }
 
+.top-bar a:hover,
 .top-bar li a:hover {
   color: #89daff;
 }
@@ -274,9 +410,9 @@ h2.main-heading-1 {
 /* Header Styles Starts */
 
 .main-header {
-  border-top: 1px solid #fff;
-  border-bottom: 1px solid #fff;
+  border: none;
   background-color: $darkBlue;
+  background-image: linear-gradient(120deg, $deepBlue 0%, $darkBlue 50%, #0a6a96 100%);
 }
 
 .main-header .logo {
@@ -316,16 +452,16 @@ h2.main-heading-1 {
 
 .main-header {
   .logo {
-    font-weight: bold;
+    font-weight: 700;
     font-size: 2.5rem;
     color: #fff;
-    margin-top: 2.5rem;
-    margin-bottom: 2.5rem;
-    @include media-breakpoint-down(md) {
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+    @include media-breakpoint-down(lg) {
       margin-top: 1.5rem;
       margin-bottom: 1.5rem;
     }
-    @include media-breakpoint-down(sm) {
+    @include media-breakpoint-down(md) {
       margin-top: 1rem;
       margin-bottom: 1rem;
     }
@@ -339,18 +475,18 @@ h2.main-heading-1 {
       width: 80px;
       height: 89px;
       margin-right: 3rem;
-      @include media-breakpoint-down(sm) {
+      @include media-breakpoint-down(md) {
         margin-right: 1rem;
         width: 30px;
         height: 33px;
         float: left;
       }
     }
-    @include media-breakpoint-down(md) {
+    @include media-breakpoint-down(lg) {
       font-size: 2rem;
       line-height: 2rem;
     }
-    @include media-breakpoint-down(sm) {
+    @include media-breakpoint-down(md) {
       font-size: 1.25rem;
     }
   }
@@ -417,37 +553,6 @@ h2.main-heading-1 {
   color: #fff;
 }
 
-.header-parallax #main-slider,
-.header-full #main-slider {
-  position: relative;
-  padding-top: 100px;
-  padding-bottom: 80px;
-}
-
-.header-parallax #main-slider .carousel-inner,
-.header-full #main-slider .carousel-inner {
-  overflow: visible;
-}
-
-.header-parallax #main-slider .carousel-caption,
-.header-full #main-slider .carousel-caption {
-  top: 0;
-  bottom: 0;
-  position: static;
-  text-align: center;
-}
-
-.header-parallax #main-slider .carousel-control-prev,
-.header-full #main-slider .carousel-control-prev {
-  left: -5%;
-}
-
-.header-parallax #main-slider .carousel-control-next,
-.header-full #main-slider .carousel-control-next {
-  right: -5%;
-}
-
-.header-parallax #main-slider,
 .header-parallax #nav,
 .header-parallax .main-menu .navbar-nav > li > a,
 .header-parallax .main-menu .navbar-nav > li:hover > a,
@@ -457,7 +562,6 @@ h2.main-heading-1 {
 .header-parallax .main-menu .navbar-toggler:hover,
 .header-parallax .main-menu .navbar-toggler:focus,
 .header-full > .top-bar,
-.header-full #main-slider,
 .header-full #nav,
 .header-full .main-menu .navbar-nav > li > a,
 .header-full .main-menu .navbar-nav > li:hover > a,
@@ -472,42 +576,171 @@ h2.main-heading-1 {
 /* Main Banner Styles Starts */
 
 .main-banner {
-  padding-top: 30px;
-  padding-bottom: 30px;
+  position: relative;
+  padding-top: 46px;
+  padding-bottom: 46px;
+  overflow: hidden;
   background-color: $darkBlue;
+  background-image: linear-gradient(120deg, $deepBlue 0%, $darkBlue 42%, $brightBlue 100%);
   color: #fff ! important;
-  h1 {
-    margin-bottom: 0;
+
+  // soft glow in the upper right corner
+  &::before {
+    content: "";
+    position: absolute;
+    top: -330px;
+    right: -4%;
+    width: 560px;
+    height: 560px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(#fff, 0.18) 0%, rgba(#fff, 0) 70%);
+    pointer-events: none;
   }
-  @include media-breakpoint-down(sm) {
-    padding-top: 20px;
-    padding-bottom: 20px;
+
+  // sporty, slanted double stripe
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 14%;
+    bottom: 0;
+    width: 190px;
+    background: linear-gradient(90deg, rgba(#fff, 0.08) 0 58%, rgba(#fff, 0) 58% 72%, rgba(#fff, 0.05) 72% 100%);
+    transform: skewX(-24deg);
+    pointer-events: none;
+  }
+
+  // the content lies above the decoration
+  > .container {
+    position: relative;
+    z-index: 1;
+  }
+
+  h1,
+  h2 {
+    margin-bottom: 0;
+    font-weight: 500;
+    text-shadow: 0 2px 14px rgba($deeperBlue, 0.35);
+
+    // short accent bar below the title
+    &::after {
+      content: "";
+      display: block;
+      width: 56px;
+      height: 4px;
+      margin-top: 16px;
+      border-radius: 4px;
+      background-color: $accentYellow;
+    }
+  }
+
+  @include media-breakpoint-down(md) {
+    padding-top: 26px;
+    padding-bottom: 28px;
+
+    // the title is centered below md
+    h1::after,
+    h2::after {
+      margin-top: 12px;
+      margin-right: auto;
+      margin-left: auto;
+    }
+
+    &::after {
+      right: 4%;
+      width: 120px;
+    }
   }
 }
 
 /* Breadcrumb Styles Starts */
 
-.breadcrumb {
-  padding: 20px 0 15px;
-  background: none;
-  border-bottom: 1px solid #d8d8d8;
-}
+// small trail below the title of the main banner (snippet breadcrumb): it stays in one line, a long current page is shortened
+.banner-breadcrumb {
+  margin-top: 14px;
+  font-size: 0.84rem;
+  line-height: 1.5;
 
-.breadcrumb .breadcrumb-item,
-.breadcrumb .breadcrumb-item a {
-  color: #30383b;
-}
+  .banner-breadcrumb__list {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    justify-content: safe center;
+    // the room around the list keeps the focus frame of the links visible (overflow is clipped)
+    margin: -6px -4px;
+    padding: 6px 4px;
+    overflow: hidden;
+    list-style: none;
 
-.breadcrumb > .breadcrumb-item + .breadcrumb-item:before {
-  content: "\f105";
-  margin-left: 5px;
-  margin-right: 7px;
-  color: #a1a1a1;
-}
+    @include media-breakpoint-up(md) {
+      justify-content: flex-start;
+    }
+  }
 
-.breadcrumb .breadcrumb-item.active,
-.breadcrumb .breadcrumb-item a:hover {
-  color: $brightBlue;
+  .banner-breadcrumb__item {
+    display: flex;
+    align-items: center;
+    // on a narrow screen only the current page is shortened, the steps before it stay readable
+    flex: 0 0 auto;
+    min-width: 0;
+    color: rgba(#fff, 0.78);
+
+    // fine chevron between the steps
+    & + .banner-breadcrumb__item::before {
+      content: "";
+      flex: 0 0 auto;
+      width: 5px;
+      height: 5px;
+      margin: 0 0.7rem 0 0.55rem;
+      border-top: 1.5px solid rgba(#fff, 0.5);
+      border-right: 1.5px solid rgba(#fff, 0.5);
+      transform: rotate(45deg);
+    }
+  }
+
+  .banner-breadcrumb__item:last-child {
+    flex-shrink: 1;
+  }
+
+  .banner-breadcrumb__link,
+  .banner-breadcrumb__current {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .banner-breadcrumb__link {
+    padding-bottom: 1px;
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+      color: #fff;
+      text-decoration: none;
+      border-bottom-color: $accentYellow;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $accentYellow;
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    .fa {
+      font-size: 1.05em;
+    }
+  }
+
+  .banner-breadcrumb__current {
+    color: #fff;
+    font-weight: 600;
+  }
 }
 
 /* Main Container Styles Starts */
@@ -529,11 +762,11 @@ h2.main-heading-1 {
 }
 
 .section-style-1 {
-  background-color: #edf3f5;
+  background-color: $paleBlue;
 }
 
 .section-style-2 {
-  background-color: #f7f7f7;
+  background-color: $mistBlue;
 }
 
 /* Section Info Styles Starts */
@@ -881,84 +1114,6 @@ h2.main-heading-1 {
   margin-left: 5px;
 }
 
-/*	Section Latest News Styles Starts */
-
-.section-latest-news {
-  padding-bottom: 15px;
-}
-
-.news-box {
-  margin-top: 15px;
-  margin-bottom: 10px;
-  border: 1px solid #e7e7e7;
-  img {
-    width: 100%;
-  }
-}
-
-.news-box-content {
-  padding: 25px 25px 15px;
-  position: relative;
-}
-
-.news-box-content,
-.news-box-content a {
-  color: #323946;
-}
-
-.news-box-content a:hover,
-.news-box-content a:focus {
-  color: $brightBlue;
-}
-
-.news-box-content .time-stamp {
-  position: absolute;
-  top: -25px;
-  padding: 10px;
-  min-width: 70px;
-  width: auto;
-  color: #fff;
-  font-size: 18px;
-  background-color: $brightBlue;
-}
-
-.news-box-content .time-stamp span {
-  display: block;
-}
-
-.news-box-content h6 {
-  margin-top: 15px;
-  margin-bottom: 15px;
-}
-
-.news-box-content h6,
-.news-box-content h6 a {
-  color: #222;
-}
-
-.news-box-content ul {
-  margin-bottom: 0;
-  padding-top: 15px;
-  border-top: 1px solid #e7e7e7;
-}
-
-.news-box-content ul > li {
-  font-size: 12px;
-}
-
-.news-box-content ul > li:first-of-type {
-  padding-left: 0;
-}
-
-.news-box-content ul > li:first-of-type + li {
-  padding-left: 20px;
-  padding-right: 0;
-}
-
-.news-box-content ul > li .fa {
-  margin-right: 6px;
-}
-
 /*	Section Our Team Styles Starts */
 
 .section-our-team {
@@ -1036,29 +1191,6 @@ h2.main-heading-1 {
 }
 
 /* Gallery Page Styles Starts */
-
-ul#article-filter {
-  margin-bottom: 30px;
-}
-
-ul#article-filter li {
-  padding-bottom: 15px;
-}
-
-ul#article-filter li a.btn {
-  padding: 6px 16px;
-  font-size: 14px;
-  color: #323946;
-  background-color: #ddd;
-}
-
-ul#article-filter li a:hover,
-ul#article-filter li a.active,
-ul#article-filter li a:focus {
-  color: #fff;
-  outline: none;
-  background: $darkBlue;
-}
 
 ul#gallery-grid {
   padding: 0;
@@ -1269,30 +1401,6 @@ ul#gallery-grid .hover-content:hover a {
   margin-bottom: 10px;
 }
 
-/* Blog Post Carousel Styles Starts */
-
-#blog-post-carousel .owl-nav .owl-prev,
-#blog-post-carousel .owl-nav .owl-next {
-  font-size: 50px;
-  color: #323946;
-  opacity: 1;
-  background: none;
-}
-
-#blog-post-carousel .owl-nav .owl-prev:hover,
-#blog-post-carousel .owl-nav .owl-next:hover {
-  color: $brightBlue;
-}
-
-#featured-blog-post-carousel .owl-nav {
-  margin-top: 0;
-  margin-bottom: 50px;
-}
-
-#featured-blog-post-carousel .owl-controls .owl-page span {
-  background-color: $brightBlue;
-}
-
 /* Blog Page Styles Starts */
 
 .blog-post-content {
@@ -1456,9 +1564,11 @@ ul#gallery-grid .hover-content:hover a {
 
 .blog-comments-form .form-control {
   padding: 18px;
-  color: #909090;
-  background-color: #fafafa;
-  border: 1px solid #b7b7b7;
+  color: $textColor;
+  background-color: #fff;
+  border: 1px solid $input-border-color;
+  border-radius: $radiusSm;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .blog-comments-form input[type=text].form-control,
@@ -1469,11 +1579,26 @@ ul#gallery-grid .hover-content:hover a {
 /* Contact Form Styles Starts */
 
 .contact-form-wrap {
-  margin-top: 60px;
+  position: relative;
+  margin-top: 2rem;
+  padding: $cardPadY $cardPadX 0.5rem;
+  overflow: hidden;
+  background-color: $cardBg;
+  border: 1px solid $borderColor;
+  border-radius: $radiusLg;
+  box-shadow: $shadowSm;
+
+  @include media-breakpoint-up(md) {
+    padding: $cardPadYMd $cardPadXMd 1rem;
+  }
+
+  @media print {
+    box-shadow: none;
+  }
 }
 
 .contact-form-wrap h5 {
-  margin-bottom: 40px;
+  margin-bottom: 1.75rem;
 }
 
 .contact-status {
@@ -1481,23 +1606,42 @@ ul#gallery-grid .hover-content:hover a {
 }
 
 .contact-form {
-  margin-bottom: 40px;
+  margin-bottom: 1.5rem;
 }
 
 .contact-form .form-group {
   margin-bottom: 20px;
 }
 
+.contact-form label {
+  margin-bottom: 0.4rem;
+  color: $darkBlue;
+  font-weight: 500;
+}
+
+.contact-form .form-control,
+.contact-form .form-select {
+  color: $textColor;
+  background-color: #fff;
+  border: 1px solid $input-border-color;
+  border-radius: $radius;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
 .contact-form .form-control {
   padding: 20px;
-  color: #909090;
-  background-color: #fafafa;
-  border: 1px solid #b7b7b7;
+}
+
+.contact-form .form-control:focus,
+.contact-form .form-select:focus,
+.blog-comments-form .form-control:focus {
+  background-color: #fff;
+  border-color: $brightBlue;
 }
 
 .contact-form input[type=text].form-control,
 .contact-form input[type=email].form-control,
-.contact-form select.form-control{
+.contact-form select.form-select {
   height: 58px ! important;
 }
 
@@ -1668,14 +1812,6 @@ ul#gallery-grid .hover-content:hover a {
 .blog-post .box-3 {
   margin-top: 0;
   margin-bottom: 40px;
-}
-
-#blog-post-carousel .box-3 {
-  margin: 40px 10px;
-}
-
-#featured-blog-post-carousel .box-3 {
-  margin-bottom: 30px;
 }
 
 .box-3 .inner {
@@ -2164,8 +2300,6 @@ ul#gallery-grid .hover-content:hover a {
 
 .no-border-radius,
 .flat,
-#accordion-downloads .card,
-#accordion-downloads .card-header,
 #accordion-help .card {
   -webkit-border-radius: 0;
   -moz-border-radius: 0;
@@ -2173,12 +2307,9 @@ ul#gallery-grid .hover-content:hover a {
 }
 
 .main-menu.one,
-#main-slider.sub,
-#main-slider.sub > .carousel-inner > .carousel-item > img.img-fluid,
 .rc-5,
 .box-2 img,
 .sblock-1,
-.pricing-table,
 ul#gallery-grid .hover-content,
 ul#gallery-grid li .img-responsive,
 .comment-box .img-style-1,
@@ -2188,11 +2319,6 @@ ul#gallery-grid li .img-responsive,
   border-radius: 5px;
 }
 
-.pricing-table > div:first-of-type {
-  -webkit-border-radius: 5px 5px 0 0;
-  -moz-border-radius: 5px 5px 0 0;
-  border-radius: 5px 5px 0 0;
-}
 
 .main-menu.one h6 {
   -webkit-border-radius: 0 5px 5px 0;
@@ -2200,8 +2326,6 @@ ul#gallery-grid li .img-responsive,
   border-radius: 0 5px 5px 0;
 }
 
-#main-slider .carousel-control-prev,
-#main-slider .carousel-control-next,
 .list-style-5 li .fa {
   -webkit-border-radius: 10px;
   -moz-border-radius: 10px;
@@ -2226,26 +2350,15 @@ ul#gallery-grid li .img-responsive,
 }
 
 .no-boxshadow,
-.form-control:focus,
 .main-menu .navbar-form .form-control,
 .main-menu .navbar-form .btn,
-#accordion-downloads .card,
-#accordion-downloads h5.card-title,
 #accordion-help .card,
-.appointment-form .form-control,
-ul#article-filter li a:hover,
-ul#article-filter li a.active,
-ul#article-filter li a:focus {
+.appointment-form .form-control {
   -webkit-box-shadow: none;
   -moz-box-shadow: none;
   box-shadow: none;
 }
 
-.pricing-table:hover {
-  -webkit-box-shadow: 0 0 6px rgba(0, 0, 0, 0.3);
-  -moz-box-shadow: 0 0 6px rgba(0, 0, 0, 0.3);
-  box-shadow: 0 0 6px rgba(0, 0, 0, 0.3);
-}
 
 .animation,
 .animation a {

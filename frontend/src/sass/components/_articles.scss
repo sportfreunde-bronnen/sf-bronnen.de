@@ -1,137 +1,438 @@
-.page--articles,
-.page--single--article {
-  div.box-3 {
-    @include media-breakpoint-up(md) {
-      min-height: 520px;
-    }
-    p.text-md-right {
-      -webkit-transition: background-color .2s ease, padding .2s ease;
-      -moz-transition: background-color .2s ease, padding .2s ease;
-      transition: background-color .2s ease, padding .2s ease;
-      a {
-        color: inherit;
-      }
-    }
-    &:hover {
-      p.text-md-right {
-        padding: 10px;
+// Blog elements shared by the article overview ("Aktuelles"), the article detail page and the press page
+
+// Topic chips
+.post-tags {
+  margin: 0 0 0.9rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+
+  li {
+    margin: 0 0.4rem 0.4rem 0;
+    padding: 0.15rem 0.8rem;
+    color: $darkBlue;
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    background-color: $paleBlue;
+    border-radius: 999px;
+
+    a {
+      margin: -0.15rem -0.8rem;
+      padding: 0.15rem 0.8rem;
+      display: block;
+      color: inherit;
+      border-radius: 999px;
+      &:hover,
+      &:focus {
         color: #fff;
-        text-align: center;
-        background-color: $darkBlue;
-        a {
-          font-weight: 500;
-          &:before {
-            content: '>> ';
-          }
-        }
+        background-color: $brightBlue;
       }
     }
   }
-
-  div.first--article {
-    background-color: $darkBlue;
-    width: 100%;
-    height: auto;
-    position: relative;
-    overflow: hidden;
-
-    img {
-      width: 100%;
-      height: auto;
-      max-width: 100%;
-      max-height: 750px;
-      overflow: hidden;
-      -webkit-transition: 1s linear;
-      transition: 1s linear;
-    }
-
-    &:hover {
-      img {
-        -webkit-transform: scale(1.05);
-        transform: scale(1.05);
-      }
-      div.first--article--read {
-        display: block;
-      }
-    }
-
-    div.first--article--desc {
-      position: absolute;
-      top: 0;
-      left: 0;
-      text-align: right;
-      padding: 20px;
-      color: #fff;
-      width: 100%;
-      background-color: rgba(0, 72, 105, 0.9);
-      float: right;
-      @include media-breakpoint-down(sm) {
-        padding: 2px;
-        font-size: .75rem;
-        line-height: 1rem;
-        text-align: left;
-      }
-    }
-
-    div.first--article--headline {
-      position: absolute;
-      width: 100%;
-      left: 0;
-      bottom: 0;
-      background-color: rgba(0, 72, 105, 0.75);
-      color: #fff;
-      padding: 50px;
-      font-size: 2rem;
-      span.title {
-        display: block;
-      }
-      span.date {
-        margin-top: 1rem;
-        display: block;
-        font-size: 1.25rem;
-      }
-      a {
-        color: inherit;
-      }
-      @include media-breakpoint-down(md) {
-        padding: 20px;
-        span.title {
-          font-size: 1.5rem;
-        }
-        span.date {
-          font-size: 1rem;
-        }
-      }
-
-      @include media-breakpoint-down(sm) {
-        padding: 10px;
-        span.title {
-          font-size: 1.25rem;
-        }
-        span.date {
-          font-size: .75rem;
-          margin-top: .5rem;
-        }
-      }
-    }
-
-    @include media-breakpoint-down(sm) {
-      height: calc(100vh - #{$navigationHeightXSArticle});
-      height: calc((var(--vh, 1vh) * 100) - #{$navigationHeightXSArticle});
-      img {
-        height: 100%;
-        width: 100% ! important;
-        object-fit: cover;
-        object-position: top center;
-      }
-    }
-
-  }
-
 }
 
-@include media-breakpoint-down(lg) {
-  div.container--first--article {
-    max-width: 100%;
+// Date / author / reading time
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  color: $textMuted;
+  font-size: 0.88rem;
+  line-height: 1.4;
+
+  time,
+  span {
+    margin-right: 1.1rem;
+    white-space: nowrap;
+  }
+
+  time:last-child,
+  span:last-child {
+    margin-right: 0;
+  }
+
+  .fa {
+    margin-right: 0.4rem;
+    color: $brightBlue;
+  }
+}
+
+.post-meta--lg {
+  justify-content: center;
+  font-size: 1rem;
+}
+
+// Link to the editing view in the Panel (only rendered for logged in editors who may change the article)
+.post-meta-edit {
+  padding: 0.1rem 0.85rem;
+  align-self: center;
+  color: $darkBlue;
+  font-size: 0.85em;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  background-color: $paleBlue;
+  border: 1px solid $brightBlue;
+  border-radius: 999px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+
+  &:hover,
+  &:focus {
+    color: #fff;
+    text-decoration: none;
+    background-color: $brightBlue;
+
+    .fa {
+      color: #fff;
+    }
+  }
+}
+
+// Section headline with trailing line
+.blog-section-title {
+  margin: 3rem 0 1.5rem;
+  display: flex;
+  align-items: center;
+  color: $darkBlue;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0;
+
+  &::before {
+    content: "";
+    margin-right: 0.75rem;
+    width: 6px;
+    height: 1.4rem;
+    border-radius: 3px;
+    background-color: $brightBlue;
+  }
+
+  &::after {
+    content: "";
+    margin: 0 0 0 1.25rem;
+    height: 1px;
+    flex: 1;
+    background-color: $borderColor;
+  }
+}
+
+.page--blog {
+  padding-top: 2.5rem;
+
+  .blog-section-title {
+    margin-top: 3.5rem;
+  }
+
+  .blog-empty {
+    color: $textMuted;
+  }
+}
+
+// Topic filter of the article overviews (snippet news-filter, behaviour in news-filter.js): one chip per topic, uppercase
+// like the chips on the photo cards, with the number of articles. Wide screens wrap the chips, small screens get one row
+// to swipe whose edges fade out as long as more chips are hidden.
+.news-filter {
+  position: relative;
+  margin: 0 0 1.75rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem 1.5rem;
+}
+
+.news-filter-label {
+  padding-top: 0.55rem;
+  flex: none;
+  color: $textMuted;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+
+  .fa {
+    margin-right: 0.5rem;
+    color: $brightBlue;
+  }
+}
+
+.news-filter-list {
+  margin: 0;
+  padding: 0;
+  position: relative;
+  min-width: 0;
+  flex: 1 1 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  list-style: none;
+
+  li {
+    margin: 0;
+    padding: 0;
+    display: block;
+  }
+}
+
+.article-filter-chip {
+  height: 2.3rem;
+  margin: 0;
+  padding: 0 0.4rem 0 1.05rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: $darkBlue;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  background-color: #fff;
+  border: 1px solid $borderColor;
+  border-radius: 999px;
+  box-shadow: $shadowSm;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease, transform 0.25s ease;
+
+  &:focus-visible {
+    outline: 2px solid $brightBlue;
+    outline-offset: 3px;
+  }
+
+  &.active {
+    color: #fff;
+    background-color: $darkBlue;
+    border-color: $darkBlue;
+    box-shadow: 0 6px 16px rgba($deepBlue, 0.28);
+  }
+
+  // the lift is for the mouse, a touch device would keep it after the tap
+  @media (hover: hover) {
+    &:hover {
+      color: $brightBlue;
+      border-color: $brightBlue;
+      box-shadow: 0 6px 14px rgba($deepBlue, 0.14);
+      transform: translateY(-2px);
+
+      .article-filter-count {
+        color: #fff;
+        background-color: $brightBlue;
+      }
+    }
+
+    &.active:hover {
+      color: #fff;
+      background-color: $darkBlue;
+      border-color: $darkBlue;
+      box-shadow: 0 8px 18px rgba($deepBlue, 0.32);
+
+      .article-filter-count {
+        color: $darkBlue;
+        background-color: $accentYellow;
+      }
+    }
+  }
+}
+
+.article-filter-count {
+  min-width: 1.55rem;
+  height: 1.55rem;
+  padding: 0 0.45rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: $brightBlue;
+  font-size: 0.72rem;
+  letter-spacing: 0;
+  background-color: $paleBlue;
+  border-radius: 999px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+
+  .article-filter-chip.active & {
+    color: $darkBlue;
+    background-color: $accentYellow;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .news-filter {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .news-filter-label {
+    padding-top: 0;
+  }
+
+  .news-filter-list {
+    width: 100%;
+    // the row scrolls and clips, so it keeps the room for the shadow of the chips
+    margin: -0.35rem 0 -0.45rem;
+    padding: 0.35rem 0.25rem 0.9rem;
+    flex: none;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding: 0 1rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    li {
+      flex: none;
+      scroll-snap-align: start;
+    }
+  }
+
+  // news-filter.js: more chips are hidden at the end and/or the start of the row
+  .news-filter.has-more-end .news-filter-list {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+  }
+
+  .news-filter.has-more-start .news-filter-list {
+    -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(to left, #000 calc(100% - 2.5rem), transparent);
+  }
+
+  .news-filter.has-more-start.has-more-end .news-filter-list {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .article-filter-chip {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+  }
+}
+
+// Grid items of the article overview (photo cards, see _slide-card.scss) and of the press page (.post-card)
+.article-grid-item {
+  padding-bottom: 1.875rem;
+}
+
+.post-card {
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background-color: #fff;
+  border: 1px solid $borderColor;
+  border-radius: $radius;
+  box-shadow: $shadowSm;
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+
+  &:hover {
+    box-shadow: $shadowLg;
+    transform: translateY(-4px);
+  }
+
+  .post-card-body {
+    padding: 1.35rem 1.5rem 1.25rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .post-tags {
+    margin-bottom: 0.65rem;
+  }
+
+  .post-card-title {
+    margin: 0 0 0.6rem;
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.3;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    /*! autoprefixer: ignore next */
+    -webkit-box-orient: vertical;
+
+    a {
+      color: $darkBlue;
+      &:hover,
+      &:focus {
+        color: $brightBlue;
+      }
+    }
+  }
+
+  .post-card-excerpt {
+    margin-bottom: 1.1rem;
+    color: $textMuted;
+    font-size: 0.98rem;
+    line-height: 1.6;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    /*! autoprefixer: ignore next */
+    -webkit-box-orient: vertical;
+  }
+
+  .post-card-footer {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid $borderColor;
+  }
+
+  .post-meta {
+    margin-bottom: 0.65rem;
+    font-size: 0.84rem;
+  }
+
+  .post-more {
+    color: $brightBlue;
+    font-size: 0.95rem;
+    font-weight: 600;
+
+    .fa {
+      margin-left: 0.3rem;
+      transition: margin-left 0.2s ease;
+    }
+
+    &:hover,
+    &:focus {
+      color: $darkBlue;
+      .fa {
+        margin-left: 0.6rem;
+      }
+    }
+  }
+}
+
+// Press clippings (no teaser image)
+.post-card--press {
+  @include media-breakpoint-up(md) {
+    min-height: 300px;
+  }
+
+  .post-card-excerpt {
+    flex: 1;
+  }
+}
+
+.post-card--compact {
+  margin-bottom: 0.5rem;
+
+  .post-card-title {
+    font-size: 1.15rem;
+  }
+
+  .post-card-body {
+    padding: 1.1rem 1.25rem 1rem;
   }
 }

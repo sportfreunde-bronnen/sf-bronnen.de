@@ -1,7 +1,20 @@
+// Start page: slides as boxes, introduction, values, filterable news and upcoming events.
+// Shares its design language with the blog (components/_articles.scss): sober cards, hardly rounded corners, blue/yellow accents.
+
+// Room above the text of the introduction and between the text and the quick links below it: one value for all screen sizes
+$homeIntroSpace: 3rem;
+
 .template--home {
   p.lead {
-    border-left: 4px solid $darkBlue;
-    padding-left: 10px;
+    margin-bottom: 1rem;
+    padding-left: 1rem;
+    font-size: 1.1rem;
+    font-weight: 500;
+    border-left: 4px solid $brightBlue;
+    @include media-breakpoint-up(sm) {
+      margin-bottom: 1.25rem;
+      font-size: 1.25rem;
+    }
   }
 
   section.football-upcoming {
@@ -9,4 +22,763 @@
     color: #ffffff;
   }
 
+  [hidden] {
+    display: none !important;
+  }
+
+  // -------------------------------------------------------------------------------------------------------------------
+  // Slides: the configured slides share the full width as boxes next to each other (below each other on small screens)
+  // -------------------------------------------------------------------------------------------------------------------
+
+  .home-slides {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background-color: #fff;
+    @include media-breakpoint-up(md) {
+      flex-direction: row;
+    }
+  }
+
+  .home-slide {
+    position: relative;
+    min-width: 0;
+    min-height: 15rem;
+    overflow: hidden;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    justify-content: flex-end;
+    color: #fff;
+    background: linear-gradient(135deg, $darkBlue 0%, $brightBlue 100%);
+    // keeps the image and the gradient (z-index -1) above the background but below the text
+    isolation: isolate;
+    @include media-breakpoint-up(md) {
+      min-height: 22rem;
+      flex: 1 1 0;
+    }
+    @include media-breakpoint-up(lg) {
+      min-height: 26rem;
+    }
+    @include media-breakpoint-up(xl) {
+      min-height: 30rem;
+    }
+
+    // readability of the text on any image
+    &::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(to top, rgba($deeperBlue, 0.88) 0%, rgba($deeperBlue, 0.45) 45%, rgba($deeperBlue, 0.05) 100%);
+    }
+  }
+
+  .home-slide-media {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.8s ease;
+  }
+
+  .home-slide:hover .home-slide-media {
+    transform: scale(1.05);
+  }
+
+  .home-slide-content {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    @include media-breakpoint-up(lg) {
+      padding: 2rem 2.25rem;
+    }
+  }
+
+  .home-slide--right .home-slide-content {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .home-slide-title {
+    margin: 0 0 0.5rem;
+    color: #fff;
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.15;
+    text-shadow: 0 2px 12px rgba($deeperBlue, 0.45);
+    overflow-wrap: anywhere;
+    @include media-breakpoint-up(lg) {
+      font-size: 1.9rem;
+    }
+
+    &::after {
+      content: none;
+    }
+  }
+
+  .home-slide-text {
+    margin: 0 0 1.1rem;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 1rem;
+    line-height: 1.5;
+    @include media-breakpoint-up(lg) {
+      font-size: 1.1rem;
+    }
+  }
+
+  .home-slide-btn {
+    padding: 0.55rem 1.3rem;
+    display: inline-flex;
+    align-items: center;
+    color: $darkBlue;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.3;
+    background-color: #fff;
+    border-radius: 999px;
+    box-shadow: $shadow;
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    .fa {
+      margin-left: 0.6rem;
+      transition: margin-left 0.2s ease;
+    }
+  }
+
+  .home-slide:hover .home-slide-btn,
+  .home-slide-btn:focus {
+    color: $darkBlue;
+    background-color: $accentYellow;
+
+    .fa {
+      margin-left: 0.95rem;
+    }
+  }
+
+  // A single slide takes the whole width: bigger text, aligned with the content of the page
+  .home-slides--single {
+    .home-slide {
+      @include media-breakpoint-up(xl) {
+        min-height: 34rem;
+      }
+    }
+
+    .home-slide-content {
+      @include media-breakpoint-up(md) {
+        max-width: 100%;
+        padding: 2.5rem max(1.5rem, calc((100% - 1140px) / 2 + 15px));
+      }
+    }
+
+    .home-slide-title,
+    .home-slide-text {
+      max-width: 42rem;
+    }
+
+    .home-slide-title {
+      font-size: 2rem;
+      @include media-breakpoint-up(md) {
+        font-size: 2.6rem;
+      }
+      @include media-breakpoint-up(xl) {
+        font-size: 3.2rem;
+      }
+    }
+
+    .home-slide-text {
+      @include media-breakpoint-up(md) {
+        font-size: 1.25rem;
+      }
+    }
+  }
+
+  // -------------------------------------------------------------------------------------------------------------------
+  // Introduction with the areas of the club
+  // -------------------------------------------------------------------------------------------------------------------
+
+  // The introduction opens the page, the slides follow below it. It sits on a photo of the club grounds, darkened so the
+  // light text stays readable (the photo itself: .home-intro-bg, the parallax effect: public/assets/js/home.js).
+  .home-intro {
+    position: relative;
+    // the same room above and below the text on every screen size
+    padding: $homeIntroSpace 0;
+    overflow: hidden;
+    // same width as the gaps between the slides (.home-slides), so the photo and the slides are separated evenly
+    border-bottom: 4px solid #fff;
+    color: #fff;
+    background-color: $deeperBlue;
+    // keeps the photo and the darkening (negative z-index) above the page background but below the content
+    isolation: isolate;
+
+    // the quick links (.home-areas) are a bar on the lower edge: no room below it (their distance to the text is the
+    // margin of the bar)
+    &.home-intro--areas {
+      padding-bottom: 0;
+    }
+
+    // darkening: stronger towards the bottom, on large screens additionally behind the text on the left
+    &::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(to bottom, rgba($deeperBlue, 0.7) 0%, rgba($deeperBlue, 0.88) 100%);
+      @include media-breakpoint-up(lg) {
+        background:
+          linear-gradient(90deg, rgba($deeperBlue, 0.4) 0%, rgba($deeperBlue, 0) 70%),
+          linear-gradient(to bottom, rgba($deeperBlue, 0.62) 0%, rgba($deeperBlue, 0.82) 100%);
+      }
+    }
+
+    // The photo is taller than the section: the overhang (20% above and below) is the room for the parallax movement.
+    // Without JavaScript it simply stays in place.
+    .home-intro-bg {
+      position: absolute;
+      top: -20%;
+      right: 0;
+      bottom: -20%;
+      left: 0;
+      z-index: -2;
+      pointer-events: none;
+      background: url("../images/sfb/home-bg.jpg") 58% 60% / cover no-repeat;
+      transform: translate3d(0, var(--home-parallax, 0px), 0);
+      will-change: transform;
+    }
+
+    p.lead {
+      color: #fff;
+      border-left-color: $accentYellow;
+      text-shadow: 0 1px 10px rgba($deeperBlue, 0.5);
+    }
+  }
+
+  .home-title {
+    margin: 0 0 1.1rem;
+    color: #fff;
+    font-size: 1.75rem;
+    font-weight: 400;
+    text-shadow: 0 2px 14px rgba($deeperBlue, 0.5);
+    @include media-breakpoint-up(sm) {
+      margin-bottom: 1.5rem;
+      font-size: 2.1rem;
+    }
+    @include media-breakpoint-up(lg) {
+      font-size: 2.6rem;
+    }
+
+    span {
+      font-weight: 700;
+    }
+
+    &::after {
+      content: "";
+      margin-top: 0.6rem;
+      width: 4.5rem;
+      height: 4px;
+      display: block;
+      background: linear-gradient(90deg, $lightBlue, $darkBlue);
+      border-radius: 2px;
+      @include media-breakpoint-up(sm) {
+        margin-top: 0.8rem;
+      }
+    }
+  }
+
+  .home-intro-text {
+    color: rgba(#fff, 0.94);
+    text-shadow: 0 1px 10px rgba($deeperBlue, 0.5);
+
+    p {
+      font-size: 1.05rem;
+      line-height: 1.75;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      color: #fff;
+    }
+
+    a {
+      color: $accentYellow;
+      text-decoration: underline;
+
+      &:hover,
+      &:focus {
+        color: #fff;
+      }
+    }
+  }
+
+  // Small screens: the text is shortened to a few lines with a fade-out and "Weiterlesen" opens it, so the quick links
+  // below (.home-areas) are visible right away. Only with JavaScript (class home-js on <html>, toggle: home.js),
+  // otherwise the whole text is shown. From the large breakpoint on, where there is room enough, the text is always
+  // shown in full.
+  .home-intro-toggle {
+    margin: 0.4rem 0 -0.35rem;
+    padding: 0.35rem 0;
+    display: none;
+    align-items: center;
+    color: $accentYellow;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+    cursor: pointer;
+    background: none;
+    border: 0;
+    text-shadow: 0 1px 10px rgba($deeperBlue, 0.5);
+
+    &:hover,
+    &:focus-visible {
+      color: #fff;
+    }
+
+    .fa {
+      margin-left: 0.5rem;
+      font-size: 1.35rem;
+      line-height: 1;
+      transition: transform 0.2s ease;
+    }
+
+    .home-js & {
+      @include media-breakpoint-down(lg) {
+        display: inline-flex;
+      }
+    }
+  }
+
+  .home-intro-more {
+    @include media-breakpoint-down(lg) {
+      .home-js &:not(.is-open) .home-intro-text {
+        // three lines of the text (see .home-intro-text p), the last one fades out
+        max-height: calc(1.05rem * 1.75 * 3);
+        overflow: hidden;
+        mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
+      }
+    }
+
+    // the text is short enough to be shown completely: nothing to open
+    &.is-short .home-intro-toggle {
+      display: none;
+    }
+
+    &.is-open .home-intro-toggle .fa {
+      transform: rotate(180deg);
+    }
+  }
+
+  // The quick links are a bar below the text, directly on the lower edge of the introduction (the section has no bottom
+  // padding then, see .home-intro--areas), so it adjoins the slides below. It is as wide as the container, i.e. as the
+  // text. Blue and yellow like the photo section, but flat and plain: a single see-through blue tint (no gradient, no
+  // blur, no glow), so the photo of the club grounds shimmers through unchanged; the yellow edge on top, the yellow icons
+  // and the yellow title (the accent colour of the introduction, see the lead text and the links) make it stand out.
+  .home-areas {
+    margin-top: $homeIntroSpace;
+    padding: 0.7rem 0 0.75rem;
+    color: #fff;
+    @include media-breakpoint-up(sm) {
+      padding: 0.9rem 0 1rem;
+    }
+    @include media-breakpoint-up(lg) {
+      padding: 1rem 0;
+      display: flex;
+      align-items: center;
+    }
+  }
+
+  // The entries share the free room of the bar (as many as the panel offers): two next to each other on phones, wrapping
+  // when a row gets too tight.
+  .home-areas-list {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    @include media-breakpoint-up(sm) {
+      gap: 0.75rem;
+    }
+
+    li {
+      min-width: 0;
+      display: flex;
+      flex: 1 1 calc(50% - 0.25rem);
+      @include media-breakpoint-up(sm) {
+        flex-basis: 13rem;
+      }
+    }
+  }
+
+  .home-area {
+    padding: 0.4rem 0.5rem;
+    min-width: 0;
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.2;
+    background-color: rgba(#fff, 0.1);
+    border-radius: $radius;
+    transition: background-color 0.2s ease;
+    @include media-breakpoint-up(sm) {
+      padding: 0.5rem 0.9rem 0.5rem 0.6rem;
+      font-size: 1.05rem;
+    }
+
+    &:hover,
+    &:focus {
+      color: #fff;
+      background-color: rgba(#fff, 0.22);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $accentYellow;
+      outline-offset: 2px;
+    }
+  }
+
+  .home-area-icon {
+    margin-right: 0.5rem;
+    width: 1.9rem;
+    height: 1.9rem;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: $deeperBlue;
+    font-size: 0.9rem;
+    background-color: $accentYellow;
+    border-radius: 50%;
+    @include media-breakpoint-up(sm) {
+      margin-right: 0.8rem;
+      width: 2.3rem;
+      height: 2.3rem;
+      font-size: 1rem;
+    }
+  }
+
+  .home-area-label {
+    flex: 1;
+  }
+
+  // phones: no room for the arrow next to the label
+  .home-area-arrow {
+    margin-left: 0.5rem;
+    display: none;
+    color: $accentYellow;
+    font-size: 1.5rem;
+    transition: transform 0.2s ease;
+    @include media-breakpoint-up(sm) {
+      display: inline-block;
+    }
+  }
+
+  .home-area:hover .home-area-arrow,
+  .home-area:focus .home-area-arrow {
+    transform: translateX(4px);
+  }
+
+  // -------------------------------------------------------------------------------------------------------------------
+  // Values
+  // -------------------------------------------------------------------------------------------------------------------
+
+  .home-values {
+    margin-top: 4px;
+    padding: 3.25rem 0;
+    color: #fff;
+    background: linear-gradient(135deg, $deeperBlue 0%, $darkBlue 55%, $brightBlue 130%);
+  }
+
+  // Small heading above the statement
+  .home-values-title {
+    margin: 0 0 1.5rem;
+    color: rgba(#fff, 0.8);
+    font-size: 0.95rem;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+
+    span {
+      color: $accentYellow;
+      font-weight: 700;
+    }
+
+    &::after {
+      content: none;
+    }
+  }
+
+  // Welcome and fair play statement: two columns on large screens, stacked below
+  .home-values-statement {
+    display: grid;
+    gap: 1.75rem;
+    @include media-breakpoint-up(lg) {
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    p {
+      margin: 0;
+      color: #fff;
+      font-size: 1.6rem;
+      font-weight: 300;
+      line-height: 1.35;
+      @include media-breakpoint-up(md) {
+        font-size: 1.9rem;
+      }
+      @include media-breakpoint-up(lg) {
+        font-size: 2.1rem;
+      }
+    }
+
+    strong {
+      font-weight: 700;
+    }
+  }
+
+  // Accent line: above the claim on small screens, left of it on large screens
+  .home-values-claim {
+    position: relative;
+    padding-top: 1.75rem;
+    @include media-breakpoint-up(lg) {
+      padding-top: 0;
+      padding-left: 3rem;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4.5rem;
+      height: 4px;
+      background: linear-gradient(90deg, $darkBlue, $lightBlue);
+      border-radius: 2px;
+      @include media-breakpoint-up(lg) {
+        top: 0.25rem;
+        bottom: 0.25rem;
+        width: 4px;
+        height: auto;
+        background: linear-gradient(180deg, $darkBlue, $lightBlue);
+      }
+    }
+  }
+
+  // -------------------------------------------------------------------------------------------------------------------
+  // News with filter by area
+  // -------------------------------------------------------------------------------------------------------------------
+
+  .home-news {
+    padding-top: 0.5rem;
+  }
+
+  .home-news,
+  .home-events {
+    .blog-section-title {
+      margin-top: 3.5rem;
+    }
+  }
+
+  // Compact chips (icon and name next to each other). On phones they wrap into as few rows as possible and share the
+  // free room of their row; on tablets and small desktops they sit in an even grid of three columns and on wide
+  // desktops in one row of six equally wide columns (narrower columns would be too tight for "Gesamtverein").
+  // (.news-filter and .news-filter-label are also used by the article overviews, see components/_articles.scss: the
+  // layout is reset here.)
+  .news-filter {
+    margin-bottom: 1.25rem;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 0.5rem;
+    @include media-breakpoint-between(sm, xl) {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    @include media-breakpoint-up(lg) {
+      margin-bottom: 1.5rem;
+    }
+    @include media-breakpoint-up(xl) {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+
+  .news-filter-card {
+    margin: 0;
+    padding: 0.3rem 0.9rem 0.3rem 0.3rem;
+    flex: 1 1 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: $darkBlue;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: left;
+    cursor: pointer;
+    background-color: #fff;
+    border: 1px solid $borderColor;
+    border-radius: 999px;
+    box-shadow: $shadowSm;
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    @include media-breakpoint-up(lg) {
+      padding: 0.35rem 1.1rem 0.35rem 0.35rem;
+      font-size: 1rem;
+    }
+
+    &:hover,
+    &:focus-visible {
+      border-color: $brightBlue;
+      box-shadow: $shadow;
+      outline: none;
+      transform: translateY(-2px);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $brightBlue;
+      outline-offset: 2px;
+    }
+
+    // a chip alone in the last row of the phone layout keeps its size instead of stretching over the whole width
+    &:last-child {
+      flex-grow: 0;
+    }
+
+    &.is-active {
+      color: #fff;
+      background: linear-gradient(135deg, $darkBlue 0%, $brightBlue 100%);
+      border-color: transparent;
+      box-shadow: $shadow;
+    }
+  }
+
+  .news-filter-icon {
+    margin-right: 0.5rem;
+    width: 2rem;
+    height: 2rem;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: $brightBlue;
+    font-size: 0.95rem;
+    background-color: $paleBlue;
+    border-radius: 50%;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    @include media-breakpoint-up(lg) {
+      margin-right: 0.6rem;
+      width: 2.2rem;
+      height: 2.2rem;
+      font-size: 1rem;
+    }
+  }
+
+  // the label takes the colour of the chip (the global label style of the article filter is grey and uppercase)
+  .news-filter-card .news-filter-label {
+    padding: 0;
+    color: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .news-filter-card.is-active .news-filter-icon {
+    color: $darkBlue;
+    background-color: #fff;
+  }
+
+  .news-empty,
+  .event-empty {
+    margin: 0;
+    padding: 2rem 1.5rem;
+    color: $textMuted;
+    text-align: center;
+    background-color: $mistBlue;
+    border: 1px dashed $borderColor;
+    border-radius: $radius;
+  }
+
+  .news-archive {
+    margin: 1.75rem 0 0;
+    text-align: center;
+  }
+
+  // -------------------------------------------------------------------------------------------------------------------
+  // Upcoming events (the slider and its cards: components/_slide-card.scss)
+  // -------------------------------------------------------------------------------------------------------------------
+
+  .home-events {
+    padding-bottom: 1rem;
+  }
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Motion: sections fade in while they scroll into view (CSS only, browsers without scroll-driven animations skip it)
+// ---------------------------------------------------------------------------------------------------------------------
+
+@keyframes home-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes home-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .template--home .home-reveal {
+      // "backwards": once revealed the element is left alone, so hover effects keep working
+      animation: home-reveal linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .template--home {
+    .home-slide-media {
+      transition: none;
+    }
+  }
 }

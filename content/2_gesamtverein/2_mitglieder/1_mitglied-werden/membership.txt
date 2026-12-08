@@ -1,0 +1,17 @@
+Title: Mitglied werden
+
+----
+
+Headline: Jetzt online Mitglied werden!
+
+----
+
+Subtitle: Mitgliedsantrag
+
+----
+
+Text: **Du möchtest Mitglied bei den Sportfreunden Bronnen werden? Kein Problem. Fülle einfach das unten stehende Formular aus. Deine Daten landen im Anschluss direkt in unserer Mitgliederverwaltung und werden bearbeitet.**
+
+----
+
+Uuid: mV7pQ2xRk9LdWe4T

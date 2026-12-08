@@ -3,31 +3,40 @@
 @import "_variables";
 
 // Import bootstrap
-@import "../../node_modules/bootstrap/scss/bootstrap";
+@import "bootstrap/scss/bootstrap";
 
 @import "base";
 
 // Main navigation
 @import "components/_header.scss";
+@import "components/_mega-menu.scss";
 @import "components/_navigation.scss";
 @import "components/_footer.scss";
-@import "components/_pricing.scss";
 @import "components/_chronik.scss";
 @import "components/_downloads.scss";
-@import "components/_downloadAccordion.scss";
 @import "components/_veranstaltung.scss";
-@import "components/_slider.scss";
 @import "components/_timeline.scss";
-@import "components/_vorstandschaft.scss";
 @import "components/_bericht.scss";
 @import "components/_fupa.scss";
 @import "components/_articles.scss";
-@import "components/_sponsors.scss";
 @import "components/_rotate.scss";
-
-// Import template styles
-@import "templates/home.scss";
 
 @import "responsive";
 
 @import "style";
+
+// Modern content elements: loaded after the base styles so they take precedence over the legacy theme rules
+@import "components/_persons.scss";
+@import "components/_coaches.scss";
+@import "components/_sponsors.scss";
+@import "components/_pricing.scss";
+@import "components/_content.scss";
+@import "components/_blocks.scss";
+@import "components/_page-tree.scss";
+@import "components/_slide-card.scss";
+
+// Modern alternative of header and navigation (option sfb.header): own namespace (.mh-), does not touch the classic header
+@import "components/_header-modern.scss";
+
+// Template styles: also loaded last, so they take precedence over the legacy theme rules
+@import "templates/home.scss";

@@ -2,9 +2,6 @@
 
   "use strict";
 
-  let vh = window.innerHeight * 0.01;
-  document.documentElement.style.setProperty('--vh', `${vh}px`);
-  
   if (window.innerWidth >= 768) {
 
     $(window).scroll(function () {
@@ -31,40 +28,45 @@
 
   }
 
+  // MODERN HEADER: the sticky main bar gets compact (and casts a shadow) once the page is scrolled.
+  // Two thresholds (hysteresis), so the changing height of the bar can not make it flicker around one position.
+  var $siteHeader = $('#siteHeader');
+
+  if ($siteHeader.length) {
+    var headerCompact = false;
+    var headerTicking = false;
+
+    var updateHeader = function () {
+      var toTop = window.pageYOffset || document.documentElement.scrollTop;
+
+      if (!headerCompact && toTop > 80) {
+        headerCompact = true;
+        $siteHeader.addClass('is-scrolled');
+      } else if (headerCompact && toTop < 30) {
+        headerCompact = false;
+        $siteHeader.removeClass('is-scrolled');
+      }
+
+      headerTicking = false;
+    };
+
+    window.addEventListener('scroll', function () {
+      if (!headerTicking) {
+        headerTicking = true;
+        window.requestAnimationFrame(updateHeader);
+      }
+    }, { passive: true });
+
+    updateHeader();
+  }
+
   // REMOVE # FROM URL
   $( 'a[href="#"]' ).click( function(event) {
       //event.preventDefault();
   });	
   
-  // Blog Carousel
-  $("#blog-post-carousel").owlCarousel({
-      autoPlay: true, //Set AutoPlay to 3 seconds
-      items : 3,
-      stopOnHover : true,
-      navigation : true, // Show next and prev buttons
-      pagination : false,
-      navigationText : ["<span class='fa fa-chevron-left animation'></span>","<span class='fa fa-chevron-right animation'></span>"],
-      responsiveClass: true,
-      responsive: {
-        0: {
-          items: 1,
-          nav: true
-        },
-        768: {
-          items: 2,
-          nav: true
-        },
-        1200: {
-          items: 3,
-          nav: true
-        }
-      }
-  });
-
-  $('div.owl-nav').addClass('text-center');
-
   // ACCORDION
-  var $active = $("#accordion .collapse.show, #accordion-downloads .collapse.show")
+  var $active = $("#accordion .collapse.show")
                   .prev()
                   .addClass("active");
   
@@ -74,23 +76,23 @@
                   
   $active
       .find("a")
-      .append("<span class=\"fa fa-minus float-right\"></span>");
+      .append("<span class=\"fa fa-minus float-end\"></span>");
   
   $active1
       .find("a")
-      .append("<span class=\"fa fa-minus float-left\"></span>");
+      .append("<span class=\"fa fa-minus float-start\"></span>");
       
-  $("#accordion .card-header, #accordion-downloads .card-header")
+  $("#accordion .card-header")
       .not($active)
       .find('a')
-      .prepend("<span class=\"fa fa-plus float-right\"></span>");
+      .prepend("<span class=\"fa fa-plus float-end\"></span>");
   
   $("#accordion-help .card-header")
       .not($active1)
       .find('a')
-      .prepend("<span class=\"fa fa-plus float-left\"></span>");
+      .prepend("<span class=\"fa fa-plus float-start\"></span>");
   
-  $("#accordion, #accordion-downloads, #accordion-help").on("shown.bs.collapse", function (e) {
+  $("#accordion, #accordion-help").on("shown.bs.collapse", function (e) {
       $("#accordion .card-header.active, #accordion-faqs .card-header.active, #accordion-help .card-header.active")
           .removeClass("active")
           .find(".fa")
@@ -102,7 +104,7 @@
           .toggleClass("fa-plus fa-minus");		
   });
   
-  $("#accordion, #accordion-downloads, #accordion-help").on("hidden.bs.collapse", function (e) {
+  $("#accordion, #accordion-help").on("hidden.bs.collapse", function (e) {
       $(e.target)
           .prev()
           .removeClass("active")
@@ -137,5 +139,28 @@
           enabled: true
       }
   });
+
+  // MAGNIFIC POPUP of the image blocks (default template, snippets/blocks): the images of a gallery block are browsable,
+  // single images open on their own. The caption is taken from the attribute data-caption of the link.
+  var blockImageOptions = {
+      type: 'image',
+      closeOnContentClick: true,
+      image: {
+          titleSrc: 'data-caption'
+      }
+  };
+
+  $('.js-lightbox-gallery').each(function () {
+      $(this).magnificPopup($.extend(true, {}, blockImageOptions, {
+          delegate: 'a',
+          closeOnContentClick: false,
+          gallery: {
+              enabled: true,
+              tCounter: '%curr% von %total%'
+          }
+      }));
+  });
+
+  $('a.js-lightbox').magnificPopup(blockImageOptions);
 	
 })(window.jQuery);
