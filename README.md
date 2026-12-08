@@ -51,7 +51,8 @@ The header and the main navigation exist in two variants:
   (dropdowns as cards, compact bar and shadow while scrolling, own mobile menu with the social links)
   (`snippets/header-modern.php`, `snippets/navigation-modern.php`, `frontend/src/sass/components/_header-modern.scss`)
   The name of the club is set in capitals in solid deep blue (a light "SPORTFREUNDE" followed by a heavier "BRONNEN") with a thin line between the crest and the name.
-  From the breakpoint `xl` on it is one line, below the two words are stacked (the capitals would be too wide beside the menu or the toggler).
+  The name always stands in one line beside the crest, on every viewport: its font size is fixed from `xl` on, smaller between `lg` and `xl` (the expanded menu needs room)
+  and below `lg` it follows the width of the window (`clamp()` with `100vw`), so that it fits beside the crest and the toggler even on a 320px screen.
   Behind the main bar lies a very faint, slanted double stripe in blue (like the one of the main banner, `.mh-header::before`); it sits below the content (`z-index: -1`)
   and does not clip the dropdowns.
 

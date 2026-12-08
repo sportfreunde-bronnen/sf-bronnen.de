@@ -171,11 +171,13 @@ $mhMenuBreakpoint: lg;
 }
 
 // The name of the club is set in capitals, in solid deep blue: the light "SPORTFREUNDE" is followed by the heavier
-// "BRONNEN", a thin straight line separates the name from the crest.
+// "BRONNEN", a thin straight line separates the name from the crest. The name always stands in one line, beside the
+// crest: its font size follows the room that is left beside the crest, the menu or the toggler (see below).
 .mh-claim {
   position: relative;
   display: flex;
   flex-direction: column;
+  min-width: 0;
   padding-left: 1.1rem;
   line-height: 1.15;
 
@@ -212,28 +214,10 @@ $mhMenuBreakpoint: lg;
   font-weight: 700;
 }
 
-// Below the extra large breakpoint the capitals do not fit in one line beside the crest and the menu (or the toggler):
-// the name is stacked, the light "SPORTFREUNDE" smaller on top of the heavier "BRONNEN"
-@include media-breakpoint-down(xl) {
+// the menu is expanded, but the bar is only 960px wide: the name needs a smaller font size to leave room for the menu
+@include media-breakpoint-between(lg, xl) {
   .mh-claim-name {
-    font-size: 1.9rem;
-    letter-spacing: 0.03em;
-
-    .is-scrolled & {
-      font-size: 1.4rem;
-    }
-  }
-
-  .mh-claim-first,
-  .mh-claim-last {
-    display: block;
-  }
-
-  .mh-claim-first {
-    margin-bottom: 0.1em;
-    font-size: 0.5em;
-    font-weight: 500;
-    letter-spacing: 0.22em;
+    font-size: 1.3rem;
   }
 }
 
@@ -513,17 +497,22 @@ $mhMenuBreakpoint: lg;
     height: 2.9rem;
   }
 
-  // on a smartphone and a tablet (menu is collapsed) the name grows with the width of the window, up to the size it
-  // has on the desktop
+  // the menu is collapsed: the name takes the room that is left beside the crest and the toggler. The name is about
+  // 12em wide, the rest of the bar (padding, crest, gap, line, toggler and a reserve for a scrollbar) is 10rem wide:
+  // the font size grows with the window up to the size it has on a tablet, the name never leaves its line
   .mh-claim-name {
-    font-size: clamp(1.5rem, 7vw, 2rem);
+    font-size: clamp(0.65rem, calc((100vw - 10rem) / 12), 1.9rem);
 
     .is-scrolled & {
-      font-size: clamp(1.2rem, 5.6vw, 1.5rem);
+      font-size: clamp(0.65rem, calc((100vw - 10rem) / 14.1), 1.5rem);
     }
   }
 
-  @include media-breakpoint-down(md) {
+  @include media-breakpoint-down(sm) {
+    .mh-brand {
+      gap: 0.6rem;
+    }
+
     .mh-claim {
       padding-left: 0.85rem;
     }
