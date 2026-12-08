@@ -298,6 +298,14 @@ $mhMenuBreakpoint: lg;
   .mh-collapse {
     align-self: stretch;
     align-items: stretch;
+    // the menu is aligned to the right edge of the bar, so it does not stick to the name of the club
+    justify-content: flex-end;
+
+    // the bar is very wide on an extra large screen: there the menu would sit far out at the edge, so it is centered in
+    // the space beside the name of the club
+    @include media-breakpoint-up(xxl) {
+      justify-content: center;
+    }
   }
 
   .mh-menu {
@@ -438,6 +446,28 @@ $mhMenuBreakpoint: lg;
 
   .mh-claim-name {
     font-size: 1.05rem;
+
+    // on a smartphone there is a lot of room beside the name: it grows with the width of the window (smaller phones
+    // keep the size above, the name stays in one line)
+    @include media-breakpoint-down(md) {
+      @media (min-width: 375px) {
+        font-size: clamp(1.3rem, 5.4vw, 1.6rem);
+
+        .is-scrolled & {
+          font-size: clamp(1.2rem, 5vw, 1.45rem);
+        }
+      }
+    }
+
+    // on a tablet (menu is still collapsed) there is even more room: the name continues the size of the smartphone and
+    // grows with the window up to the desktop breakpoint
+    @include media-breakpoint-up(md) {
+      font-size: clamp(1.7rem, 3.6vw, 2rem);
+
+      .is-scrolled & {
+        font-size: clamp(1.5rem, 3.2vw, 1.75rem);
+      }
+    }
   }
 
   .mh-collapse {

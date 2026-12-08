@@ -9,22 +9,14 @@
       <use href="#g4" x="911"/>
       <use href="#g9" x="1467"/>
     </g>
-    <clipPath id="numClip">
-      <use href="#g1" x="0"/>
-      <use href="#g9" x="346"/>
-      <use href="#g4" x="911"/>
-      <use href="#g9" x="1467"/>
-    </clipPath>
-    <pattern id="hatch" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
-      <rect width="26" height="26" fill="none"/>
-      <rect width="26" height="7" fill="#0088df"/>
-    </pattern>
+    <linearGradient id="heroFill" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="690">
+      <stop offset="0" stop-color="#0088df" stop-opacity=".005"/>
+      <stop offset="1" stop-color="#0088df" stop-opacity=".01"/>
+    </linearGradient>
   </defs>
   <use href="#num" transform="translate(770 750) rotate(4) scale(0.55 -0.55) translate(-1020.0 -344)" fill="#0088df" fill-opacity=".022"/>
-  <g transform="translate(500 235) rotate(-8) scale(0.42 -0.42) translate(-1020.0 -344)">
-    <rect x="-20" y="-40" width="2080" height="780" fill="url(#hatch)" clip-path="url(#numClip)" opacity=".038"/>
-  </g>
-  <use href="#num" transform="translate(500 235) rotate(-8) scale(0.42 -0.42) translate(-1020.0 -344)" fill="none" stroke="#0088df" stroke-width="4.76" stroke-linejoin="round" opacity="0.065"/>
+  <use href="#num" transform="translate(500 235) rotate(-8) scale(0.42 -0.42) translate(-1020.0 -344)" fill="url(#heroFill)"/>
+  <use href="#num" transform="translate(500 235) rotate(-8) scale(0.42 -0.42) translate(-1020.0 -344)" fill="none" stroke="#0088df" stroke-width="4.76" stroke-linejoin="round" opacity="0.075"/>
   <use href="#num" transform="translate(1135 455) rotate(6) scale(0.21 -0.21) translate(-1020.0 -344)" fill="none" stroke="#0a5a9c" stroke-width="7.62" stroke-linejoin="round" opacity="0.058"/>
   <use href="#num" transform="translate(1147 465) rotate(6) scale(0.21 -0.21) translate(-1020.0 -344)" fill="none" stroke="#0a5a9c" stroke-width="7.62" stroke-linejoin="round" opacity="0.032"/>
   <use href="#num" transform="translate(1159 475) rotate(6) scale(0.21 -0.21) translate(-1020.0 -344)" fill="none" stroke="#0a5a9c" stroke-width="7.62" stroke-linejoin="round" opacity="0.016"/>
