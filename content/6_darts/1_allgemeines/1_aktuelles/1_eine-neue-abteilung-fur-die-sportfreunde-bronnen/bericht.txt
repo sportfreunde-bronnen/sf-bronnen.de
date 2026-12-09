@@ -6,7 +6,7 @@ Datum: 2024-06-11
 
 ----
 
-Author: - user://16pohVSK
+Author: - 'user://16pohVSK'
 
 ----
 
@@ -14,11 +14,11 @@ Author2:
 
 ----
 
-Teaserimage: - file://JFPlwLJDrXKdeE1D
+Teaserimage: - 'file://JFPlwLJDrXKdeE1D'
 
 ----
 
-Textimages: - file://JFPlwLJDrXKdeE1D
+Textimages: - 'file://JFPlwLJDrXKdeE1D'
 
 ----
 
@@ -46,7 +46,7 @@ Herzliche Grüße und always good Darts 🎯
 
 ----
 
-Tags: darts
+Tags: darts, abteilung
 
 ----
 
