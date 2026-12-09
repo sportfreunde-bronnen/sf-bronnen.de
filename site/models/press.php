@@ -22,7 +22,7 @@ class PressPage extends RoleAwarePage
     /**
      * Get all used tags for the page with the number of articles of each tag (for the filter of the overview)
      *
-     * @return int[] number of articles by tag, in the order of getUsedTags()
+     * @return int[] number of articles by tag, the tag with the most articles first (same count: alphabetically)
      */
     public function getTagCounts()
     {
@@ -31,6 +31,9 @@ class PressPage extends RoleAwarePage
         foreach ($this->getUsedTags() as $tag) {
             $counts[trim($tag)] = $articles->filterBy('tags', trim($tag), ',')->count();
         }
+        uksort($counts, function ($a, $b) use ($counts) {
+            return $counts[$b] <=> $counts[$a] ?: strnatcasecmp($a, $b);
+        });
         return $counts;
     }
 

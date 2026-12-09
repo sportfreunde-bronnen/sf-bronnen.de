@@ -5,7 +5,7 @@
  * pressed state and the swipeable row on small screens come from news-filter.js, see components/_articles.scss.
  * It is deliberately no <nav>: custom.js pins every <nav> element to the top of the window while scrolling.
  *
- * @var int[]  $tags   number of articles by topic
+ * @var int[]  $tags   number of articles by topic, in the order of the chips (most articles first)
  * @var int    $total  number of all articles
  * @var string $active group which is active when the page is loaded ("all" or a topic, e.g. from ?tag=)
  */
